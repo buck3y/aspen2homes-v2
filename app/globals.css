@@ -325,3 +325,14 @@ h3 {
     animation: none;
   }
 }
+
+/* Dark mode: light-wordmark logo and inverted blueprint paper */
+[data-theme="light"] .only-dark {
+  display: none;
+}
+:root:not([data-theme="light"]) .only-light {
+  display: none;
+}
+:root:not([data-theme="light"]) .plan-inv {
+  filter: invert(1);
+}

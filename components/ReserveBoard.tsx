@@ -93,7 +93,7 @@ export default function ReserveBoard() {
               alt=""
               width={1536}
               height={1024}
-              className="aspect-[16/10] w-full object-cover opacity-70"
+              className="plan-inv aspect-[16/10] w-full object-cover opacity-70"
               aria-hidden
             />
             <div className="flex flex-1 flex-col p-6">

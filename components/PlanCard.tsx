@@ -34,7 +34,7 @@ export default function PlanCard({ plan }: { plan: Plan }) {
             alt={`${plan.name} floor plan`}
             fill
             sizes="(min-width: 768px) 33vw, 90vw"
-            className="object-contain p-6"
+            className="plan-inv object-contain p-6"
           />
         )}
         {plan.firstRelease && (

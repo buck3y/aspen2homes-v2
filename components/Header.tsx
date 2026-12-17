@@ -39,7 +39,16 @@ export default function Header() {
             alt="Aspen II Homes"
             width={1265}
             height={871}
-            className="h-16 w-auto"
+            className="h-16 w-auto only-light"
+            priority
+          />
+          <Image
+            src="/assets/logo-full-light.png"
+            alt=""
+            width={1265}
+            height={871}
+            className="h-16 w-auto only-dark"
+            aria-hidden
             priority
           />
         </Link>

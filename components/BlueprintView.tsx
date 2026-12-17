@@ -42,7 +42,7 @@ export default function BlueprintView({ src, alt, pdfHref, planName }: Props) {
           alt={alt}
           width={1600}
           height={1000}
-          className="h-auto w-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+          className="plan-inv h-auto w-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
           sizes="(min-width: 1152px) 1100px, 100vw"
         />
         <span className="absolute bottom-3 right-3 rounded-full bg-ink/85 px-3 py-1 text-xs font-semibold text-paper opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
@@ -69,7 +69,7 @@ export default function BlueprintView({ src, alt, pdfHref, planName }: Props) {
             alt={`${planName} floor plan, enlarged`}
             width={1600}
             height={1000}
-            className="max-h-[88vh] w-auto max-w-full object-contain"
+            className="plan-inv max-h-[88vh] w-auto max-w-full object-contain"
           />
           <div className="mt-4 flex items-center gap-4 text-sm text-paper/80">
             <span>Esc or click to close</span>
