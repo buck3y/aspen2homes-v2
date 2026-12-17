@@ -243,7 +243,7 @@ textarea:focus-visible {
 }
 ::selection {
   background: var(--color-ink);
-  color: #000000;
+  color: var(--color-paper);
 }
 
 h1,
