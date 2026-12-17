@@ -111,6 +111,20 @@ export default async function PlanPage({ params }: Props) {
         </div>
       </div>
 
+      {/* Gallery */}
+      {photos.length > 0 && (
+        <section className="mt-16">
+          <h2 className="font-display text-2xl font-semibold text-ink">Photos</h2>
+          <p className="mt-2 text-sm text-muted">
+            Renderings are artist concepts and may differ from completed construction. Photos may
+            show optional upgrades or furnishings that are not standard.
+          </p>
+          <div className="mt-6">
+            <Gallery photos={photos} planName={plan.name} />
+          </div>
+        </section>
+      )}
+
       {/* Blueprint */}
       {plan.blueprint && (
         <section className="mt-16">
@@ -143,20 +157,6 @@ export default async function PlanPage({ params }: Props) {
               </li>
             ))}
           </ul>
-        </section>
-      )}
-
-      {/* Gallery */}
-      {photos.length > 0 && (
-        <section className="mt-16">
-          <h2 className="font-display text-2xl font-semibold text-ink">Photos</h2>
-          <p className="mt-2 text-sm text-muted">
-            Renderings are artist concepts and may differ from completed construction. Photos may
-            show optional upgrades or furnishings that are not standard.
-          </p>
-          <div className="mt-6">
-            <Gallery photos={photos} planName={plan.name} />
-          </div>
         </section>
       )}
 
