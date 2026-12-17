@@ -58,12 +58,19 @@ export default function ContactPage() {
           <div className="mt-8 overflow-hidden rounded-card border border-sand">
             <iframe
               title="Map to the Aspen II Homes office in Tehachapi"
-              src="https://www.google.com/maps?q=30330+Horsethief+Dr,+Tehachapi,+CA+93561&output=embed"
+              src="https://www.google.com/maps?q=30330+Horsethief+Dr,+Tehachapi,+CA+93561&z=16&output=embed"
               className="h-72 w-full border-0"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
             />
           </div>
+          <p className="mt-2 text-xs text-muted">
+            Map not loading?{" "}
+            <a href={site.mapsUrl} className="font-medium text-clay hover:text-clay-hover">
+              Open 30330 Horsethief Dr in Google Maps
+            </a>
+          </p>
         </div>
 
         <div className="lg:sticky lg:top-24">

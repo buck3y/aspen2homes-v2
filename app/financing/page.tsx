@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import LeadForm from "@/components/LeadForm";
+import PaymentEstimator from "@/components/PaymentEstimator";
 import PageHero from "@/components/PageHero";
 import { earlyShort, financing, offer, site } from "@/lib/site";
 
@@ -54,6 +55,8 @@ export default function FinancingPage() {
           </Link>
         </p>
       </div>
+
+      <PaymentEstimator />
 
       <div className="mt-16 grid gap-8 rounded-card bg-[#221b10] p-8 text-[#efe7d8] sm:p-10 lg:grid-cols-[1.2fr_1fr] lg:items-center">
         <div>

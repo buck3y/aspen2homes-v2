@@ -39,6 +39,11 @@ export default function LeadForm({
     const q = new URLSearchParams(window.location.search);
     const homeParam = q.get("home");
     if (homeParam) setHome(homeParam);
+    const est = q.get("est");
+    if (est) {
+      setMsg(est);
+      return;
+    }
     const interest = q.get("interest");
     if (!interest) return;
     const starters: Record<string, string> = {
