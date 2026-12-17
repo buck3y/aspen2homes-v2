@@ -22,7 +22,6 @@ export default function AvailableHomesPage() {
   return (
     <>
       <PageHero
-        eyebrow={`Phase 1 · ${availability.releaseCount.toLowerCase()} homes · ${offer.city}`}
         title={
           <>
             First release: <span className="text-clay">two homes.</span>
@@ -35,7 +34,7 @@ export default function AvailableHomesPage() {
         <ReserveBoard />
 
         {/* The at-a-glance facts, like the live availability sheet */}
-        <dl className="mt-12 grid gap-px overflow-hidden rounded-card bg-sand shadow-soft sm:grid-cols-2 lg:grid-cols-3">
+        <dl className="mt-12 grid gap-px overflow-hidden rounded-card bg-sand sm:grid-cols-2 lg:grid-cols-3">
           {facts.map(([label, value]) => (
             <div key={label} className="bg-card p-5">
               <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">

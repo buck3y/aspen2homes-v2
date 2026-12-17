@@ -30,7 +30,6 @@ export default function ProcessPage() {
   return (
     <>
       <PageHero
-        eyebrow="Our process"
         title={
           <>
             From first call <span className="text-clay">to keys</span>

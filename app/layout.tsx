@@ -3,7 +3,6 @@ import { Fira_Sans } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import Reveal from "@/components/Reveal";
 import { site } from "@/lib/site";
 
 // One family, like homelight/opendoor/zillow: Fira Sans for everything.
@@ -62,8 +61,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
-        <Reveal />
       </body>
     </html>
   );
 }
+

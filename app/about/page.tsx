@@ -13,7 +13,6 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
-        eyebrow="About us"
         title={
           <>
             Local builders, <span className="text-clay">not a national franchise</span>

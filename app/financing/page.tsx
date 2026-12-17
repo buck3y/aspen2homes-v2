@@ -13,7 +13,6 @@ export default function FinancingPage() {
   return (
     <>
       <PageHero
-        eyebrow="Financing"
         title={
           <>
             Get into your new home with <span className="text-clay">options that work</span>
@@ -63,7 +62,7 @@ export default function FinancingPage() {
       <p className="mt-8 max-w-3xl text-xs leading-5 text-muted">{financing.disclaimer}</p>
       <p className="mt-4 text-sm">
         <Link href="/available-homes" className="link-sweep text-clay hover:text-clay-hover">
-          See current release details →
+          See current release details
         </Link>
       </p>
       </div>

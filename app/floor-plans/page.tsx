@@ -13,7 +13,6 @@ export default function FloorPlansPage() {
   return (
     <>
       <PageHero
-        eyebrow="The model collection"
         title={
           <>
             Six home models, <span className="text-clay">{sqftRange()} sq ft</span>

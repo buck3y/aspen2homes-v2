@@ -53,11 +53,11 @@ export default function PlanCard({ plan }: { plan: Plan }) {
           )}
         </div>
         <p className="mt-1 text-sm text-muted">
-          {bedroomLabel(plan)} · {plan.baths} baths · {plan.stories === 1 ? "Single-story" : "Two-story"}
+          {bedroomLabel(plan)}, {plan.baths} baths, {plan.stories === 1 ? "Single-story" : "Two-story"}
         </p>
         <p className="mt-3 text-sm leading-6 text-muted">{teaser(plan)}</p>
         <p className="mt-4 text-sm font-semibold text-clay group-hover:text-clay-hover">
-          View plan & photos <span aria-hidden>→</span>
+          View plan & photos
         </p>
       </div>
     </Link>

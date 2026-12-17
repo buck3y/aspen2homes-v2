@@ -13,7 +13,6 @@ export default function AreasPage() {
   return (
     <>
       <PageHero
-        eyebrow="Where we build"
         title={
           <>
             Tehachapi and <span className="text-clay">eastern Kern County</span>

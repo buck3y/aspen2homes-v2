@@ -19,7 +19,7 @@
   --color-rust: #a40e26;
   --color-olive: #4a5320;
   --color-sage: #59636e;
-  --color-muted: #6b675f;
+  --color-muted: #5d5a52;
   --color-on-dark-muted: #a8a49b;
   --color-accent-bright: #4ac26b; /* accent on dark bands */
 
@@ -198,6 +198,22 @@ textarea:focus-visible {
 .field::placeholder {
   color: #59636e99;
 }
+::selection {
+  background: var(--color-gold);
+  color: var(--color-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 .field:focus {
   border-color: var(--color-blue);
   outline: 2px solid rgba(3, 76, 140, 0.25);

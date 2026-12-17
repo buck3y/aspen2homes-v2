@@ -32,7 +32,7 @@ export default function Footer() {
             {site.hours}
           </address>
           <p className="mt-5 text-xs text-muted">
-            {site.license} · {site.currentEntity} · Building in Tehachapi since {site.since}
+            {site.license}, {site.currentEntity}. Building in Tehachapi since {site.since}
           </p>
         </div>
 
@@ -79,11 +79,11 @@ export default function Footer() {
         <div className="mx-auto max-w-6xl px-5 py-6 text-xs leading-5 text-muted">
           <p>{disclaimer}</p>
           <p className="mt-3">
-            © <Year /> {site.currentEntity}. All rights reserved. ·{" "}
+            © <Year /> {site.currentEntity}. All rights reserved. 
             <Link href="/privacy" className="underline hover:text-ink">
               Privacy
             </Link>{" "}
-            ·{" "}
+            
             <Link href="/terms" className="underline hover:text-ink">
               Terms
             </Link>{" "}

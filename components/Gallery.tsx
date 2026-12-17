@@ -67,7 +67,7 @@ export default function Gallery({ photos, planName }: Props) {
         >
           <div className="flex items-center justify-between text-bone">
             <p className="text-sm">
-              {open + 1} / {photos.length} · {photos[open].caption || planName}
+              {open + 1} / {photos.length}: {photos[open].caption || planName}
             </p>
             <button
               type="button"
@@ -105,7 +105,6 @@ export default function Gallery({ photos, planName }: Props) {
               className="rounded-full border border-bone/30 px-5 py-2 text-bone hover:bg-bone/10"
               aria-label="Next photo"
             >
-              →
             </button>
           </div>
         </div>
@@ -113,3 +112,4 @@ export default function Gallery({ photos, planName }: Props) {
     </>
   );
 }
+

@@ -170,7 +170,7 @@ export default async function PlanPage({ params }: Props) {
               href={planUrl(p)}
               className="rounded-full border border-sand bg-paper px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:border-clay hover:text-clay"
             >
-              {p.name} · {p.sqft.toLocaleString("en-US")} sq ft
+              {p.name}, {p.sqft.toLocaleString("en-US")} sq ft
             </Link>
           ))}
         </div>

@@ -65,7 +65,7 @@ export default function HomePage() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-clay opacity-70" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-clay" />
             </span>
-            Now reserving · {offer.community}, {offer.city}
+            Now reserving in {offer.community}, {offer.city}
           </p>
           <h1 className="mt-8 font-display text-5xl font-semibold leading-[1.05] tracking-tight text-ink sm:text-6xl lg:text-7xl">
             Two new homes in Tehachapi, reserving now.
@@ -77,7 +77,7 @@ export default function HomePage() {
           </p>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
             <Link href="/available-homes#reserve" className="btn-primary !rounded-full !px-6">
-              Reserve a home →
+              Reserve a home
             </Link>
             <Link href="/floor-plans" className="btn-quiet !rounded-full !px-6">
               See floor plans
@@ -108,62 +108,35 @@ export default function HomePage() {
                 <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-white md:text-4xl">
                   Home 1 and Home 2 are reserving now.
                 </h2>
-                <div className="mt-6 flex flex-wrap gap-2">
-                  {offer.release.map(([home, status]) => (
-                    <span
-                      key={home}
-                      className={
-                        status === "Reserving"
-                          ? "rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-white"
-                          : "rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-white/70"
-                      }
-                    >
-                      {home} · {status}
-                    </span>
-                  ))}
-                </div>
               </div>
               <Link
                 href="/available-homes#reserve"
                 className="inline-flex shrink-0 items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-ink transition-colors hover:bg-sand-2"
               >
-                Reserve a home →
+                Reserve a home
               </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Stats */}
-      <div className="bg-taupe">
-        <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-8 px-5 py-12 sm:grid-cols-3 lg:grid-cols-6">
-          {stats.map(([n, l]) => (
-            <div key={l} className="text-center">
-              <dt className="sr-only">{l}</dt>
-              <dd>
-                <p className="text-3xl font-display font-bold tracking-tight text-ink">{n}</p>
-                <p className="mt-1 text-[11px] font-semibold uppercase tracking-wide text-muted">
-                  {l}
-                </p>
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-
       {/* Advantage */}
       <section className="py-24">
         <div className="mx-auto max-w-6xl px-5">
-          <p className="eyebrow text-center text-clay">The Aspen Advantage</p>
           <h2 className="mx-auto mt-3 max-w-2xl text-center text-3xl font-display font-semibold tracking-tight text-ink sm:text-4xl">
             Why buyers choose Aspen II Homes
           </h2>
-          <div className="mt-12 grid gap-6 sm:grid-cols-2">
+          <div className="mt-10">
             {advantage.map(([kicker, big, text]) => (
-              <div key={kicker} className="rounded-card bg-paper p-8 shadow-soft">
-                <p className="label text-clay">{kicker}</p>
-                <p className="mt-2 text-3xl font-display font-bold tracking-tight text-ink">{big}</p>
-                <p className="mt-3 text-sm leading-6 text-muted">{text}</p>
+              <div
+                key={kicker}
+                className="grid gap-2 border-t border-sand py-8 first:border-t-0 sm:grid-cols-[14rem_1fr] sm:gap-10"
+              >
+                <div>
+                  <p className="text-2xl font-display font-semibold tracking-tight text-ink">{big}</p>
+                  <p className="mt-1 text-sm text-clay">{kicker}</p>
+                </div>
+                <p className="text-sm leading-7 text-muted">{text}</p>
               </div>
             ))}
           </div>
@@ -173,7 +146,6 @@ export default function HomePage() {
       {/* First release */}
       <section className="bg-bone py-24">
         <div className="mx-auto max-w-6xl px-5">
-          <p className="eyebrow text-center text-clay">Phase 1 · two homes reserving</p>
           <h2 className="mx-auto mt-3 text-center text-3xl font-display font-semibold tracking-tight text-ink sm:text-4xl">
             The Sunset Retreat release
           </h2>
@@ -182,7 +154,6 @@ export default function HomePage() {
               <PlanCard key={p.slug} plan={p} />
             ))}
             <div className="flex flex-col justify-center rounded-card bg-paper p-8 shadow-soft">
-              <p className="label text-clay">Phase 2 · waitlist</p>
               <p className="mt-3 max-w-xl text-2xl font-display font-semibold tracking-tight text-ink">
                 More homes are coming. Hear about phase 2 first.
               </p>
@@ -200,7 +171,6 @@ export default function HomePage() {
       {/* Model collection */}
       <section className="py-24">
         <div className="mx-auto max-w-6xl px-5">
-          <p className="eyebrow text-center text-clay">The model collection</p>
           <h2 className="mx-auto mt-3 text-center text-3xl font-display font-semibold tracking-tight text-ink sm:text-4xl">
             Six plans, {sqftRange()} sq ft
           </h2>
@@ -220,7 +190,6 @@ export default function HomePage() {
       {/* Steps */}
       <section className="bg-bone py-24">
         <div className="mx-auto max-w-6xl px-5">
-          <p className="eyebrow text-center text-clay">Simple steps</p>
           <h2 className="mx-auto mt-3 text-center text-3xl font-display font-semibold tracking-tight text-ink sm:text-4xl">
             How buying works
           </h2>
@@ -241,7 +210,6 @@ export default function HomePage() {
       {/* FAQ + contact */}
       <section className="py-24">
         <div className="mx-auto max-w-6xl px-5">
-          <p className="eyebrow text-center text-clay">Questions</p>
           <h2 className="mx-auto mt-3 text-center text-3xl font-display font-semibold tracking-tight text-ink sm:text-4xl">
             Common questions
           </h2>
@@ -268,3 +236,4 @@ export default function HomePage() {
     </>
   );
 }
+

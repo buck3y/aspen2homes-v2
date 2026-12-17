@@ -134,7 +134,7 @@ export default function Header() {
             Reserve a home
           </Link>
           <p className="mt-4 px-3 text-xs text-muted">
-            {site.address} · {site.hours}
+            {site.address}. {site.hours}
           </p>
         </nav>
       )}

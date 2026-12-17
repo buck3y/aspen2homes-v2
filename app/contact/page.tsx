@@ -13,7 +13,6 @@ export default function ContactPage() {
   return (
     <>
       <PageHero
-        eyebrow="Contact"
         title={
           <>
             Let&apos;s talk <span className="text-clay">about your home</span>
