@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import LeadForm from "@/components/LeadForm";
+import ServiceMap from "@/components/ServiceMap";
 import PageHero from "@/components/PageHero";
 import { availability, offer, serviceAreaNames, site, usd } from "@/lib/site";
 
@@ -52,6 +53,19 @@ export default function AreasPage() {
           </p>
         </div>
       </div>
+
+      <section className="mt-16">
+        <h2 className="font-display text-2xl font-semibold tracking-tight text-ink">
+          Our service area on a map
+        </h2>
+        <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">
+          Every dot is a place we build or serve. Click a dot for its name, then open it in Google
+          Maps.
+        </p>
+        <div className="mt-6 overflow-hidden rounded-card border border-sand">
+          <ServiceMap />
+        </div>
+      </section>
 
       <section className="mt-16 grid gap-8 rounded-card bg-card border border-sand p-8 sm:p-10 lg:grid-cols-[1.2fr_1fr] lg:items-center">
         <div>

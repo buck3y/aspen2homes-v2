@@ -351,6 +351,19 @@ export const buyingSteps: [string, string][] = [
 export const disclaimer =
   "Renderings are artist concepts and may differ from completed construction. Photos may show optional upgrades, furnishings or finishes that are not standard; features and finishes vary by home. Pricing, availability, incentives, floor plans, and square footage are estimates subject to change and buyer verification.";
 
+export const serviceAreaSpots: { name: string; lat: number; lon: number }[] = [
+  { name: "Tehachapi", lat: 35.13219, lon: -118.44897 },
+  { name: "Golden Hills", lat: 35.15279, lon: -118.50484 },
+  { name: "Bear Valley Springs", lat: 35.18005, lon: -118.62885 },
+  { name: "Stallion Springs", lat: 35.09744, lon: -118.66241 },
+  { name: "Cummings Valley", lat: 35.12426, lon: -118.44105 },
+  { name: "California City", lat: 35.12593, lon: -117.95987 },
+  { name: "Mojave", lat: 35.01096, lon: -118.19028 },
+  { name: "Ridgecrest", lat: 35.62476, lon: -117.67126 },
+];
+
+export const officeSpot = { lat: 35.08883, lon: -118.64997 };
+
 export const serviceAreaNames = [
   "Tehachapi",
   "Golden Hills",
