@@ -101,7 +101,7 @@ export default function HomePage() {
               <PlanCard key={p.slug} plan={p} />
             ))}
           </div>
-          <p className="mt-10 text-center">
+          <p className="mt-8 text-center">
             <Link href="/floor-plans" className="link-sweep text-sm text-ink">
               See all six plans
             </Link>
@@ -110,7 +110,7 @@ export default function HomePage() {
       </section>
 
       {/* FAQ + contact */}
-      <section className="py-24">
+      <section className="pb-24 pt-10">
         <div className="mx-auto max-w-6xl px-5">
           <h2 className="mx-auto mt-3 text-center text-3xl font-display font-semibold tracking-tight text-ink sm:text-4xl">
             Common questions

@@ -21,7 +21,11 @@ export default function ReserveBoard() {
 
   function pick(value: string) {
     setHome(value);
-    formRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    // Pull the form up to the top of the viewport, then land on the first field.
+    formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    window.setTimeout(() => {
+      formRef.current?.querySelector<HTMLInputElement>("input")?.focus({ preventScroll: true });
+    }, 450);
   }
 
   const single = releaseHomes.length + waitlistRows.length === 1;
@@ -111,8 +115,6 @@ export default function ReserveBoard() {
             </div>
           </div>
         ))}
-      </div>
-
       <div
           id="reserve-form"
           ref={formRef}
@@ -125,6 +127,7 @@ export default function ReserveBoard() {
           title="Reserve or ask"
           blurb={`We reply ${site.followUp}.`}
         />
+      </div>
       </div>
     </div>
   );

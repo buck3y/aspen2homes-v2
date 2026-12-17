@@ -35,11 +35,11 @@ export default function Header() {
       <div className="mx-auto flex max-w-7xl items-center gap-8 px-5 py-3">
         <Link href="/" className="shrink-0" aria-label="Aspen II Homes — home">
           <Image
-            src="/assets/logo-full.png"
-            alt="Aspen II Homes — Tehachapi, CA, CSLB #1004058"
+            src="/assets/logo-full-clean.png"
+            alt="Aspen II Homes"
             width={1265}
-            height={952}
-            className="h-14 w-auto"
+            height={871}
+            className="h-16 w-auto"
             priority
           />
         </Link>
