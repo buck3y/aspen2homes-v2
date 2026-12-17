@@ -62,7 +62,7 @@ export default function HomePage() {
               </Link>
             </div>
           </div>
-          <div className="relative mx-auto flex min-h-[56vh] max-w-7xl flex-col justify-center px-5 py-20">
+          <div className="relative mx-auto flex min-h-[70vh] max-w-7xl flex-col justify-center px-5 py-20">
             <div className="ml-auto max-w-2xl">
             <h1 className="max-w-2xl font-display text-6xl font-semibold leading-[0.98] tracking-tight text-[#f5efe2] md:text-7xl">
               Reserving now.
