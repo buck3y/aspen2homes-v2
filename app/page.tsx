@@ -121,16 +121,50 @@ export default function HomePage() {
       <section className="pt-16 pb-24">
         <div className="mx-auto max-w-6xl px-5">
           <h2 className="mx-auto mt-3 text-center text-3xl font-display font-semibold tracking-tight text-ink sm:text-4xl">
-            The models we build
+            Homes we can build
           </h2>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {plansSorted.slice(0, 3).map((p) => (
               <PlanCard key={p.slug} plan={p} />
             ))}
           </div>
-          <p className="mt-4 text-center">
+          <p className="mt-4 flex flex-wrap items-center justify-center gap-x-6 text-center">
             <Link href="/floor-plans" className="link-sweep text-sm text-ink">
               See all six plans
+            </Link>
+            <Link href="/semi-custom-homes" className="link-sweep text-sm text-ink">
+              Semi-custom homes we can build
+            </Link>
+          </p>
+        </div>
+      </section>
+
+      <section className="pb-24">
+        <div className="mx-auto max-w-6xl px-5">
+          <h2 className="text-center text-3xl font-display font-semibold tracking-tight text-ink sm:text-4xl">
+            Floor plans we&rsquo;ve done in the past
+          </h2>
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {plansSorted
+              .filter((p) => p.photos.length > 0)
+              .map((p) => (
+                <Link key={p.slug} href={`/floor-plans/${p.slug}`} className="group block">
+                  <Image
+                    src={p.photos[0]}
+                    alt={p.name}
+                    width={800}
+                    height={600}
+                    className="aspect-[4/3] w-full rounded-xl object-cover"
+                  />
+                  <p className="mt-2 text-sm font-medium text-ink group-hover:text-clay">
+                    {p.name}
+                  </p>
+                </Link>
+              ))}
+          </div>
+          <p className="mt-6 text-center">
+            <Link href="/gallery" className="link-sweep text-sm text-ink">
+              Full photo gallery
             </Link>
           </p>
         </div>
