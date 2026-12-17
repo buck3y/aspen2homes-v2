@@ -95,13 +95,6 @@ export default function HomePage() {
       {/* Availability caveat + building on your land */}
       <section className="pb-16">
         <div className="mx-auto max-w-6xl space-y-6 px-5">
-          <p className="text-center text-sm text-muted">
-            Pricing and availability change.{" "}
-            <Link href="/available-homes" className="font-medium text-clay hover:text-clay-hover">
-              See the current release
-            </Link>{" "}
-            or contact us to confirm what is available today.
-          </p>
           <div className="flex flex-col gap-4 rounded-card border border-sand bg-bone p-8 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h2 className="font-display text-xl font-semibold text-ink">
