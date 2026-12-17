@@ -12,6 +12,10 @@ type LeadBody = {
 const clean = (v: unknown, max = 2000) =>
   typeof v === "string" ? v.trim().slice(0, max) : "";
 
+// Maps the form onto the shared public.leads schema
+// (apen2website/supabase/migrations/20261006000000_create_leads.sql).
+// Columns that don't exist on that table (message, intent) are mapped:
+// message -> notes, intent -> interest (+ plan when it's a model page).
 export async function POST(req: Request) {
   let body: LeadBody;
   try {
@@ -23,27 +27,45 @@ export async function POST(req: Request) {
   // Honeypot: bots fill the hidden field. Pretend success, store nothing.
   if (body.website) return NextResponse.json({ ok: true });
 
-  const name = clean(body.name, 200);
-  const phone = clean(body.phone, 60);
-  const email = clean(body.email, 200);
-  const message = clean(body.message);
+  const name = clean(body.name, 100);
+  const phone = clean(body.phone, 40);
+  const email = clean(body.email, 150);
+  const message = clean(body.message, 3000);
   const intent = clean(body.intent, 60) || "contact";
 
-  if (!name || !phone || !email) {
+  if (!name || !phone) {
     return NextResponse.json({ ok: false, error: "missing fields" }, { status: 400 });
   }
+
+  const planMatch = /^plan:(.+)$/.exec(intent);
+  const origin = (() => {
+    try {
+      return new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://aspen2homes.com").host;
+    } catch {
+      return null;
+    }
+  })();
 
   const row = {
     name,
     phone: phone || "not provided",
-    email,
-    message: message || null,
-    intent,
-    source: "aspen2homes-v2",
-    created_at: new Date().toISOString(),
+    email: email || null,
+    notes: message || null,
+    interest: intent,
+    plan: planMatch ? planMatch[1] : null,
+    source: "Website",
+    origin_domain: origin,
+    raw: {
+      name,
+      phone,
+      email,
+      message,
+      intent,
+      receivedAt: new Date().toISOString(),
+    },
   };
 
-  // 1) Supabase (same public.leads table the previous sites used).
+  // 1) Supabase (shared public.leads table; service-role key, server only).
   const supabaseUrl = process.env.SUPABASE_URL;
   const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
   let stored = false;
@@ -60,8 +82,9 @@ export async function POST(req: Request) {
         body: JSON.stringify(row),
       });
       stored = res.ok;
-    } catch {
-      stored = false;
+      if (!res.ok) console.error("lead: supabase rejected", res.status, await res.text());
+    } catch (err) {
+      console.error("lead: supabase error", err);
     }
   }
 
@@ -89,7 +112,7 @@ export async function POST(req: Request) {
 
   // A lead must land somewhere, or we fail loudly so the form shows the error state.
   if (!stored && !emailed) {
-    console.error("lead: no delivery configured or all failed", { hasSupabase: !!stored, hasResend: emailed });
+    console.error("lead: no delivery configured or all failed");
     return NextResponse.json({ ok: false, error: "delivery failed" }, { status: 502 });
   }
 

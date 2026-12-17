@@ -74,7 +74,8 @@ export default function HomePage() {
           sizes="100vw"
           className="object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/45 to-ink/20" />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink/95 via-ink/55 to-ink/25" />
+        <div className="absolute inset-0 bg-gradient-to-r from-ink/60 via-transparent to-transparent" />
         <div className="relative mx-auto grid w-full max-w-6xl gap-10 px-5 lg:grid-cols-[1.5fr_1fr] lg:items-end">
           <div>
             <p className="inline-flex items-center gap-2 rounded-full border border-bone/30 bg-ink/40 px-4 py-1.5 text-xs font-semibold tracking-wide text-bone backdrop-blur-sm">
