@@ -142,21 +142,7 @@ export default async function PlanPage({ params }: Props) {
 
       {/* Room-by-room layout (owner-approved text only) */}
       {plan.layout && (
-        <section className="mt-12 grid gap-8 rounded-card bg-bone border border-sand p-8 lg:grid-cols-2">
-          <div>
-            <h2 className="font-display text-2xl font-semibold text-ink">Layout, room by room</h2>
-            <p className="mt-4 text-sm leading-7 text-muted">{plan.layout.text}</p>
-          </div>
-          <ul className="space-y-3">
-            {plan.layout.rooms.map((r) => (
-              <li key={r} className="flex items-start gap-3 text-sm text-ink">
-                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" aria-hidden />
-                {r}
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+        )}
 
       {/* Other plans */}
       <section className="mt-20 border-t border-sand pt-10">
