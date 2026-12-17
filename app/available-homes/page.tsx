@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import LeadForm from "@/components/LeadForm";
+import PageHero from "@/components/PageHero";
 import { availability, cardKitchenPhoto, offer, site, usd } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -10,17 +11,18 @@ export const metadata: Metadata = {
 
 export default function AvailableHomesPage() {
   return (
-    <div className="mx-auto max-w-6xl px-5 py-16">
-      <p className="eyebrow text-gold">Phase 1 · {availability.releaseCount.toLowerCase()} homes</p>
-      <h1 className="mt-3 max-w-3xl font-display text-4xl font-semibold leading-tight text-ink sm:text-5xl">
-        Sunset Retreat, now reserving
-      </h1>
-      <p className="mt-4 max-w-2xl text-base leading-7 text-muted">
-        {availability.reservingNow}.{availability.waitlistSentence} Reserve early in the phase and
-        apply up to {usd(offer.earlyCredit)} toward personalization, selections, or a rate buydown.
-      </p>
-
-      <div className="mt-12 grid gap-10 lg:grid-cols-[1.3fr_1fr] lg:items-start">
+    <>
+      <PageHero
+        eyebrow={`Phase 1 · ${availability.releaseCount.toLowerCase()} homes`}
+        title={
+          <>
+            Sunset Retreat, <span className="text-gold">now reserving</span>
+          </>
+        }
+        blurb={`${availability.reservingNow}.${availability.waitlistSentence} Reserve early in the phase and apply up to ${usd(offer.earlyCredit)} toward personalization, selections, or a rate buydown.`}
+      />
+      <div className="mx-auto max-w-6xl px-5 py-16">
+      <div className="grid gap-10 lg:grid-cols-[1.3fr_1fr] lg:items-start">
         <div className="overflow-hidden rounded-card border border-sand">
           <div className="relative aspect-[16/10]">
             <Image
@@ -79,6 +81,7 @@ export default function AvailableHomesPage() {
           </div>
         </div>
       </div>
-    </div>
+      </div>
+    </>
   );
 }

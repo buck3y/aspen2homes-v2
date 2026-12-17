@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PlanCard from "@/components/PlanCard";
 import LeadForm from "@/components/LeadForm";
+import PageHero from "@/components/PageHero";
 import { bedroomLabel, plans, sqftRange, usd } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -10,16 +11,17 @@ export const metadata: Metadata = {
 
 export default function FloorPlansPage() {
   return (
-    <div className="mx-auto max-w-6xl px-5 py-16">
-      <p className="eyebrow text-gold">The model collection</p>
-      <h1 className="mt-3 max-w-3xl font-display text-4xl font-semibold leading-tight text-ink sm:text-5xl">
-        Six home models, {sqftRange()} sq ft
-      </h1>
-      <p className="mt-4 max-w-2xl text-base leading-7 text-muted">
-        Every model has a floor plan blueprint and photo gallery. Pricing, availability and
-        customization options vary by model and construction stage — contact us for a current quote.
-      </p>
-
+    <>
+      <PageHero
+        eyebrow="The model collection"
+        title={
+          <>
+            Six home models, <span className="text-gold">{sqftRange()} sq ft</span>
+          </>
+        }
+        blurb="Every model has a floor plan blueprint and photo gallery. Pricing, availability and customization options vary by model and construction stage — contact us for a current quote."
+      />
+      <div className="mx-auto max-w-6xl px-5 py-16">
       {/* Comparison table */}
       <div className="mt-10 overflow-x-auto rounded-card border border-sand bg-paper">
         <table className="w-full min-w-[640px] text-left text-sm">
@@ -69,6 +71,7 @@ export default function FloorPlansPage() {
         </div>
         <LeadForm intent="floor-plans" compact />
       </div>
-    </div>
+      </div>
+    </>
   );
 }

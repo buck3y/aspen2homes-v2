@@ -97,11 +97,11 @@ export default function HomePage() {
               semi-custom floor plans for Tehachapi mountain living. You pick the finishes —
               we build the home.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-wrap items-center gap-8">
               <Link href="/available-homes" className="btn-gold">
                 See availability
               </Link>
-              <Link href="/floor-plans" className="btn-ghost !text-bone hover:!bg-bone/10">
+              <Link href="/floor-plans" className="link-sweep text-bone">
                 Compare floor plans
               </Link>
             </div>
@@ -176,13 +176,20 @@ export default function HomePage() {
       {/* Advantage: dark editorial band */}
       <section className="bg-ink-2 py-20 text-bone" style={gridBg}>
         <div className="mx-auto max-w-6xl px-5">
-          <p className="eyebrow text-gold">The Aspen Advantage</p>
+          <div className="section-head text-bone">
+            <p className="eyebrow text-gold">01 — The Aspen Advantage</p>
+          </div>
           <h2 className="mt-3 max-w-2xl font-display text-3xl font-semibold leading-tight sm:text-4xl">
             Why buyers choose Aspen II Homes
           </h2>
-          <div className="mt-12 grid gap-px overflow-hidden rounded-card border border-bone/10 bg-bone/10 sm:grid-cols-2">
+          <div className="mt-12 grid gap-px overflow-hidden rounded-card border border-bone/10 bg-bone/10 sm:grid-cols-2 lg:grid-cols-12">
             {advantage.map(([kicker, big, text], i) => (
-              <div key={kicker} className="bg-ink-2 p-8">
+              <div
+                key={kicker}
+                className={`bg-ink-2 p-8 ${
+                  ["lg:col-span-7", "lg:col-span-5", "lg:col-span-5", "lg:col-span-7"][i]
+                }`}
+              >
                 <p className="font-display text-4xl font-semibold text-bone/15">
                   {String(i + 1).padStart(2, "0")}
                 </p>
@@ -199,21 +206,23 @@ export default function HomePage() {
       <section className="bg-paper py-20">
         <div className="mx-auto max-w-6xl px-5">
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className="eyebrow text-clay">Phase 1 · two homes reserving</p>
+            <div className="w-full">
+              <div className="section-head text-ink">
+                <p className="eyebrow text-clay">02 — Phase 1 · two homes reserving</p>
+              </div>
               <h2 className="mt-3 font-display text-3xl font-semibold text-ink sm:text-4xl">
                 The Sunset Retreat release
               </h2>
             </div>
-            <Link href="/available-homes" className="text-sm font-semibold text-clay hover:text-clay-hover">
-              Full availability →
+            <Link href="/available-homes" className="link-sweep text-sm text-clay hover:text-clay-hover">
+              Full availability
             </Link>
           </div>
           <div className="mt-10 grid gap-6 md:grid-cols-2">
             {firstRelease.map((p) => (
               <PlanCard key={p.slug} plan={p} />
             ))}
-            <div className="flex flex-col justify-center rounded-card bg-ink p-8 text-bone md:col-span-2">
+            <div className="flex flex-col justify-center rounded-card bg-ink p-8 text-bone">
               <p className="label text-gold">Phase 2 · waitlist</p>
               <p className="mt-3 max-w-xl font-display text-2xl font-semibold">
                 More homes are coming. Hear about phase 2 first.
@@ -233,14 +242,16 @@ export default function HomePage() {
       <section className="bg-bone py-20">
         <div className="mx-auto max-w-6xl px-5">
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className="eyebrow text-clay">The model collection</p>
+            <div className="w-full">
+              <div className="section-head text-ink">
+                <p className="eyebrow text-clay">03 — The model collection</p>
+              </div>
               <h2 className="mt-3 font-display text-3xl font-semibold text-ink sm:text-4xl">
                 Six plans, {sqftRange()} sq ft
               </h2>
             </div>
-            <Link href="/floor-plans" className="text-sm font-semibold text-clay hover:text-clay-hover">
-              Compare all floor plans →
+            <Link href="/floor-plans" className="link-sweep text-sm text-clay hover:text-clay-hover">
+              Compare all floor plans
             </Link>
           </div>
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -254,7 +265,9 @@ export default function HomePage() {
       {/* Steps: dark */}
       <section className="bg-ink py-20 text-bone">
         <div className="mx-auto max-w-6xl px-5">
-          <p className="eyebrow text-gold">Simple steps</p>
+          <div className="section-head text-bone">
+            <p className="eyebrow text-gold">04 — Simple steps</p>
+          </div>
           <h2 className="mt-3 font-display text-3xl font-semibold sm:text-4xl">How buying works</h2>
           <ol className="mt-12 grid gap-px overflow-hidden rounded-card border border-bone/10 bg-bone/10 md:grid-cols-3">
             {buyingSteps.map(([title, text], i) => (
@@ -274,7 +287,9 @@ export default function HomePage() {
       <section className="bg-paper py-20">
         <div className="mx-auto grid max-w-6xl gap-12 px-5 lg:grid-cols-[1.3fr_1fr]">
           <div>
-            <p className="eyebrow text-clay">Questions</p>
+            <div className="section-head text-ink">
+              <p className="eyebrow text-clay">05 — Questions</p>
+            </div>
             <h2 className="mt-3 font-display text-3xl font-semibold text-ink sm:text-4xl">
               Common questions
             </h2>

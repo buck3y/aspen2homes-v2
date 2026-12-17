@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import LeadForm from "@/components/LeadForm";
+import PageHero from "@/components/PageHero";
 import { earlyShort, financing, offer, site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -10,17 +11,18 @@ export const metadata: Metadata = {
 
 export default function FinancingPage() {
   return (
-    <div className="mx-auto max-w-6xl px-5 py-16">
-      <p className="eyebrow text-gold">Financing</p>
-      <h1 className="mt-3 max-w-3xl font-display text-4xl font-semibold leading-tight text-ink sm:text-5xl">
-        Get into your new home with options that work
-      </h1>
-      <p className="mt-4 max-w-2xl text-base leading-7 text-muted">
-        From 0% down first-time buyer programs to early-buyer credits, we&apos;ll introduce you to
-        lenders and explain what may apply to your reservation.
-      </p>
-
-      <div className="mt-10 flex flex-wrap gap-2.5">
+    <>
+      <PageHero
+        eyebrow="Financing"
+        title={
+          <>
+            Get into your new home with <span className="text-gold">options that work</span>
+          </>
+        }
+        blurb="From 0% down first-time buyer programs to early-buyer credits, we'll introduce you to lenders and explain what may apply to your reservation."
+      />
+      <div className="mx-auto max-w-6xl px-5 py-16">
+      <div className="flex flex-wrap gap-2.5">
         {financing.programs.map((p) => (
           <span
             key={p}
@@ -60,10 +62,11 @@ export default function FinancingPage() {
 
       <p className="mt-8 max-w-3xl text-xs leading-5 text-muted">{financing.disclaimer}</p>
       <p className="mt-4 text-sm">
-        <Link href="/available-homes" className="font-semibold text-clay hover:text-clay-hover">
+        <Link href="/available-homes" className="link-sweep text-clay hover:text-clay-hover">
           See current release details →
         </Link>
       </p>
-    </div>
+      </div>
+    </>
   );
 }

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import LeadForm from "@/components/LeadForm";
+import PageHero from "@/components/PageHero";
 import { buyingSteps, site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -27,17 +28,18 @@ const detailSteps: [string, string, string[]][] = [
 
 export default function ProcessPage() {
   return (
-    <div className="mx-auto max-w-6xl px-5 py-16">
-      <p className="eyebrow text-gold">Our process</p>
-      <h1 className="mt-3 max-w-3xl font-display text-4xl font-semibold leading-tight text-ink sm:text-5xl">
-        From first call to keys
-      </h1>
-      <p className="mt-4 max-w-2xl text-base leading-7 text-muted">
-        Buying a new home shouldn&apos;t feel like a black box. Here&apos;s exactly how it works
-        with Aspen II Homes — and we put the terms in writing at every step.
-      </p>
-
-      <ol className="mt-12 space-y-6">
+    <>
+      <PageHero
+        eyebrow="Our process"
+        title={
+          <>
+            From first call <span className="text-gold">to keys</span>
+          </>
+        }
+        blurb="Buying a new home shouldn't feel like a black box. Here's exactly how it works with Aspen II Homes — and we put the terms in writing at every step."
+      />
+      <div className="mx-auto max-w-6xl px-5 py-16">
+      <ol className="space-y-6">
         {detailSteps.map(([title, text, points], i) => (
           <li
             key={title}
@@ -73,6 +75,7 @@ export default function ProcessPage() {
           <LeadForm intent="process" compact />
         </div>
       </section>
-    </div>
+      </div>
+    </>
   );
 }

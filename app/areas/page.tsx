@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import LeadForm from "@/components/LeadForm";
+import PageHero from "@/components/PageHero";
 import { availability, offer, serviceAreaNames, site, usd } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -10,18 +11,18 @@ export const metadata: Metadata = {
 
 export default function AreasPage() {
   return (
-    <div className="mx-auto max-w-6xl px-5 py-16">
-      <p className="eyebrow text-gold">Where we build</p>
-      <h1 className="mt-3 max-w-3xl font-display text-4xl font-semibold leading-tight text-ink sm:text-5xl">
-        Tehachapi and eastern Kern County
-      </h1>
-      <p className="mt-4 max-w-2xl text-base leading-7 text-muted">
-        {availability.reservingNow}.{availability.waitlistSentence} Everywhere else we serve,
-        availability is confirmed case by case — call us and we&apos;ll tell you what&apos;s
-        currently possible.
-      </p>
-
-      <div className="mt-10 grid gap-5 sm:grid-cols-2">
+    <>
+      <PageHero
+        eyebrow="Where we build"
+        title={
+          <>
+            Tehachapi and <span className="text-gold">eastern Kern County</span>
+          </>
+        }
+        blurb={`${availability.reservingNow}.${availability.waitlistSentence} Everywhere else we serve, availability is confirmed case by case — call us and we'll tell you what's currently possible.`}
+      />
+      <div className="mx-auto max-w-6xl px-5 py-16">
+      <div className="grid gap-5 sm:grid-cols-2">
         <div className="rounded-card border-2 border-clay bg-paper p-7">
           <p className="label text-gold">Current release</p>
           <h2 className="mt-2 font-display text-2xl font-semibold text-ink">Tehachapi</h2>
@@ -69,6 +70,7 @@ export default function AreasPage() {
         </div>
         <LeadForm intent="areas" compact />
       </section>
-    </div>
+      </div>
+    </>
   );
 }

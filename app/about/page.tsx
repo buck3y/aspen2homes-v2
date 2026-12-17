@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import LeadForm from "@/components/LeadForm";
+import PageHero from "@/components/PageHero";
 import { heroPhoto, serviceAreaNames, site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -10,13 +11,18 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="mx-auto max-w-6xl px-5 py-16">
+    <>
+      <PageHero
+        eyebrow="About us"
+        title={
+          <>
+            Local builders, <span className="text-gold">not a national franchise</span>
+          </>
+        }
+      />
+      <div className="mx-auto max-w-6xl px-5 py-16">
       <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
         <div>
-          <p className="eyebrow text-gold">About us</p>
-          <h1 className="mt-3 font-display text-4xl font-semibold leading-tight text-ink sm:text-5xl">
-            Local builders, not a national franchise
-          </h1>
           <p className="mt-5 text-base leading-7 text-muted">
             Aspen II Homes is a local new home builder based in Tehachapi. The same owners have
             been building homes there since {site.since}, first as {site.originalEntity} and,
@@ -100,6 +106,7 @@ export default function AboutPage() {
         </div>
         <LeadForm intent="about" compact />
       </section>
-    </div>
+      </div>
+    </>
   );
 }
