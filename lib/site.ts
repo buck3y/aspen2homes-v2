@@ -307,7 +307,7 @@ export const faq: [string, string, string][] = [
   ],
   [
     "How much do the new homes cost?",
-    "The The California Ranch first release starts at $459,000. Pricing for other models depends on the home, lot, design, finishes and options. Ask us for a current quote.",
+    "The California Ranch first release starts at $459,000. Pricing for other models depends on the home, lot, design, finishes and options. Ask us for a current quote.",
     "/floor-plans/sunset-retreat",
   ],
   [

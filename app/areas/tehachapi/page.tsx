@@ -6,7 +6,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "New homes in Tehachapi, CA",
   description:
-    "Aspen II Homes is based in Tehachapi, CA. The The California Ranch first release is reserving now, from $459,000, with six semi-custom floor plans to ask about.",
+    "Aspen II Homes is based in Tehachapi, CA. The California Ranch first release is reserving now, from $459,000, with six semi-custom floor plans to ask about.",
 };
 
 export default function TehachapiPage() {
@@ -14,7 +14,7 @@ export default function TehachapiPage() {
     <>
       <PageHero
         title="New homes in Tehachapi"
-        blurb="Tehachapi is where we build. The The California Ranch first release is reserving now, from $459,000."
+        blurb="Tehachapi is where we build. The California Ranch first release is reserving now, from $459,000."
       />
 
       <section className="py-14">
