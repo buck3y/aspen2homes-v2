@@ -150,11 +150,15 @@ export default function HomePage() {
           <h2 className="text-center text-3xl font-display font-semibold tracking-tight text-ink sm:text-4xl">
             Floor plans we&rsquo;ve done in the past
           </h2>
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 flex flex-wrap justify-center gap-6">
             {plansSorted
               .filter((p) => p.photos.length > 0)
               .map((p) => (
-                <Link key={p.slug} href={`/floor-plans/${p.slug}`} className="group block">
+                <Link
+                  key={p.slug}
+                  href={`/floor-plans/${p.slug}`}
+                  className="group block w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]"
+                >
                   <Image
                     src={p.photos[0]}
                     alt={p.name}
