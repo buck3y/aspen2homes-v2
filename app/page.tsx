@@ -172,13 +172,7 @@ export default function HomePage() {
       </section>
 
       {/* FAQ + contact */}
-      <section className="pb-24 pt-2">
-        <div className="mx-auto max-w-6xl px-5">
-          <h2 className="mx-auto mt-3 text-center text-3xl font-display font-semibold tracking-tight text-ink sm:text-4xl">
-            Common questions
-          </h2>
-          <div className="mx-auto mt-10 max-w-5xl">
-            <section className="pt-16">
+      <section className="pt-16">
         <figure className="mx-auto max-w-3xl rounded-2xl border border-sand bg-bone px-8 py-10 sm:px-12">
           <span
             className="text-lg tracking-widest text-[#e8a020]"
@@ -207,7 +201,13 @@ export default function HomePage() {
           </figcaption>
         </figure>
       </section>
-      <Faq />
+      <section className="pb-24 pt-2">
+        <div className="mx-auto max-w-6xl px-5">
+          <h2 className="mx-auto mt-3 text-center text-3xl font-display font-semibold tracking-tight text-ink sm:text-4xl">
+            Common questions
+          </h2>
+          <div className="mx-auto mt-10 max-w-5xl">
+            <Faq />
           </div>
         </div>
       </section>
