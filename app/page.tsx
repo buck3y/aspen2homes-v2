@@ -47,7 +47,7 @@ export default function HomePage() {
       {/* Hero — vercel.com: black canvas, headline left, glowing mark center, facts right */}
       <section className="relative overflow-hidden">
         <HeroSlideshow photos={photos}>
-          <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-black/10" />
+          <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-black/10 via-black/45 to-black/75" />
           <div className="absolute inset-x-0 top-6 z-10 flex justify-center px-5">
             <div className="flex flex-wrap items-center justify-center gap-3 rounded-full bg-black/45 px-5 py-2 backdrop-blur-md">
               <span className="text-xs font-semibold tracking-wide text-[#f5efe2]">Now reserving</span>
@@ -62,7 +62,8 @@ export default function HomePage() {
               </Link>
             </div>
           </div>
-          <div className="relative mx-auto max-w-7xl px-5 py-28">
+          <div className="relative mx-auto flex min-h-[78vh] max-w-7xl flex-col justify-center px-5 py-28">
+            <div className="ml-auto max-w-2xl">
             <h1 className="max-w-2xl font-display text-6xl font-semibold leading-[0.98] tracking-tight text-[#f5efe2] md:text-7xl">
               Reserving now.
             </h1>
@@ -84,6 +85,7 @@ export default function HomePage() {
             <p className="tnum mt-10 text-base font-semibold tracking-wide text-[#f5efe2]/90">
               From {usd(offer.from)} &middot; 1,715 sq ft &middot; 3 bd + 4-bed option &middot; 2 ba
             </p>
+            </div>
           </div>
         </HeroSlideshow>
       </section>

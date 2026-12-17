@@ -31,7 +31,7 @@ export default function HeroSlideshow({ photos, children }: Props) {
 
   return (
     <div>
-      <div className="relative isolate flex min-h-[78vh] flex-col justify-center">
+      <div className="relative isolate">
         <div className="absolute inset-0 overflow-hidden" aria-hidden>
           {photos.map((src, i) => (
             <Image
