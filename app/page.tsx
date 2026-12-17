@@ -173,7 +173,7 @@ export default function HomePage() {
 
       {/* FAQ + contact */}
       <section className="pt-16">
-        <figure className="mx-auto max-w-3xl rounded-2xl border border-sand bg-bone px-8 py-10 sm:px-12">
+        <figure className="mx-auto max-w-3xl rounded-2xl border border-sand bg-bone px-8 py-10 text-center sm:px-12">
           <span
             className="text-lg tracking-widest text-[#e8a020]"
             role="img"
@@ -187,7 +187,7 @@ export default function HomePage() {
             cabinets and fencing, and they were more than happy to oblige. If you want a high
             quality, brand new house in Ridgecrest, they are definitely the only way to go.&rdquo;
           </blockquote>
-          <figcaption className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
+          <figcaption className="mt-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm text-muted">
             <span className="font-semibold text-ink">Joe D.</span>
             <span>Ridgecrest home, August 2021</span>
             <a
