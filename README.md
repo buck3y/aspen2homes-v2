@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Aspen II Homes — v2
 
-## Getting Started
+Next.js rebuild of the Aspen II Homes marketing site (Tehachapi, CA new-construction homebuilder).
+Replaces the static `aspen2` site and the first Astro build.
 
-First, run the development server:
+## Stack
+
+- Next.js 16 (App Router, Cache Components), React 19, TypeScript
+- Tailwind CSS 4 (`@theme` tokens in `app/globals.css`)
+- Fonts: Fraunces (display) + Inter, self-hosted via `next/font`
+- No database in the repo; leads go through `/api/lead`
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # production build, all pages prerendered
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Lead delivery
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+`POST /api/lead` stores each lead and/or emails it. It fails loudly (502, form shows a
+"call us" error) if nothing is configured — leads are never dropped silently.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Env vars (Vercel project settings):
 
-## Learn More
+| Var | Purpose |
+|---|---|
+| `SUPABASE_URL` | Supabase project URL (stores to `public.leads`) |
+| `SUPABASE_SERVICE_ROLE_KEY` | Service-role key, server-only |
+| `RESEND_API_KEY` | Optional: email each lead via Resend |
+| `LEAD_NOTIFY_EMAIL` | Optional: where lead emails go |
+| `LEAD_FROM_EMAIL` | Optional: Resend sender |
+| `NEXT_PUBLIC_SITE_URL` | Canonical origin (canonical tags, sitemap, OG) |
 
-To learn more about Next.js, take a look at the following resources:
+At least one of the Supabase pair or the Resend trio must be set, or every submission 502s.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Content
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+All copy, plans, pricing and availability live in `lib/site.ts` (single source of truth)
+plus `data/captions.json` for photo captions. Photos and blueprints are in
+`public/assets/`. Prices/availability were last confirmed September 2026 — update
+`site.verified` and the `offer` block whenever the owner re-checks them.
 
-## Deploy on Vercel
+## Pages
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`/`, `/floor-plans` (+ 6 model pages), `/available-homes`, `/financing`, `/about`,
+`/our-process`, `/areas`, `/contact`, `/privacy`, `/terms`, `/thank-you`, custom 404.
+SEO: per-page metadata, JSON-LD (GeneralContractor + FAQ), `sitemap.xml`, `robots.txt`.

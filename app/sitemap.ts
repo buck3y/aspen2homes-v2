@@ -1,0 +1,31 @@
+import type { MetadataRoute } from "next";
+import { plans, site } from "@/lib/site";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const statics = [
+    "",
+    "/floor-plans",
+    "/available-homes",
+    "/financing",
+    "/about",
+    "/our-process",
+    "/contact",
+    "/areas",
+    "/privacy",
+    "/terms",
+  ].map((path) => ({
+    url: `${site.url}${path}`,
+    lastModified: new Date(),
+    changeFrequency: "monthly" as const,
+    priority: path === "" ? 1 : 0.7,
+  }));
+
+  const planPages = plans.map((p) => ({
+    url: `${site.url}/floor-plans/${p.slug}`,
+    lastModified: new Date(),
+    changeFrequency: "monthly" as const,
+    priority: 0.8,
+  }));
+
+  return [...statics, ...planPages];
+}
