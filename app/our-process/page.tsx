@@ -30,11 +30,7 @@ export default function ProcessPage() {
   return (
     <>
       <PageHero
-        title={
-          <>
-            From first call <span className="text-clay">to keys</span>
-          </>
-        }
+        title="How it works"
         blurb="Buying a new home shouldn't feel like a black box. Here's exactly how it works with Aspen II Homes — and we put the terms in writing at every step."
       />
       <div className="mx-auto max-w-6xl px-5 py-16">
@@ -65,7 +61,7 @@ export default function ProcessPage() {
 
       <section className="mt-16 grid gap-8 rounded-card bg-ink p-8 text-bone sm:p-10 lg:grid-cols-[1.2fr_1fr] lg:items-center">
         <div>
-          <h2 className="font-display text-2xl font-semibold sm:text-3xl">Start with step 01</h2>
+          <h2 className="font-display text-2xl font-semibold sm:text-3xl">Start with a call</h2>
           <p className="mt-3 text-sm leading-6 text-on-dark-muted">
             A quick call or the form — that&rsquo;s it. We follow up {site.followUp}.
           </p>

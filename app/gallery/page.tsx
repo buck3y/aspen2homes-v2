@@ -17,7 +17,7 @@ export default function GalleryPage() {
   return (
     <>
       <PageHero
-        title="Every model, photographed"
+        title="Photo gallery"
         blurb="Sets labeled by model. Artist renderings are marked and may differ from completed construction; photos may show optional upgrades or furnishings that are not standard."
       />
       <div className="mx-auto max-w-6xl space-y-16 px-5 py-16">

@@ -13,11 +13,7 @@ export default function AreasPage() {
   return (
     <>
       <PageHero
-        title={
-          <>
-            Tehachapi and <span className="text-clay">eastern Kern County</span>
-          </>
-        }
+        title="Where we build"
         blurb={`${availability.reservingNow}.${availability.waitlistSentence} Everywhere else we serve, availability is confirmed case by case — call us and we'll tell you what's currently possible.`}
       />
       <div className="mx-auto max-w-6xl px-5 py-16">

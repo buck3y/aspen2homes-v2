@@ -13,7 +13,7 @@ export default function WeatherGuide() {
   return (
     <>
       <PageHero
-        title="Building a home for Tehachapi's weather"
+        title="Tehachapi weather and new homes"
         blurb="Reviewed October 2026. Use the checklist below to compare any builder, including us."
       />
 

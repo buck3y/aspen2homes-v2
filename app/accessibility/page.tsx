@@ -12,7 +12,7 @@ export default function AccessibilityPage() {
   return (
     <>
       <PageHero
-        title="Built to be usable by everyone"
+        title="Accessibility"
         blurb="Last reviewed October 2026. We aim to meet WCAG 2.2 level AA and fix problems as we find them. This site has not had an independent audit."
       />
       <section className="py-14">

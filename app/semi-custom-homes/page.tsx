@@ -13,7 +13,7 @@ export default function SemiCustomPage() {
   return (
     <>
       <PageHero
-        title="A proven plan, your finishes"
+        title="Semi-custom homes"
         blurb="Pick one of six floor plans and personalize the details that matter most. A guided path to a brand-new home without designing from a blank page."
       />
 

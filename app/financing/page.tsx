@@ -13,11 +13,7 @@ export default function FinancingPage() {
   return (
     <>
       <PageHero
-        title={
-          <>
-            Get into your new home with <span className="text-clay">options that work</span>
-          </>
-        }
+        title="Financing"
         blurb="From 0% down first-time buyer programs to early-buyer credits, we'll introduce you to lenders and explain what may apply to your reservation."
       />
       <div className="mx-auto max-w-6xl px-5 py-16">

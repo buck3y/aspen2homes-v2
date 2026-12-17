@@ -120,7 +120,7 @@ export default function HomePage() {
           </div>
           <div className="mx-auto mt-16 grid max-w-4xl gap-10 lg:grid-cols-[1fr_1fr] lg:items-center">
             <div>
-              <h3 className="text-2xl font-display font-semibold tracking-tight text-ink">Ready when you are</h3>
+              <h3 className="text-2xl font-display font-semibold tracking-tight text-ink">Get in touch</h3>
               <p className="mt-3 text-sm leading-6 text-muted">
                 Tell us your budget and timeline, and we&rsquo;ll follow up within 30 minutes
                 during business hours. Prefer to talk? Call{""}

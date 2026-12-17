@@ -25,11 +25,7 @@ export default function AvailableHomesPage() {
   return (
     <>
       <PageHero
-        title={
-          <>
-            First release: <span className="text-clay">one home.</span>
-          </>
-        }
+        title="Reserve a home"
         blurb={`One home, from ${usd(offer.from)}, move-in in about ${offer.moveIn}. Reserve it and pick your finishes before it's built.`}
       />
 

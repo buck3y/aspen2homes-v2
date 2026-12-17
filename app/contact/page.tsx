@@ -13,11 +13,7 @@ export default function ContactPage() {
   return (
     <>
       <PageHero
-        title={
-          <>
-            Let&rsquo;s talk <span className="text-clay">about your home</span>
-          </>
-        }
+        title="Contact us"
         blurb={`Questions about lots, models, financing or timelines? Call, email, or send the form — we follow up ${site.followUp}.`}
       />
       <div className="mx-auto max-w-6xl px-5 py-16">

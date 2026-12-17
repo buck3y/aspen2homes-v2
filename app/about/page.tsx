@@ -13,11 +13,7 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
-        title={
-          <>
-            Local builders, <span className="text-clay">not a national franchise</span>
-          </>
-        }
+        title="About us"
       />
       <div className="mx-auto max-w-6xl px-5 py-16">
       <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
