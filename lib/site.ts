@@ -47,7 +47,6 @@ const countWord = (n: number) =>
 const releaseHomes = offer.release.filter(([h]) => /^Home /.test(h));
 const reservingHomes = releaseHomes.filter(([, s]) => s === "Reserving").map(([h]) => h);
 const verb = reservingHomes.length > 1 ? "are" : "is";
-const waitlistRow = offer.release.find(([h]) => h === "Phase 2");
 
 export const availability = {
   releaseCount: countWord(releaseHomes.length),
@@ -59,7 +58,6 @@ export const availability = {
   nowReserving: reservingHomes.length
     ? `${joinList(reservingHomes)} now reserving`
     : "Availability by request",
-  waitlistSentence: waitlistRow ? ` ${waitlistRow[0]} has a waitlist.` : "",
   allReserving: reservingHomes.length > 0 && reservingHomes.length === releaseHomes.length,
 };
 

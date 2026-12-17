@@ -14,7 +14,7 @@ export default function AreasPage() {
     <>
       <PageHero
         title="Where we build"
-        blurb={`${availability.reservingNow}.${availability.waitlistSentence} Everywhere else we serve, availability is confirmed case by case — call us and we'll tell you what's currently possible.`}
+        blurb={`${availability.reservingNow}.Everywhere else we serve, availability is confirmed case by case — call us and we'll tell you what's currently possible.`}
       />
       <div className="mx-auto max-w-6xl px-5 py-16">
       <div className="grid gap-5 sm:grid-cols-2">

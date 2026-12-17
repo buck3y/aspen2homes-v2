@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
+import MobileActionBar from "@/components/MobileActionBar";
 import Footer from "@/components/Footer";
 import { site } from "@/lib/site";
 
@@ -67,7 +68,7 @@ const orgSchema = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${body.variable} ${mono.variable}`}>
-      <body className="flex min-h-dvh flex-col overflow-x-clip">
+      <body className="flex min-h-dvh flex-col overflow-x-clip pb-16 md:pb-0">
         {/* Apply the persisted theme before first paint */}
         <script
           dangerouslySetInnerHTML={{
@@ -87,7 +88,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         <main id="main" className="flex-1">{children}</main>
         <Footer />
-      </body>
+      <MobileActionBar />
+    </body>
     </html>
   );
 }
