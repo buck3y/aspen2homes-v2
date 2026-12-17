@@ -8,6 +8,7 @@ import Faq from"@/components/Faq";
 import {
   buyingSteps,
   cardKitchenPhoto,
+  faq,
   fromShort,
   offer,
   plans,
