@@ -16,7 +16,7 @@ function popupHtml(title: string, sub: string, query: string) {
   );
 }
 
-export default function ServiceMap() {
+export default function ServiceMap({ officeOnly = false, className = "h-[420px] w-full" }: { officeOnly?: boolean; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -30,14 +30,17 @@ export default function ServiceMap() {
       const L = (await import("leaflet")).default;
       if (cancelled || !el) return;
 
-      const map = L.map(el, { scrollWheelZoom: false }).setView([35.2, -118.2], 9);
+      const map = L.map(el, { scrollWheelZoom: false }).setView(
+        officeOnly ? [officeSpot.lat, officeSpot.lon] : [35.2, -118.2],
+        officeOnly ? 15 : 9,
+      );
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 17,
       attribution:
         '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
     }).addTo(map);
 
-    for (const s of serviceAreaSpots) {
+    if (!officeOnly) for (const s of serviceAreaSpots) {
       L.circleMarker([s.lat, s.lon], {
         radius: 8,
         color: CLAY,
@@ -67,5 +70,5 @@ export default function ServiceMap() {
     };
   }, []);
 
-  return <div ref={ref} className="h-[420px] w-full" aria-label="Map of the areas Aspen II Homes builds in" />;
+  return <div ref={ref} className={className} aria-label={officeOnly ? "Map of the Aspen II Homes office in Tehachapi" : "Map of the areas Aspen II Homes builds in"} />;
 }
