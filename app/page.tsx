@@ -91,7 +91,7 @@ export default function HomePage() {
               href="https://www.buildzoom.com/contractor/aspen-ii-homes-ca"
               target="_blank"
               rel="noreferrer"
-              className="mt-8 inline-flex flex-wrap items-center gap-x-2 gap-y-1 self-start rounded-full bg-black/45 px-5 py-2 backdrop-blur-md"
+              className="mt-12 inline-flex flex-wrap items-center gap-x-2 gap-y-1 self-start rounded-full bg-black/45 px-5 py-2 backdrop-blur-md md:ml-16"
             >
               <span className="text-xs font-semibold tracking-wide text-[#f5efe2]">BuildZoom score</span>
               <span className="tnum text-base font-semibold text-[#f5efe2]">116</span>
