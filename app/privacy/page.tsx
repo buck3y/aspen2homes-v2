@@ -16,8 +16,7 @@ export default function PrivacyPage() {
         <section>
           <h2>What we collect</h2>
           <p>
-            When you submit a form on this website we collect the information you give us —
-            typically your name, phone number, email address and message. If you call or email us,
+            When you submit a form on this website we collect the information you give us: typically your name, phone number, email address and message. If you call or email us,
             we keep that correspondence too.
           </p>
         </section>

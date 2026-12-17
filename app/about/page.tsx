@@ -16,7 +16,7 @@ export default function AboutPage() {
         title="About us"
       />
       <div className="mx-auto max-w-6xl px-5 py-16">
-      <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
+      <div className="grid gap-10 lg:grid-cols-2 lg:items-start">
         <div>
           <p className="mt-5 text-base leading-7 text-muted">
             Aspen II Homes is a local new home builder based in Tehachapi. The same owners have
@@ -26,7 +26,7 @@ export default function AboutPage() {
           </p>
           <p className="mt-4 text-base leading-7 text-muted">
             We know the building regulations, suppliers and subcontractors in the areas we serve.
-            That local knowledge is why we can give you realistic timelines — and why we answer
+            That local knowledge is why we can give you realistic timelines, and why we answer
             the phone ourselves.
           </p>
           <p className="mt-8 text-base font-medium text-ink">
@@ -48,7 +48,7 @@ export default function AboutPage() {
         <h2 className="font-display text-2xl font-semibold text-ink">Where we build</h2>
         <p className="mt-3 max-w-3xl text-sm leading-6 text-muted">
           Our current release is The California Ranch in Tehachapi. We also take inquiries from buyers in
-          these communities — availability is confirmed case by case:
+          these communities: availability is confirmed case by case:
         </p>
         <ul className="mt-5 flex flex-wrap gap-2.5">
           {serviceAreaNames.map((n) => (

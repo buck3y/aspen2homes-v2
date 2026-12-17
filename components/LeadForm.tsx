@@ -17,7 +17,7 @@ const HOME_OPTIONS: [string, string][] = [
   ["", "Which home? (not sure yet)"],
   ...offer.release.map(
     ([name, status]) =>
-      [name, `${name} — ${status === "Reserving" ? "reserving now" : "waitlist"}`] as [string, string],
+      [name, `${name}: ${status === "Reserving" ? "reserving now" : "waitlist"}`] as [string, string],
   ),
   ["Other", "A different model / not a release home"],
 ];
@@ -76,7 +76,7 @@ export default function LeadForm({
   if (state === "ok") {
     return (
       <div className="rounded-card border border-sand bg-sand-2 p-8 text-center" role="status">
-        <p className="font-display text-2xl text-ink">Got it — thank you.</p>
+        <p className="font-display text-2xl text-ink">Got it. Thank you.</p>
         <p className="mt-2 text-sm text-muted">
           We&rsquo;ll follow up {site.followUp}. Prefer to talk now? Call{" "}
           <a className="font-semibold text-clay" href={site.phoneHref}>

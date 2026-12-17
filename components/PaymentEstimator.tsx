@@ -6,8 +6,7 @@ import { usd } from "@/lib/site";
 
 const round0 = (n: number) => usd(Math.round(n));
 
-const field =
-  "mt-1.5 w-full rounded-card border border-sand bg-paper px-3 py-2 text-sm text-ink";
+const field = "field mt-1.5";
 
 export default function PaymentEstimator() {
   const [price, setPrice] = useState(459000);
@@ -30,8 +29,7 @@ export default function PaymentEstimator() {
     <section className="mt-16">
       <h2 className="font-display text-2xl font-semibold text-ink">Payment estimator</h2>
       <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">
-        Type your numbers for a rough monthly payment. Example only — taxes, insurance and HOA are
-        not included, and your rate and approval come from a lender. 0% down may be available for
+        Type your numbers for a rough monthly payment. Example only: taxes, insurance and HOA are not included, and your rate and approval come from a lender. 0% down may be available for
         eligible first-time buyers.
       </p>
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

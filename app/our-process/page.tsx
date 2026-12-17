@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 const detailSteps: [string, string][] = [
   [
     "Tell us your goals",
-    "Share what you're looking for — budget range, timeline, financing questions. A quick call or form is all it takes.",
+    "Share what you're looking for: budget range, timeline, financing questions. A quick call or form is all it takes.",
   ],
   [
     "We explain your options",
@@ -28,7 +28,7 @@ export default function ProcessPage() {
     <>
       <PageHero
         title="How it works"
-        blurb="Buying a new home shouldn't feel like a black box. Here's exactly how it works with Aspen II Homes — and we put the terms in writing at every step."
+        blurb="Buying a new home shouldn't feel like a black box. Here's exactly how it works with Aspen II Homes, and we put the terms in writing at every step."
       />
       <div className="mx-auto max-w-6xl px-5 py-16">
       <div className="grid gap-10 sm:grid-cols-3">
@@ -47,7 +47,7 @@ export default function ProcessPage() {
         <LeadForm
           intent="process"
           title="Send us a message"
-          blurb={`A quick call or the form — that's it. We follow up ${site.followUp}.`}
+          blurb={`A quick call or the form. That's it. We follow up ${site.followUp}.`}
         />
       </div>
       </div>

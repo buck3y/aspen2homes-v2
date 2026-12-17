@@ -15,7 +15,7 @@ export default function AreasPage() {
     <>
       <PageHero
         title="Where we build"
-        blurb={`${availability.reservingNow}.Everywhere else we serve, availability is confirmed case by case — call us and we'll tell you what's currently possible.`}
+        blurb="The California Ranch is reserving now in Tehachapi. Everywhere else we serve, availability is confirmed case by case. Call us and we'll tell you what's currently possible."
       />
       <div className="mx-auto max-w-6xl px-5 py-16">
       <div className="grid gap-5 sm:grid-cols-2">
@@ -23,10 +23,9 @@ export default function AreasPage() {
           <p className="label text-clay">Current release</p>
           <h2 className="mt-2 font-display text-2xl font-semibold text-ink">Tehachapi</h2>
           <p className="mt-2 text-sm leading-6 text-muted">
-            Home of {offer.community}: {usd(offer.from)} from, {offer.sqft.toLocaleString("en-US")}{" "}
-            sq ft, about {offer.moveIn} to move-in. {availability.reservingList} reserving now.
+            From {usd(offer.from)}: {offer.sqft.toLocaleString("en-US")} sq ft, about {offer.moveIn} to move-in. Reserving now.
           </p>
-          <Link href="/floor-plans/sunset-retreat" className="btn-primary mt-5">
+          <Link href="/floor-plans/sunset-retreat" className="mt-5 inline-flex items-center rounded-full border-2 border-ink px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-ink hover:text-paper">
             See availability
           </Link>
         </div>
@@ -46,11 +45,6 @@ export default function AreasPage() {
               </li>
             ))}
           </ul>
-          <p className="mt-4 text-sm leading-6 text-muted">
-            Golden Hills, Bear Valley Springs, Stallion Springs, Cummings Valley, California City,
-            Mojave and Ridgecrest buyers: we confirm land, build and model availability case by
-            case.
-          </p>
         </div>
       </div>
 
@@ -73,7 +67,7 @@ export default function AreasPage() {
             Don&rsquo;t see your community?
           </h2>
           <p className="mt-3 text-sm leading-6 text-muted">
-            Ask anyway — we build throughout Tehachapi and eastern Kern County, and new opportunities
+            Ask anyway: we build throughout Tehachapi and eastern Kern County, and new opportunities
             come up. Or call <a className="font-semibold text-clay" href={site.phoneHref}>{site.phone}</a>.
           </p>
         </div>

@@ -28,10 +28,10 @@ export default function CookieBanner() {
     <div
       role="region"
       aria-label="Analytics consent"
-      className="fixed inset-x-0 bottom-16 z-50 border-t border-paper/10 bg-ink px-5 py-4 text-paper md:bottom-0"
+      className="fixed inset-x-0 bottom-16 z-50 border-t border-paper/10 bg-ink px-4 py-3 text-paper md:bottom-0 md:px-5 md:py-4"
     >
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-4 gap-y-2 text-center">
-        <p className="text-sm text-paper/90">
+        <p className="text-xs leading-5 text-paper/90 md:text-sm">
           We use measurement tools (Google Analytics and Microsoft Clarity) to see how this site
           is used. Nothing loads without your yes.{" "}
           <Link href="/privacy" className="font-semibold text-paper underline">

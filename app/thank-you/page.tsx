@@ -13,7 +13,7 @@ export default function ThankYouPage() {
       <span className="flex h-16 w-16 items-center justify-center rounded-full bg-sand-2 font-display text-3xl text-clay" aria-hidden>
         ✓
       </span>
-      <h1 className="mt-6 font-display text-4xl font-semibold text-ink">Thank you — we got it.</h1>
+      <h1 className="mt-6 font-display text-4xl font-semibold text-ink">Thank you. We got it.</h1>
       <p className="mt-4 max-w-xl text-base leading-7 text-muted">
         We&rsquo;ll follow up {site.followUp}. If it&rsquo;s urgent, call us and we&rsquo;ll take care
         of you right away.

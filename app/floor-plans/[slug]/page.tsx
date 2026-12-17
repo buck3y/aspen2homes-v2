@@ -72,7 +72,7 @@ export default async function PlanPage({ params }: Props) {
           )}
 
       <div className="mt-6 grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:items-start">
-        <div>
+        <div className="min-w-0">
           <div className="mt-8">
             <PhotoGallery photos={plan.photos} captions={photos.map((ph) => ph.caption)} />
           <dl className="mt-8 grid gap-6 sm:grid-cols-3 lg:grid-cols-5">
@@ -98,13 +98,13 @@ export default async function PlanPage({ params }: Props) {
           </div>
         </div>
 
-        <div id="reserve" className="scroll-mt-24 lg:sticky lg:top-24">
+        <div id="reserve" className="min-w-0 scroll-mt-24 lg:sticky lg:top-24">
           <LeadForm
             intent={`plan:${plan.slug}`}
             title={plan.firstRelease ? `Reserve ${plan.name}` : `Ask about ${plan.name}`}
             blurb={
               plan.firstRelease
-                ? "Phase 1 homes are reserving now. Send this form and we'll follow up within 30 minutes during business hours."
+                ? "First-release homes are reserving now. Send this form and we'll follow up within 30 minutes during business hours."
                 : "We'll send current pricing, availability and what's customizable on this model."
             }
           />
