@@ -34,25 +34,16 @@ export default function ProcessPage() {
         blurb="Buying a new home shouldn't feel like a black box. Here's exactly how it works with Aspen II Homes — and we put the terms in writing at every step."
       />
       <div className="mx-auto max-w-6xl px-5 py-16">
-      <ol className="space-y-6">
+      <ol className="max-w-3xl space-y-8">
         {detailSteps.map(([title, text, points], i) => (
-          <li
-            key={title}
-            className="grid gap-6 rounded-card bg-card border border-sand p-7 sm:grid-cols-[auto_1fr_1fr] sm:items-start sm:p-9"
-          >
-            <p className="font-display text-5xl font-semibold text-sand">
-              {String(i + 1).padStart(2, "0")}
-            </p>
-            <div>
-              <h2 className="font-display text-2xl font-semibold text-ink">{title}</h2>
-              <p className="mt-2 text-sm leading-6 text-muted">{text}</p>
-            </div>
-            <ul className="space-y-2">
+          <li key={title}>
+            <h2 className="font-display text-xl font-semibold text-ink">
+              {i + 1}. {title}
+            </h2>
+            <p className="mt-2 text-sm leading-6 text-muted">{text}</p>
+            <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-ink">
               {points.map((pt) => (
-                <li key={pt} className="flex items-start gap-2.5 text-sm text-ink">
-                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" aria-hidden />
-                  {pt}
-                </li>
+                <li key={pt}>{pt}</li>
               ))}
             </ul>
           </li>
