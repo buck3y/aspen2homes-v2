@@ -48,6 +48,10 @@ export default function Footer() {
                 ["About", "/about"],
                 ["Our Process", "/our-process"],
                 ["Contact", "/contact"],
+                ["Semi-custom homes", "/semi-custom-homes"],
+                ["Buyer guides", "/guides"],
+                ["Areas", "/areas"],
+                ["Gallery", "/gallery"],
               ] as [string, string][]
             ).map(([label, href]) => (
               <li key={href}>

@@ -41,6 +41,24 @@ export default function FinancingPage() {
         ))}
       </div>
 
+      <div className="mt-12 rounded-card border border-sand bg-bone p-7">
+        <p className="text-base font-semibold text-ink">We are a home builder, not a lender.</p>
+        <p className="mt-2 max-w-3xl text-sm leading-6 text-muted">
+          Programs are offered by lenders and are subject to eligibility, approval and terms. Ask us for
+          the current warranty document and what it covers, and we put every incentive term in writing
+          before you rely on it.
+        </p>
+        <p className="mt-3 text-sm">
+          <Link href="/guides/first-time-buyer-programs-kern-county" className="font-semibold text-clay hover:underline">
+            First-time buyer programs
+          </Link>{" "}
+          &middot;{" "}
+          <Link href="/guides/new-home-costs-tehachapi" className="font-semibold text-clay hover:underline">
+            What to budget for a new home
+          </Link>
+        </p>
+      </div>
+
       <div className="mt-16 grid gap-8 rounded-card bg-ink p-8 text-bone sm:p-10 lg:grid-cols-[1.2fr_1fr] lg:items-center">
         <div>
           <h2 className="font-display text-2xl font-semibold sm:text-3xl">

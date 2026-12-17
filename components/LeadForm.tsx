@@ -30,11 +30,22 @@ export default function LeadForm({
 }: Props) {
   const [state, setState] = useState<"idle" | "sending" | "ok" | "error">("idle");
   const [home, setHome] = useState(defaultHome);
+  const [msg, setMsg] = useState("");
 
-  // Support deep links like /available-homes?home=Home%201
+  // Support deep links like /available-homes?home=Home%201 and
+  // /contact?interest=lot#form for the conversation CTAs around the site.
   useEffect(() => {
-    const param = new URLSearchParams(window.location.search).get("home");
-    if (param) setHome(param);
+    const q = new URLSearchParams(window.location.search);
+    const homeParam = q.get("home");
+    if (homeParam) setHome(homeParam);
+    const interest = q.get("interest");
+    if (!interest) return;
+    const starters: Record<string, string> = {
+      lot: "I own a lot and want to talk about building on it.",
+      tour: "I'd like to schedule a visit or a call.",
+      unsure: "I'm not sure yet - help me figure out what fits.",
+    };
+    setMsg(starters[interest] ?? `Asking about: ${interest}.`);
   }, []);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -72,7 +83,11 @@ export default function LeadForm({
   }
 
   return (
-    <form onSubmit={onSubmit} className={compact ? "" : "rounded-card bg-card border border-sand p-6 sm:p-8"}>
+    <form
+      id="form"
+      onSubmit={onSubmit}
+      className={compact ? "" : "rounded-card bg-card border border-sand p-6 sm:p-8"}
+    >
       {!compact && (
         <>
           <p className="font-display text-2xl font-semibold text-ink">{title}</p>
@@ -118,6 +133,8 @@ export default function LeadForm({
               id={`${intent}-message`}
               name="message"
               rows={4}
+              value={msg}
+              onChange={(e) => setMsg(e.target.value)}
               placeholder="Budget, timeline, or questions…"
               className="field resize-y"
             />

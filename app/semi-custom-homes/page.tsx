@@ -70,7 +70,7 @@ export default function SemiCustomPage() {
               access, utilities, permits and site conditions need review first.
             </p>
             <Link
-              href="/contact?interest=lot"
+              href="/contact?interest=lot#form"
               className="btn-quiet mt-6 inline-flex !rounded-full !px-6 !py-3"
             >
               Ask about my lot
