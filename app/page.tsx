@@ -101,8 +101,8 @@ export default function HomePage() {
               <span className="inline-flex items-center gap-2">
                 <span className="text-[10px] font-semibold tracking-wider text-[#f5efe2]/80">BZ SCORE</span>
                 <span className="tnum text-base font-semibold text-[#f5efe2]">116</span>
-                <span className="h-1.5 w-10 overflow-hidden rounded-full bg-[#f5efe2]/30" aria-hidden>
-                  <span className="block h-full w-3/5 rounded-full bg-[#3fc0a0]" />
+                <span className="h-1.5 w-8 overflow-hidden rounded-full bg-[#f5efe2]/30" aria-hidden>
+                  <span className="block h-full w-11/12 rounded-full bg-[#3fc0a0]" />
                 </span>
               </span>
               <span className="inline-flex items-center rounded-full bg-white px-2.5 py-1.5">
