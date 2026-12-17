@@ -118,35 +118,6 @@ export default function HomePage() {
         </HeroSlideshow>
       </section>
 
-      <section className="pt-16">
-        <figure className="mx-auto max-w-3xl rounded-2xl border border-sand bg-bone px-8 py-10 sm:px-12">
-          <span
-            className="text-lg tracking-widest text-[#e8a020]"
-            role="img"
-            aria-label="Rated 5 out of 5 stars"
-          >
-            &#9733;&#9733;&#9733;&#9733;&#9733;
-          </span>
-          <blockquote className="mt-4 text-lg leading-8 text-ink">
-            &ldquo;Awesome experience with our home. They were extremely detailed and very
-            communicative and up-front. We had a few requests, including making alterations to the
-            cabinets and fencing, and they were more than happy to oblige. If you want a high
-            quality, brand new house in Ridgecrest, they are definitely the only way to go.&rdquo;
-          </blockquote>
-          <figcaption className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
-            <span className="font-semibold text-ink">Joe D.</span>
-            <span>Ridgecrest home, August 2021</span>
-            <a
-              href="https://www.buildzoom.com/contractor/aspen-ii-homes-ca#!#reviews"
-              target="_blank"
-              rel="noreferrer"
-              className="link-sweep text-ink"
-            >
-              Read all reviews on BuildZoom &#8599;
-            </a>
-          </figcaption>
-        </figure>
-      </section>
 
       <section className="pt-16 pb-24">
         <div className="mx-auto max-w-6xl px-5">
@@ -207,7 +178,36 @@ export default function HomePage() {
             Common questions
           </h2>
           <div className="mx-auto mt-10 max-w-5xl">
-            <Faq />
+            <section className="pt-16">
+        <figure className="mx-auto max-w-3xl rounded-2xl border border-sand bg-bone px-8 py-10 sm:px-12">
+          <span
+            className="text-lg tracking-widest text-[#e8a020]"
+            role="img"
+            aria-label="Rated 5 out of 5 stars"
+          >
+            &#9733;&#9733;&#9733;&#9733;&#9733;
+          </span>
+          <blockquote className="mt-4 text-lg leading-8 text-ink">
+            &ldquo;Awesome experience with our home. They were extremely detailed and very
+            communicative and up-front. We had a few requests, including making alterations to the
+            cabinets and fencing, and they were more than happy to oblige. If you want a high
+            quality, brand new house in Ridgecrest, they are definitely the only way to go.&rdquo;
+          </blockquote>
+          <figcaption className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
+            <span className="font-semibold text-ink">Joe D.</span>
+            <span>Ridgecrest home, August 2021</span>
+            <a
+              href="https://www.buildzoom.com/contractor/aspen-ii-homes-ca#!#reviews"
+              target="_blank"
+              rel="noreferrer"
+              className="link-sweep text-ink"
+            >
+              Read all reviews on BuildZoom &#8599;
+            </a>
+          </figcaption>
+        </figure>
+      </section>
+      <Faq />
           </div>
         </div>
       </section>
