@@ -56,13 +56,18 @@ export default function Header() {
           />
         </Link>
 
-        <nav className="hidden items-center justify-center gap-7 md:flex" aria-label="Main">
+        <nav
+          className="hidden items-center justify-center gap-1 rounded-full md:flex"
+          aria-label="Main"
+        >
           {links.map(([label, href]) => (
             <Link
               key={href}
               href={href}
-              className={`text-sm font-medium transition-colors ${
-                pathname === href ? "text-ink" : "text-muted hover:text-ink"
+              className={`rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
+                pathname === href
+                  ? "bg-sand-2 text-ink"
+                  : "text-muted hover:text-ink"
               }`}
             >
               {label}

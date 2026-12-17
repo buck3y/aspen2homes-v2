@@ -59,7 +59,7 @@ export default function AvailableHomesPage() {
             </div>
           </div>
           <div className="text-sm leading-7 text-muted">
-            <p className="font-display text-xl font-bold tracking-tight text-ink">
+            <p className="font-display text-xl font-semibold tracking-tight text-ink">
               The {offer.community} model, in one line
             </p>
             <p className="mt-2">

@@ -27,7 +27,7 @@ export default function ReserveBoard() {
         {releaseHomes.map(([name, status]) => (
           <div key={name} className="flex flex-col rounded-card bg-card p-6 shadow-soft">
             <div className="flex items-center justify-between gap-3">
-              <p className="font-display text-xl font-bold tracking-tight text-ink">{name}</p>
+              <p className="font-display text-xl font-semibold tracking-tight text-ink">{name}</p>
               <span className="rounded-full bg-clay px-3 py-0.5 text-xs font-semibold text-white">
                 {status}
               </span>
@@ -35,7 +35,7 @@ export default function ReserveBoard() {
             <p className="mt-1 text-sm text-muted">
               {offer.community} model · {offer.sqft.toLocaleString("en-US")} sq ft · 3 bed / 2 bath
             </p>
-            <p className="mt-4 text-2xl font-bold tracking-tight text-ink">
+            <p className="mt-4 text-2xl font-semibold tracking-tight text-ink">
               From {usd(offer.from)}
             </p>
             <p className="mt-1 text-xs text-muted">
@@ -54,7 +54,7 @@ export default function ReserveBoard() {
         {waitlistRows.map(([name, status]) => (
           <div key={name} className="flex flex-col rounded-card bg-bone p-6">
             <div className="flex items-center justify-between gap-3">
-              <p className="font-display text-xl font-bold tracking-tight text-ink">{name}</p>
+              <p className="font-display text-xl font-semibold tracking-tight text-ink">{name}</p>
               <span className="rounded-full bg-taupe px-3 py-0.5 text-xs font-semibold text-ink">
                 {status}
               </span>
@@ -62,7 +62,7 @@ export default function ReserveBoard() {
             <p className="mt-1 text-sm text-muted">
               Not broken ground yet. On the list, you hear first.
             </p>
-            <p className="mt-4 text-2xl font-bold tracking-tight text-ink">Pricing TBA</p>
+            <p className="mt-4 text-2xl font-semibold tracking-tight text-ink">Pricing TBA</p>
             <p className="mt-1 text-xs text-muted">
               Early credit applies when this phase opens.
             </p>
