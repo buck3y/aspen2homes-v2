@@ -66,21 +66,6 @@ export default async function PlanPage({ params }: Props) {
           </h1>
           <p className="mt-2 text-lg text-clay">{plan.headline}</p>
           {plan.price && (
-            <p className="mt-5 font-display text-3xl font-semibold text-clay">
-              From {usd(plan.price)}
-            </p>
-          )}
-          
-
-          <p className="mt-6 rounded-xl bg-bone px-4 py-3 text-xs leading-5 text-muted">
-            <strong className="text-ink">Status:</strong> {plan.status}
-            {plan.dimensions && (
-              <>
-                {" "}
-                <strong className="text-ink">Footprint:</strong> {plan.dimensions}
-              </>
-            )}
-          </p>
       <div className="mt-6 grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:items-start">
         <div>
           <div className="mt-8">
