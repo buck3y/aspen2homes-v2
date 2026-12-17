@@ -1,12 +1,12 @@
-import Link from "next/link";
-import Image from "next/image";
-import type { Plan } from "@/lib/site";
-import { bedroomLabel, coverFor, planUrl, usd } from "@/lib/site";
+import Link from"next/link";
+import Image from"next/image";
+import type { Plan } from"@/lib/site";
+import { bedroomLabel, coverFor, planUrl, usd } from"@/lib/site";
 
 // Card teaser: the summary's first sentence, unless it just repeats the spec
 // line ("3 bedrooms with a 4-bedroom option."), in which case skip ahead.
 function teaser(plan: Plan): string {
-  const sentences = plan.summary.split(". ");
+  const sentences = plan.summary.split(".");
   if (!/^\d+ bedrooms/.test(sentences[0])) return `${sentences[0]}.`;
   return `${sentences[1]}.`;
 }
@@ -25,7 +25,7 @@ export default function PlanCard({ plan }: { plan: Plan }) {
             alt={`${plan.name} exterior`}
             fill
             sizes="(min-width: 768px) 33vw, 90vw"
-            className="duotone object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+            className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
           />
         ) : (
           // No photography yet: show the blueprint instead.
@@ -53,7 +53,7 @@ export default function PlanCard({ plan }: { plan: Plan }) {
           )}
         </div>
         <p className="mt-1 text-sm text-muted">
-          {bedroomLabel(plan)}, {plan.baths} baths, {plan.stories === 1 ? "Single-story" : "Two-story"}
+          {bedroomLabel(plan)}, {plan.baths} baths, {plan.stories === 1 ?"Single-story" :"Two-story"}
         </p>
         <p className="mt-3 text-sm leading-6 text-muted">{teaser(plan)}</p>
         <p className="mt-4 text-sm font-semibold text-clay group-hover:text-clay-hover">

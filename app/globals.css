@@ -1,28 +1,28 @@
 @import "tailwindcss";
 
 @theme {
-  /* Vercel dialect: true black canvas, white type, hairline borders,
-     one blue for chips/links/focus. Tokens keep their old names so every
-     page inherits the retokenization. */
-  --color-ink: #fafafa; /* white type on black */
-  --color-ink-2: #eaeaea;
-  --color-bone: #0a0a0a; /* raised section canvas */
-  --color-paper: #000000; /* true black page canvas */
-  --color-card: #0a0a0a; /* vercel card black */
-  --color-bg: #000000;
-  --color-sand: #1f1f1f; /* hairline borders */
-  --color-sand-2: #141414; /* subtle fills */
-  --color-taupe: #141414; /* waitlist chip */
-  --color-clay: #fafafa; /* monochrome links/chips */
-  --color-clay-hover: #eaeaea;
-  --color-gold: #fafafa; /* white badges */
-  --color-blue: #fafafa; /* focus ring */
+  /* Warm PG dialect: vercel's skeleton, logo-derived colors. Moss green and
+     honey straight from the stripe gradient; warm charcoal and cream instead
+     of pure black and white. Photos stay in full color. */
+  --color-ink: #f3ede2; /* warm cream type */
+  --color-ink-2: #faf6ec;
+  --color-bone: #1c1712; /* raised section canvas */
+  --color-paper: #17130e; /* warm charcoal page canvas */
+  --color-card: #201a14; /* warm raised card */
+  --color-bg: #17130e;
+  --color-sand: #322b22; /* warm hairline borders */
+  --color-sand-2: #262019; /* subtle fills */
+  --color-taupe: #2a241c; /* waitlist chip */
+  --color-clay: #a9b445; /* moss green, from the logo stripes */
+  --color-clay-hover: #c2cc6b;
+  --color-gold: #e2b248; /* honey, from the logo stripes */
+  --color-blue: #a9b445; /* focus ring */
   --color-rust: #e5484d; /* error red */
   --color-olive: #4a5320;
-  --color-sage: #8f8f8f;
-  --color-muted: #888888;
-  --color-on-dark-muted: #8f8f8f;
-  --color-accent-bright: #000000; /* on the inverted white panels */
+  --color-sage: #999083;
+  --color-muted: #a2988a;
+  --color-on-dark-muted: #a2988a;
+  --color-accent-bright: #4a5320; /* moss on the inverted cream panels */
 
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
   --font-display: var(--font-geist), "Helvetica Neue", sans-serif;
@@ -31,21 +31,23 @@
   --radius-card: 1rem; /* soft 16px, zillow/opendoor cards */
 }
 
-/* Vercel light mode: off-white canvas, near-black type, neutral hairlines. */
+/* Light mode: warm off-white canvas, warm near-black type, moss + honey. */
 [data-theme="light"] {
-  --color-ink: #171717;
-  --color-ink-2: #0a0a0a;
-  --color-bone: #fafafa;
-  --color-paper: #fafafa;
+  --color-ink: #221e1a; /* warm near-black type */
+  --color-ink-2: #17130e;
+  --color-bone: #f3eee5; /* warm section canvas */
+  --color-paper: #faf7f2; /* warm off-white page canvas */
   --color-card: #ffffff;
-  --color-bg: #fafafa;
-  --color-sand: #eaeaea;
-  --color-sand-2: #f5f5f5;
-  --color-taupe: #f0f0f0;
-  --color-clay: #171717;
-  --color-clay-hover: #005ecb;
-  --color-gold: #171717;
-  --color-muted: #666666;
+  --color-bg: #faf7f2;
+  --color-sand: #e7e0d4; /* warm hairline borders */
+  --color-sand-2: #f6f1e8; /* subtle fills */
+  --color-taupe: #efe9de; /* waitlist chip */
+  --color-clay: #4a5320; /* moss green, from the logo stripes */
+  --color-clay-hover: #3a4218;
+  --color-gold: #8a6420; /* deep honey for badges on light */
+  --color-blue: #4a5320;
+  --color-muted: #6e6455;
+  --color-accent-bright: #c7cf6e; /* bright moss on the inverted dark panels */
 }
 
 /* Blueprint watermark: light linework on black, dark linework on white. */
@@ -250,9 +252,6 @@ h3 {
 
 /* Warm partial-monochrome treatment for cover photography so color shots
    sit inside the cream/sage world instead of fighting it (magnitude.money). */
-.duotone {
-  filter: grayscale(1) contrast(1.05);
-}
 
 /* One authored moment: the hero settles in once, staggered. */
 @keyframes rise {

@@ -1,9 +1,9 @@
-import Image from "next/image";
-import Link from "next/link";
-import type { Metadata } from "next";
-import LeadForm from "@/components/LeadForm";
-import PlanCard from "@/components/PlanCard";
-import Faq from "@/components/Faq";
+import Image from"next/image";
+import Link from"next/link";
+import type { Metadata } from"next";
+import LeadForm from"@/components/LeadForm";
+import PlanCard from"@/components/PlanCard";
+import Faq from"@/components/Faq";
 import {
   buyingSteps,
   cardKitchenPhoto,
@@ -13,7 +13,7 @@ import {
   site,
   sqftRange,
   usd,
-} from "@/lib/site";
+} from"@/lib/site";
 
 export const metadata: Metadata = {
   title: `Tehachapi Home Builder: Sunset Retreat from ${fromShort}`,
@@ -21,25 +21,16 @@ export const metadata: Metadata = {
 };
 
 const advantage: [string, string, string][] = [
-  [
-    "Financing Advantage",
-    "0% Down",
-    "Own your brand-new home with zero down payment through qualifying financing programs. We also partner with FHA, VA, and conventional lenders.",
+  ["Financing Advantage","0% Down","Own your brand-new home with zero down payment through qualifying financing programs. We also partner with FHA, VA, and conventional lenders.",
   ],
-  [
-    "Limited Phase Incentive",
+  ["Limited Phase Incentive",
     `Up to ${usd(offer.earlyCredit)}`,
     `Reserve early in the phase and apply up to ${usd(offer.earlyCredit)} directly toward floor plan personalization, interior selections, or financing rate buydowns.`,
   ],
-  [
-    "Architectural Freedom",
-    "6 Models",
+  ["Architectural Freedom","6 Models",
     `${sqftRange()} sq ft single- and two-story plans. Every model has a floor plan blueprint, and you choose your finishes.`,
   ],
-  [
-    "Local Tehachapi Heritage",
-    "Since 1994",
-    "Building homes in Tehachapi since 1994, first as Aspen Homes, Inc. and, since 2015, as Aspen II Homes, Inc. California licensed contractor, CSLB #1004058.",
+  ["Local Tehachapi Heritage","Since 1994","Building homes in Tehachapi since 1994, first as Aspen Homes, Inc. and, since 2015, as Aspen II Homes, Inc. California licensed contractor, CSLB #1004058.",
   ],
 ];
 
@@ -117,10 +108,10 @@ export default function HomePage() {
                 alt=""
                 fill
                 sizes="(min-width: 640px) 66vw, 100vw"
-                className="duotone object-cover"
+                className="object-cover"
               />
             </div>
-            <div className="absolute inset-0 bg-gradient-to-r from-[#0a0a0a] via-[#0a0a0a]/85 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#17130e] via-[#0a0a0a]/85 to-transparent" />
             <div className="relative flex flex-col gap-8 p-8 sm:p-12 md:flex-row md:items-center md:justify-between md:p-16">
               <div className="max-w-xl">
                 <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-white md:text-4xl">
@@ -171,14 +162,14 @@ export default function HomePage() {
             {firstRelease.map((p) => (
               <PlanCard key={p.slug} plan={p} />
             ))}
-            <div className="flex flex-col justify-center rounded-card bg-card p-8 border border-sand">
-              <p className="mt-3 max-w-xl text-2xl font-display font-semibold tracking-tight text-ink">
+            <div className="flex flex-col items-center justify-center rounded-card bg-card p-8 text-center border border-sand">
+              <p className="max-w-xl text-2xl font-display font-semibold tracking-tight text-ink">
                 More homes are coming. Hear about phase 2 first.
               </p>
               <p className="mt-2 max-w-xl text-sm leading-6 text-muted">
                 Reserve your spot and get phase 2 pricing and release dates before anyone else.
               </p>
-              <Link href="/contact" className="btn-primary mt-6 self-start">
+              <Link href="/contact" className="btn-primary mt-6">
                 Join the waitlist
               </Link>
             </div>
@@ -215,7 +206,7 @@ export default function HomePage() {
             {buyingSteps.map(([title, text], i) => (
               <li key={title} className="rounded-card bg-card border border-sand p-8 text-center">
                 <p className="text-5xl font-display font-semibold tracking-tight text-sand">
-                  {String(i + 1).padStart(2, "0")}
+                  {String(i + 1).padStart(2,"0")}
                 </p>
                 <p className="mt-4 text-xl font-bold text-ink">{title}</p>
                 <p className="mt-2 text-sm leading-6 text-muted">{text}</p>
@@ -239,7 +230,7 @@ export default function HomePage() {
               <h3 className="text-2xl font-display font-semibold tracking-tight text-ink">Ready when you are</h3>
               <p className="mt-3 text-sm leading-6 text-muted">
                 Tell us your budget and timeline, and we&rsquo;ll follow up within 30 minutes
-                during business hours. Prefer to talk? Call{" "}
+                during business hours. Prefer to talk? Call{""}
                 <a className="font-semibold text-clay" href="tel:+16617768635">(661) 776-8635</a>.
               </p>
             </div>

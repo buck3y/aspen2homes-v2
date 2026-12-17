@@ -1,11 +1,11 @@
-import type { Metadata } from "next";
-import Image from "next/image";
-import PageHero from "@/components/PageHero";
-import ReserveBoard from "@/components/ReserveBoard";
-import { availability, cardKitchenPhoto, offer, site, usd } from "@/lib/site";
+import type { Metadata } from"next";
+import Image from"next/image";
+import PageHero from"@/components/PageHero";
+import ReserveBoard from"@/components/ReserveBoard";
+import { availability, cardKitchenPhoto, offer, site, usd } from"@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Reserve a Home — Sunset Retreat First Release",
+  title:"Reserve a Home — Sunset Retreat First Release",
   description: `Sunset Retreat first release in Tehachapi: ${availability.reservingNow}. From ${usd(offer.from)}, ${offer.sqft.toLocaleString("en-US")} sq ft, about ${offer.moveIn} to move-in.`,
 };
 
@@ -13,8 +13,8 @@ const facts: [string, string][] = [
   ["Starting price", usd(offer.from)],
   ["Model", `${offer.community} model`],
   ["Size", `${offer.sqft.toLocaleString("en-US")} sq ft`],
-  ["Bed / bath", "3 bed (4-bed option) / 2 bath"],
-  ["Stories", "Single"],
+  ["Bed / bath","3 bed (4-bed option) / 2 bath"],
+  ["Stories","Single"],
   ["Est. move-in", `${offer.moveIn}*`],
 ];
 
@@ -67,7 +67,7 @@ export default function AvailableHomesPage() {
               alt="Kitchen with island in the Sunset Retreat model"
               fill
               sizes="(min-width: 1024px) 55vw, 100vw"
-              className="duotone object-cover"
+              className="object-cover"
             />
           </div>
         </div>
