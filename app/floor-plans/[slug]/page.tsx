@@ -75,7 +75,7 @@ export default async function PlanPage({ params }: Props) {
         <div>
           <div className="mt-8">
             <PhotoGallery photos={plan.photos} captions={photos.map((ph) => ph.caption)} />
-          <dl className="mt-8 grid gap-x-10 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
+          <dl className="mt-8 grid gap-6 sm:grid-cols-3 lg:grid-cols-5">
             {(
               [
                 ["Size", `${plan.sqft.toLocaleString("en-US")} sq ft`],
@@ -85,12 +85,9 @@ export default async function PlanPage({ params }: Props) {
                 ["Garage", plan.garage ?? "—"],
               ] as [string, string][]
             ).map(([k, v]) => (
-              <div
-                key={k}
-                className="flex items-baseline justify-between gap-4 border-b border-sand pb-2"
-              >
-                <dt className="text-xs font-medium text-muted">{k}</dt>
-                <dd className="text-sm font-semibold text-ink">{v}</dd>
+              <div key={k}>
+                <dt className="text-xs font-medium tracking-wide text-muted">{k}</dt>
+                <dd className="mt-1 text-base font-semibold text-ink">{v}</dd>
               </div>
             ))}
           </dl>
