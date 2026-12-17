@@ -88,32 +88,33 @@ export default function HomePage() {
       {/* Hero — vercel.com: black canvas, headline left, glowing mark center, facts right */}
       <section className="relative overflow-hidden">
         {/* Mobile: copy on cream first, then the photo as a whole card */}
-        <div className="mx-auto max-w-6xl px-5 pb-8 pt-12 md:hidden">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="rounded-full bg-ink px-4 py-1.5 text-xs font-semibold tracking-wide text-paper">
+        <div className="mx-auto max-w-6xl px-5 pb-6 pt-9 md:hidden">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="rounded-full bg-ink px-3 py-1 text-[11px] font-semibold tracking-wide text-paper">
               Now reserving
             </span>
-            <span className="text-sm text-muted">
-              The first home at {offer.community}, {offer.city}
+            <span className="text-xs text-muted">
+              {offer.community}, {offer.city}
             </span>
           </div>
-          <h1 className="mt-6 font-display text-5xl font-semibold leading-[0.98] tracking-tight text-ink">
+          <h1 className="mt-5 font-display text-4xl font-semibold leading-[1.02] tracking-tight text-ink">
             Reserve your home now
           </h1>
-          <p className="mt-5 max-w-md text-lg leading-8 text-muted">
+          <p className="mt-4 max-w-md text-base leading-7 text-muted">
             The California Ranch model: 1,715 sq ft, 3 bedrooms with a 4-bedroom option, 2 baths. About{" "}
             {offer.moveIn} to move-in.
           </p>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Link href="/floor-plans/sunset-retreat#reserve" className="btn-primary !rounded-full !px-6 !py-3">
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <Link href="/floor-plans/sunset-retreat#reserve" className="btn-primary !rounded-full !px-5 !py-2.5 text-sm">
               Reserve a home
             </Link>
           </div>
-          <p className="tnum mt-8 text-base font-semibold tracking-wide text-ink">
+          <p className="tnum mt-6 text-sm font-medium text-muted">
             From {usd(offer.from)} &middot; 1,715 sq ft &middot; 3 bedrooms (4-bed option) &middot; 2 baths
           </p>
         </div>
-        <HeroSlideshow photos={photos} wrapperClassName="aspect-[4/3] w-full md:aspect-auto">
+        <div className="px-4 pb-5 md:px-0 md:pb-0">
+        <HeroSlideshow photos={photos} wrapperClassName="aspect-[4/3] w-full rounded-card md:aspect-auto md:rounded-none">
           <div aria-hidden className="absolute inset-0 hidden bg-gradient-to-r from-black/75 via-black/45 to-black/10 md:block" />
           <div className="absolute inset-x-0 top-6 z-10 hidden justify-center px-5 md:flex">
             <div className="flex flex-wrap items-center justify-center gap-3 rounded-full bg-black/45 px-5 py-2 backdrop-blur-md">
@@ -146,7 +147,8 @@ export default function HomePage() {
             "absolute bottom-10 left-1/2 z-10 hidden -translate-x-1/2 flex-wrap items-center justify-center gap-x-4 gap-y-2 rounded-full bg-black/45 px-5 py-2.5 backdrop-blur-md md:inline-flex",
           )}
         </HeroSlideshow>
-        <div className="mx-auto max-w-6xl px-5 pt-6 text-center md:hidden">
+        </div>
+        <div className="mx-auto max-w-6xl px-5 pb-6 text-center md:hidden">
           {bzBadge(
             "mx-auto inline-flex flex-wrap items-center justify-center gap-x-4 gap-y-2 rounded-full bg-ink px-5 py-2.5",
           )}
