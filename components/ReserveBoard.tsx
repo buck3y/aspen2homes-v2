@@ -27,7 +27,7 @@ export default function ReserveBoard() {
   const single = releaseHomes.length + waitlistRows.length === 1;
 
   return (
-    <div>
+    <div id="reserve" className="scroll-mt-24">
       <div
         className={
           single
