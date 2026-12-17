@@ -85,24 +85,25 @@ export default async function PlanPage({ params }: Props) {
         <div>
           <div className="mt-8">
             <PhotoGallery photos={plan.photos} captions={photos.map((ph) => ph.caption)} />
-          <div className="mt-5 flex flex-wrap gap-2 text-sm">
-            {[
-              `${plan.sqft.toLocaleString("en-US")} sq ft`,
-              bedroomLabel(plan),
-              `${plan.baths} baths`,
-              plan.stories === 1 ? "Single-story" : "Two-story",
-              plan.garage ?? undefined,
-            ]
-              .filter(Boolean)
-              .map((chip) => (
-                <span
-                  key={chip as string}
-                  className="rounded-full border border-sand bg-bone px-4 py-1.5 font-medium text-ink"
-                >
-                  {chip}
-                </span>
-              ))}
-          </div>
+          <dl className="mt-8 grid gap-x-10 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
+            {(
+              [
+                ["Size", `${plan.sqft.toLocaleString("en-US")} sq ft`],
+                ["Bedrooms", bedroomLabel(plan)],
+                ["Baths", String(plan.baths)],
+                ["Stories", plan.stories === 1 ? "Single-story" : "Two-story"],
+                ["Garage", plan.garage ?? "—"],
+              ] as [string, string][]
+            ).map(([k, v]) => (
+              <div
+                key={k}
+                className="flex items-baseline justify-between gap-4 border-b border-sand pb-2"
+              >
+                <dt className="text-xs font-medium text-muted">{k}</dt>
+                <dd className="text-sm font-semibold text-ink">{v}</dd>
+              </div>
+            ))}
+          </dl>
             <p className="mt-3 text-xs leading-5 text-muted">
               Renderings are artist concepts and may differ from completed construction. Photos may
               show optional upgrades or furnishings that are not standard.

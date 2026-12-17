@@ -84,7 +84,7 @@ export default function Header() {
               </svg>
               {site.phone}
             </a>
-          <Link href="/floor-plans/sunset-retreat#reserve" className="btn-primary !rounded-full !px-4 !py-2">
+          <Link href="/floor-plans/sunset-retreat#reserve" className="hidden items-center rounded-full border-2 border-ink px-5 py-2.5 text-base font-semibold text-ink transition-colors hover:bg-ink hover:text-paper sm:inline-flex">
             Reserve a home
           </Link>
         </div>
@@ -137,7 +137,7 @@ export default function Header() {
               {label}
             </Link>
           ))}
-          <Link href="/floor-plans/sunset-retreat#reserve" className="btn-primary mt-4 w-full !rounded-full">
+          <Link href="/floor-plans/sunset-retreat#reserve" className="mt-4 inline-flex w-full items-center justify-center rounded-full border-2 border-ink px-5 py-2.5 text-base font-semibold text-ink">
             Reserve a home
           </Link>
           <p className="mt-4 px-3 text-xs text-muted">
