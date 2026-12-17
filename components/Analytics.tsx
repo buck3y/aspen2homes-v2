@@ -44,18 +44,22 @@ export default function Analytics() {
 
     const meta = process.env.NEXT_PUBLIC_META_PIXEL_ID;
     if (meta) {
-      const w = window as unknown as { fbq?: ((...a: unknown[]) => void) & { queue?: unknown[]; loaded?: boolean } };
+      type Fbq = {
+        (...args: unknown[]): void;
+        queue?: unknown[];
+        loaded?: boolean;
+        callMethod?: (...args: unknown[]) => void;
+      };
+      const w = window as unknown as { fbq?: Fbq };
       if (!w.fbq) {
-        const push = (...args: unknown[]) => {
-          w.fbq?.queue?.push(args);
-        };
-        w.fbq = Object.assign(
-          (...args: unknown[]) => {
-            if (w.fbq!.callMethod) w.fbq.callMethod(...args);
-            else w.fbq!.queue?.push(args);
-          },
-          { queue: [] as unknown[], loaded: true, push } as object,
-        );
+        const queue: unknown[] = [];
+        const stub = ((...args: unknown[]) => {
+          if (stub.callMethod) stub.callMethod(...args);
+          else queue.push(args);
+        }) as Fbq;
+        stub.queue = queue;
+        stub.loaded = true;
+        w.fbq = stub;
       }
       if (!w.fbq.loaded) {
         const s = document.createElement("script");
