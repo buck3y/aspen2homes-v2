@@ -29,15 +29,6 @@ export default function AvailableHomesPage() {
         blurb={`One home, from ${usd(offer.from)}, move-in in about ${offer.moveIn}. Reserve it and pick your finishes before it's built.`}
       />
 
-      <div className="mx-auto max-w-6xl px-5 pt-12">
-        <h2 className="font-display text-2xl font-semibold text-ink">How reserving works</h2>
-        <ol className="mt-4 grid gap-3 text-sm leading-6 text-muted sm:grid-cols-3">
-          <li><span className="font-semibold text-ink">1.</span> Pick the home on the card below.</li>
-          <li><span className="font-semibold text-ink">2.</span> Send the form. It takes a minute.</li>
-          <li><span className="font-semibold text-ink">3.</span> We call you within 30 minutes during business hours to confirm price, terms and timing.</li>
-        </ol>
-      </div>
-
       <div className="relative mx-auto max-w-6xl px-5 py-16">
         <ReserveBoard />
       </div>
