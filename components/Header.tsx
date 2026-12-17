@@ -39,7 +39,7 @@ export default function Header() {
             alt="Aspen II Homes — Tehachapi, CA, CSLB #1004058"
             width={1265}
             height={952}
-            className="h-11 w-auto"
+            className="h-14 w-auto"
             priority
           />
         </Link>

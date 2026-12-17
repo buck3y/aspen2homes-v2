@@ -13,9 +13,9 @@ export default function Footer() {
             alt="Aspen II Homes — Tehachapi, CA, CSLB #1004058"
             width={1265}
             height={952}
-            className="h-28 w-auto"
+            className="h-36 w-auto"
           />
-          <p className="mt-1 text-sm text-muted">{site.tagline}</p>
+          <p className="mt-2 text-base text-muted">{site.tagline}</p>
           <address className="mt-5 text-sm not-italic leading-6 text-muted">
             <a href={site.mapsUrl} className="hover:text-ink">
               {site.address}
