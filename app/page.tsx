@@ -46,8 +46,7 @@ export default function HomePage() {
     <>
       {/* Hero — vercel.com: black canvas, headline left, glowing mark center, facts right */}
       <section className="relative overflow-hidden">
-        <div className="relative isolate min-h-[78vh]">
-          <HeroSlideshow photos={photos} />
+        <HeroSlideshow photos={photos}>
           <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-black/10" />
           <div className="absolute inset-x-0 top-6 z-10 flex justify-center px-5">
             <div className="flex flex-wrap items-center justify-center gap-3 rounded-full bg-black/45 px-5 py-2 backdrop-blur-md">
@@ -86,7 +85,7 @@ export default function HomePage() {
               From {usd(offer.from)} &middot; 1,715 sq ft &middot; 3 bd + 4-bed option &middot; 2 ba
             </p>
           </div>
-        </div>
+        </HeroSlideshow>
       </section>
 
       {/* Model collection */}
@@ -105,26 +104,6 @@ export default function HomePage() {
               Compare all six floor plans
             </Link>
           </p>
-        </div>
-      </section>
-
-      {/* Steps */}
-      <section className="bg-bone py-24">
-        <div className="mx-auto max-w-6xl px-5">
-          <h2 className="mx-auto mt-3 text-center text-3xl font-display font-semibold tracking-tight text-ink sm:text-4xl">
-            How buying works
-          </h2>
-          <ol className="mt-12 grid gap-6 md:grid-cols-3">
-            {buyingSteps.map(([title, text], i) => (
-              <li key={title} className="rounded-card bg-card border border-sand p-8 text-center">
-                <p className="text-5xl font-display font-semibold tracking-tight text-sand">
-                  {String(i + 1).padStart(2,"0")}
-                </p>
-                <p className="mt-4 text-xl font-bold text-ink">{title}</p>
-                <p className="mt-2 text-sm leading-6 text-muted">{text}</p>
-              </li>
-            ))}
-          </ol>
         </div>
       </section>
 

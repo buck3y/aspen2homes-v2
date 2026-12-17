@@ -2,8 +2,7 @@ import type { Metadata } from"next";
 import Image from"next/image";
 import PageHero from"@/components/PageHero";
 import ReserveBoard from"@/components/ReserveBoard";
-import Gallery from "@/components/Gallery";
-import captions from "@/data/captions.json";
+import PhotoGallery from "@/components/PhotoGallery";
 import { availability, offer, plans, site, usd } from"@/lib/site";
 
 export const metadata: Metadata = {
@@ -12,11 +11,6 @@ export const metadata: Metadata = {
 };
 
 const plan = plans.find((p) => p.slug === "sunset-retreat")!;
-const caps = captions as Record<string, string>;
-const photos = plan.photos.map((src) => ({
-  src,
-  caption: caps[`${plan.folder}/${src.split("/").pop()}`] ?? "",
-}));
 
 const facts: [string, string][] = [
   ["Starting price", usd(offer.from)],
@@ -72,7 +66,7 @@ export default function AvailableHomesPage() {
         <div className="mt-12">
           <h2 className="font-display text-2xl font-semibold text-ink">Photos of the home</h2>
           <div className="mt-5">
-            <Gallery photos={photos} planName={plan.name} />
+            <PhotoGallery photos={plan.photos} />
           </div>
         </div>
         <p className="mx-auto mt-4 max-w-4xl text-xs text-muted">
