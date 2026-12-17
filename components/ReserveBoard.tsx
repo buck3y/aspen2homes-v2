@@ -2,11 +2,13 @@
 
 import { useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import LeadForm from "./LeadForm";
-import { offer, site, usd } from "@/lib/site";
+import { offer, plans, site, usd } from "@/lib/site";
 
 const releaseHomes = offer.release.filter(([home]) => /^Home /.test(home));
 const waitlistRows = offer.release.filter(([home]) => !/^Home /.test(home));
+const releaseSlug = plans.find((p) => p.name === offer.community)?.slug ?? "sunset-retreat";
 
 /**
  * The reservation board: one card per release home plus the waitlist,
@@ -30,13 +32,19 @@ export default function ReserveBoard() {
             key={name}
             className="flex flex-col overflow-hidden rounded-card bg-card border border-sand transition-transform duration-200 hover:-translate-y-0.5"
           >
-            <Image
-              src="/assets/photos/sunset-retreat/01.webp"
-              alt={`${name}: the Sunset Retreat model exterior`}
-              width={1536}
-              height={1024}
-              className="aspect-[16/10] w-full object-cover"
-            />
+            <Link
+              href={`/gallery#${releaseSlug}`}
+              className="block"
+              aria-label={`See photos of the ${name} home`}
+            >
+              <Image
+                src="/assets/photos/sunset-retreat/01.webp"
+                alt={`${name}: the Sunset Retreat model exterior`}
+                width={1536}
+                height={1024}
+                className="aspect-[16/10] w-full object-cover"
+              />
+            </Link>
             <div className="flex flex-1 flex-col p-6">
               <div className="flex items-center justify-between gap-3">
                 <p className="font-display text-xl font-semibold tracking-tight text-ink">{name}</p>

@@ -27,7 +27,7 @@ export default function GalleryPage() {
             caption: caps[src.replace("/assets/photos/", "")] ?? p.name,
           }));
           return (
-            <section key={p.slug}>
+            <section key={p.slug} id={p.slug} className="scroll-mt-24">
               <div className="flex flex-wrap items-baseline gap-3">
                 <h2 className="text-2xl font-semibold tracking-tight text-ink">{p.name}</h2>
                 <span className="rounded-full bg-taupe px-3 py-0.5 text-xs font-semibold text-ink">
