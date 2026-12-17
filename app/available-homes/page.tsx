@@ -30,19 +30,7 @@ export default function AvailableHomesPage() {
       />
 
       <div className="relative mx-auto max-w-6xl px-5 py-16">
-        {/* The subject's own material: the plan drawing, as quiet linework */}
-        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
-          <Image
-            src="/assets/blueprints/sunset-retreat.webp"
-            alt=""
-            fill
-            sizes="42rem"
-            className="object-contain object-right wm"
-          />
-        </div>
-        <div className="relative">
-          <ReserveBoard />
-        </div>
+        <ReserveBoard />
       </div>
 
       <div className="mx-auto max-w-6xl px-5 pb-16">
