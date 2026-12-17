@@ -83,7 +83,7 @@ export default function ContactPage() {
           <LeadForm
             intent="contact"
             title="Send us a message"
-            blurb="Budget, timeline, first-time buyer — anything helps us point you the right way."
+            blurb="Budget, timeline, first-time buyer: anything helps us point you the right way."
           />
         </div>
       </div>
