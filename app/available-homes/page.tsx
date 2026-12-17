@@ -24,10 +24,10 @@ export default function AvailableHomesPage() {
       <PageHero
         title={
           <>
-            First release: <span className="text-clay">two homes.</span>
+            First release: <span className="text-clay">one home.</span>
           </>
         }
-        blurb={`Two homes, from ${usd(offer.from)}, move-in in about ${offer.moveIn}. Reserve one and pick your finishes before it's built.`}
+        blurb={`One home, from ${usd(offer.from)}, move-in in about ${offer.moveIn}. Reserve it and pick your finishes before it's built.`}
       />
 
       <div className="relative mx-auto max-w-6xl px-5 py-16">

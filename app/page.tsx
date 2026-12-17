@@ -55,7 +55,7 @@ export default function HomePage() {
             <div className="flex flex-wrap items-center justify-center gap-3 rounded-full bg-black/45 px-5 py-2 backdrop-blur-md">
               <span className="text-xs font-semibold tracking-wide text-[#f5efe2]">Now reserving</span>
               <span className="text-sm text-[#f5efe2]/85">
-                The first two homes at {offer.community}, {offer.city}
+                The first home at {offer.community}, {offer.city}
               </span>
               <Link
                 href="/floor-plans"
@@ -67,7 +67,7 @@ export default function HomePage() {
           </div>
           <div className="relative mx-auto max-w-7xl px-5 py-28">
             <h1 className="max-w-2xl font-display text-6xl font-semibold leading-[0.98] tracking-tight text-[#f5efe2] md:text-7xl">
-              Two homes.
+              One home.
               <br />
               Reserving now.
             </h1>

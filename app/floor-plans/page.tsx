@@ -22,45 +22,6 @@ export default function FloorPlansPage() {
       />
       <div className="mx-auto max-w-6xl px-5 py-16">
       {/* Comparison table */}
-      <div className="mt-10 overflow-x-auto rounded-card bg-card border border-sand">
-        <table className="w-full min-w-[640px] text-left text-sm">
-          <thead>
-            <tr className="border-b border-sand bg-bone text-xs tracking-wide text-muted uppercase">
-              <th className="px-5 py-3 font-semibold">Model</th>
-              <th className="px-5 py-3 font-semibold">Sq ft</th>
-              <th className="px-5 py-3 font-semibold">Beds</th>
-              <th className="px-5 py-3 font-semibold">Baths</th>
-              <th className="px-5 py-3 font-semibold">Stories</th>
-              <th className="px-5 py-3 font-semibold">Status</th>
-              <th className="px-5 py-3 font-semibold">Price</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-sand">
-            {plans.map((p) => (
-              <tr key={p.slug} className="hover:bg-bone/60">
-                <td className="px-5 py-3.5 font-medium text-ink">{p.name}</td>
-                <td className="px-5 py-3.5 text-muted">{p.sqft.toLocaleString("en-US")}</td>
-                <td className="px-5 py-3.5 text-muted">{bedroomLabel(p)}</td>
-                <td className="px-5 py-3.5 text-muted">{p.baths}</td>
-                <td className="px-5 py-3.5 text-muted">{p.stories === 1 ? "Single" : "Two"}</td>
-                <td className="px-5 py-3.5">
-                  {p.firstRelease ? (
-                    <span className="rounded-full bg-ink px-2.5 py-0.5 text-xs font-semibold text-paper">
-                      Reserving now
-                    </span>
-                  ) : (
-                    <span className="text-xs text-muted">Ask us</span>
-                  )}
-                </td>
-                <td className="px-5 py-3.5 font-semibold text-clay">
-                  {p.price ? `From ${usd(p.price)}` : "Ask us"}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-
       <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {plans.map((p) => (
           <PlanCard key={p.slug} plan={p} />

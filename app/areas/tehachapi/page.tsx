@@ -21,7 +21,7 @@ export default function TehachapiPage() {
         <div className="mx-auto max-w-3xl px-5">
           <ul className="space-y-3 text-base leading-7 text-muted">
             <li>
-              <strong className="text-ink">Sunset Retreat first release</strong>, two homes reserving, with
+              <strong className="text-ink">Sunset Retreat first release</strong>, one home reserving, with
               Phase 2 on a waitlist.
             </li>
             <li>
@@ -41,7 +41,7 @@ export default function TehachapiPage() {
           <div className="rounded-card border border-sand bg-card p-8 text-center">
             <p className="text-lg font-semibold text-ink">Are homes available in Tehachapi now?</p>
             <p className="mt-2 text-sm leading-6 text-muted">
-              Yes. Home 1 and Home 2 are reserving now, from $459,000. Pricing and availability are subject
+              Yes. Home 1 is reserving now, from $459,000. Pricing and availability are subject
               to change, so ask for the current status.
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">

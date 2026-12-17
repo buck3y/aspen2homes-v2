@@ -26,7 +26,7 @@ export default function ReserveBoard() {
 
   return (
     <div>
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid gap-4 md:grid-cols-2">
         {releaseHomes.map(([name, status]) => (
           <div
             key={name}

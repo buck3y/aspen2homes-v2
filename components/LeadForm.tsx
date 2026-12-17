@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { site } from "@/lib/site";
+import { offer, site } from "@/lib/site";
 
 type Props = {
   /** Marks the form's intent, e.g. "contact", "sunset-retreat", "financing". */
@@ -9,15 +9,16 @@ type Props = {
   title?: string;
   blurb?: string;
   compact?: boolean;
-  /** Pre-selects a release home ("Home 1", "Home 2", "Phase 2"). */
+  /** Pre-selects a release home ("Home 1", "Phase 2", ...). */
   defaultHome?: string;
 };
 
 const HOME_OPTIONS: [string, string][] = [
   ["", "Which home? (not sure yet)"],
-  ["Home 1", "Home 1 — reserving now"],
-  ["Home 2", "Home 2 — reserving now"],
-  ["Phase 2", "Phase 2 — waitlist"],
+  ...offer.release.map(
+    ([name, status]) =>
+      [name, `${name} — ${status === "Reserving" ? "reserving now" : "waitlist"}`] as [string, string],
+  ),
   ["Other", "A different model / not a release home"],
 ];
 
