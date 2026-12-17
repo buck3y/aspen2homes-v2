@@ -19,14 +19,14 @@ export default function Footer() {
             alt="Aspen II Homes"
             width={1265}
             height={871}
-            className="h-44 w-auto only-light"
+            className="h-32 w-auto only-light"
           />
           <Image
             src="/assets/logo-full-light.png"
             alt=""
             width={1265}
             height={871}
-            className="h-44 w-auto only-dark"
+            className="h-32 w-auto only-dark"
             aria-hidden
           />
           <p className="mt-2 text-base text-muted">{site.tagline}</p>
@@ -108,20 +108,21 @@ export default function Footer() {
       <div className="border-t border-sand">
         <div className="mx-auto max-w-6xl px-5 py-6 text-xs leading-5 text-muted">
           <p>{disclaimer}</p>
-          <p className="mt-3">
-            © <Year /> {site.currentEntity}. All rights reserved. 
+          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1">
+            <span>
+              © <Year /> {site.currentEntity}. All rights reserved.
+            </span>
             <Link href="/privacy" className="underline hover:text-ink">
               Privacy
-            </Link>{" "}
-            
+            </Link>
             <Link href="/terms" className="underline hover:text-ink">
               Terms
             </Link>
             <Link href="/sms-terms" className="underline hover:text-ink">
               Text terms
-            </Link>{" "}
-            Equal Housing Opportunity
-          </p>
+            </Link>
+            <span>Equal Housing Opportunity</span>
+          </div>
         </div>
       </div>
     </footer>

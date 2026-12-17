@@ -52,6 +52,33 @@ export default function HomePage() {
       acceptedAnswer: { "@type": "Answer", text: a },
     })),
   };
+  const bzBadge = (cls: string) => (
+    <a
+      href="https://www.buildzoom.com/contractor/aspen-ii-homes-ca"
+      target="_blank"
+      rel="noreferrer"
+      className={cls}
+    >
+      <span className="text-sm font-medium text-[#f5efe2]">Top 2% of California contractors</span>
+      <span className="inline-flex items-center gap-2">
+        <span className="text-[10px] font-semibold tracking-wider text-[#f5efe2]/80">BZ SCORE</span>
+        <span className="tnum text-base font-semibold text-[#f5efe2]">116</span>
+        <span className="h-1.5 w-8 overflow-hidden rounded-full bg-[#f5efe2]/30" aria-hidden>
+          <span className="block h-full w-3/4 rounded-full bg-[#3fc0a0]" />
+        </span>
+      </span>
+      <span className="inline-flex items-center rounded-full bg-white px-2.5 py-1.5">
+        <Image
+          src="/assets/buildzoom-logo.png"
+          alt="BuildZoom"
+          width={976}
+          height={140}
+          className="h-3.5 w-auto"
+        />
+      </span>
+    </a>
+  );
+
   return (
     <>
       <script
@@ -60,9 +87,35 @@ export default function HomePage() {
       />
       {/* Hero — vercel.com: black canvas, headline left, glowing mark center, facts right */}
       <section className="relative overflow-hidden">
-        <HeroSlideshow photos={photos}>
-          <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-black/10" />
-          <div className="absolute inset-x-0 top-6 z-10 flex justify-center px-5">
+        {/* Mobile: copy on cream first, then the photo as a whole card */}
+        <div className="mx-auto max-w-6xl px-5 pb-8 pt-12 md:hidden">
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="rounded-full bg-ink px-4 py-1.5 text-xs font-semibold tracking-wide text-paper">
+              Now reserving
+            </span>
+            <span className="text-sm text-muted">
+              The first home at {offer.community}, {offer.city}
+            </span>
+          </div>
+          <h1 className="mt-6 font-display text-5xl font-semibold leading-[0.98] tracking-tight text-ink">
+            Reserve your home now
+          </h1>
+          <p className="mt-5 max-w-md text-lg leading-8 text-muted">
+            The California Ranch model: 1,715 sq ft, 3 bedrooms with a 4-bedroom option, 2 baths. About{" "}
+            {offer.moveIn} to move-in.
+          </p>
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <Link href="/floor-plans/sunset-retreat#reserve" className="btn-primary !rounded-full !px-6 !py-3">
+              Reserve a home
+            </Link>
+          </div>
+          <p className="tnum mt-8 text-base font-semibold tracking-wide text-ink">
+            From {usd(offer.from)} &middot; 1,715 sq ft &middot; 3 bedrooms (4-bed option) &middot; 2 baths
+          </p>
+        </div>
+        <HeroSlideshow photos={photos} wrapperClassName="aspect-[4/3] w-full md:aspect-auto">
+          <div aria-hidden className="absolute inset-0 hidden bg-gradient-to-r from-black/75 via-black/45 to-black/10 md:block" />
+          <div className="absolute inset-x-0 top-6 z-10 hidden justify-center px-5 md:flex">
             <div className="flex flex-wrap items-center justify-center gap-3 rounded-full bg-black/45 px-5 py-2 backdrop-blur-md">
               <span className="text-xs font-semibold tracking-wide text-[#f5efe2]">Now reserving</span>
               <span className="text-base text-[#f5efe2]/85">
@@ -70,52 +123,34 @@ export default function HomePage() {
               </span>
             </div>
           </div>
-          <div className="relative mx-auto flex min-h-[78vh] max-w-7xl flex-col justify-center px-5 pb-20 pt-36 md:pt-20">
+          <div className="relative mx-auto hidden min-h-[78vh] max-w-7xl flex-col justify-center px-5 py-20 md:flex">
             <div className="max-w-2xl">
-            <h1 className="max-w-2xl font-display text-6xl font-semibold leading-[0.98] tracking-tight text-[#f5efe2] md:text-7xl">
-              Reserve your home now
-            </h1>
-            <p className="mt-6 max-w-md text-lg leading-8 text-[#f5efe2]/85">
-              The California Ranch model: 1,715 sq ft, 3 bedrooms with a 4-bedroom option, 2 baths. About{" "}
-              {offer.moveIn} to move-in.
-            </p>
-            <div className="mt-10 flex flex-wrap items-center gap-3">
-              <Link href="/floor-plans/sunset-retreat#reserve" className="btn-on-photo !rounded-full !px-6 !py-3">
-                Reserve a home
-              </Link>
-            </div>
-            <p className="tnum mt-10 text-base font-semibold tracking-wide text-[#f5efe2]/90">
-              From {usd(offer.from)} &middot; 1,715 sq ft &middot; 3 bedrooms (4-bed option) &middot; 2 baths
-            </p>
+              <h1 className="max-w-2xl font-display text-6xl font-semibold leading-[0.98] tracking-tight text-[#f5efe2] md:text-7xl">
+                Reserve your home now
+              </h1>
+              <p className="mt-6 max-w-md text-lg leading-8 text-[#f5efe2]/85">
+                The California Ranch model: 1,715 sq ft, 3 bedrooms with a 4-bedroom option, 2 baths. About{" "}
+                {offer.moveIn} to move-in.
+              </p>
+              <div className="mt-10 flex flex-wrap items-center gap-3">
+                <Link href="/floor-plans/sunset-retreat#reserve" className="btn-on-photo !rounded-full !px-6 !py-3">
+                  Reserve a home
+                </Link>
+              </div>
+              <p className="tnum mt-10 text-base font-semibold tracking-wide text-[#f5efe2]/90">
+                From {usd(offer.from)} &middot; 1,715 sq ft &middot; 3 bedrooms (4-bed option) &middot; 2 baths
+              </p>
             </div>
           </div>
-            <a
-              href="https://www.buildzoom.com/contractor/aspen-ii-homes-ca"
-              target="_blank"
-              rel="noreferrer"
-              className="mx-auto mt-8 inline-flex flex-wrap items-center justify-center gap-x-4 gap-y-2 rounded-full bg-black/45 px-5 py-2.5 backdrop-blur-md md:absolute md:bottom-10 md:left-1/2 md:mx-0 md:mt-0 md:-translate-x-1/2"
-            >
-              <span className="text-sm font-medium text-[#f5efe2]">
-                Top 2% of California contractors
-              </span>
-              <span className="inline-flex items-center gap-2">
-                <span className="text-[10px] font-semibold tracking-wider text-[#f5efe2]/80">BZ SCORE</span>
-                <span className="tnum text-base font-semibold text-[#f5efe2]">116</span>
-                <span className="h-1.5 w-8 overflow-hidden rounded-full bg-[#f5efe2]/30" aria-hidden>
-                  <span className="block h-full w-3/4 rounded-full bg-[#3fc0a0]" />
-                </span>
-              </span>
-              <span className="inline-flex items-center rounded-full bg-white px-2.5 py-1.5">
-                <Image
-                  src="/assets/buildzoom-logo.png"
-                  alt="BuildZoom"
-                  width={976}
-                  height={140}
-                  className="h-3.5 w-auto"
-                />
-              </span>
-            </a>
+          {bzBadge(
+            "absolute bottom-10 left-1/2 z-10 hidden -translate-x-1/2 flex-wrap items-center justify-center gap-x-4 gap-y-2 rounded-full bg-black/45 px-5 py-2.5 backdrop-blur-md md:inline-flex",
+          )}
         </HeroSlideshow>
+        <div className="mx-auto max-w-6xl px-5 pt-6 text-center md:hidden">
+          {bzBadge(
+            "mx-auto inline-flex flex-wrap items-center justify-center gap-x-4 gap-y-2 rounded-full bg-ink px-5 py-2.5",
+          )}
+        </div>
       </section>
 
 
