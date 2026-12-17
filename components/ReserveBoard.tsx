@@ -24,9 +24,17 @@ export default function ReserveBoard() {
     formRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
   }
 
+  const single = releaseHomes.length + waitlistRows.length === 1;
+
   return (
     <div>
-      <div className={`grid gap-4 ${releaseHomes.length + waitlistRows.length > 1 ? "md:grid-cols-2" : "mx-auto max-w-2xl"}`}>
+      <div
+        className={
+          single
+            ? "grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:items-start"
+            : "grid gap-4 md:grid-cols-2"
+        }
+      >
         {releaseHomes.map(([name, status]) => (
           <div
             key={name}
@@ -54,6 +62,10 @@ export default function ReserveBoard() {
               </div>
               <p className="tnum mt-4 text-2xl font-semibold tracking-tight text-ink">
                 From {usd(offer.from)}
+              </p>
+              <p className="mt-2 text-sm text-muted">
+                {offer.sqft.toLocaleString("en-US")} sq ft &middot; 3 bd + 4-bed option &middot; 2 ba
+                &middot; about {offer.moveIn} to move-in
               </p>
               <button
                 type="button"
@@ -101,7 +113,11 @@ export default function ReserveBoard() {
         ))}
       </div>
 
-      <div id="reserve-form" ref={formRef} className="mx-auto mt-10 max-w-2xl scroll-mt-24">
+      <div
+          id="reserve-form"
+          ref={formRef}
+          className={single ? "scroll-mt-24" : "mx-auto mt-10 max-w-2xl scroll-mt-24 md:col-span-2"}
+        >
         <LeadForm
           key={home || "any"}
           intent="reserve"
