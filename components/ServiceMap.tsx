@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { officeSpot, serviceAreaSpots } from "@/lib/site";
 
@@ -24,8 +23,14 @@ export default function ServiceMap() {
     const el = ref.current;
     if (!el || el.dataset.ready) return;
     el.dataset.ready = "1";
+    let cancelled = false;
 
-    const map = L.map(el, { scrollWheelZoom: false }).setView([35.2, -118.2], 9);
+    // Leaflet touches window at module scope, so load it client-side only.
+    void (async () => {
+      const L = (await import("leaflet")).default;
+      if (cancelled || !el) return;
+
+      const map = L.map(el, { scrollWheelZoom: false }).setView([35.2, -118.2], 9);
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 17,
       attribution:
@@ -44,17 +49,22 @@ export default function ServiceMap() {
         .bindPopup(popupHtml(s.name, "", `${s.name}, California`));
     }
 
-    L.circleMarker([officeSpot.lat, officeSpot.lon], {
-      radius: 10,
-      color: GOLD,
-      weight: 3,
-      fillColor: CLAY,
-      fillOpacity: 1,
-    })
-      .addTo(map)
-      .bindPopup(
-        popupHtml("Office & home base", "30330 Horsethief Dr, Tehachapi, CA 93561", "30330 Horsethief Dr, Tehachapi, CA 93561"),
-      );
+      L.circleMarker([officeSpot.lat, officeSpot.lon], {
+        radius: 10,
+        color: GOLD,
+        weight: 3,
+        fillColor: CLAY,
+        fillOpacity: 1,
+      })
+        .addTo(map)
+        .bindPopup(
+          popupHtml("Office & home base", "30330 Horsethief Dr, Tehachapi, CA 93561", "30330 Horsethief Dr, Tehachapi, CA 93561"),
+        );
+    })();
+
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   return <div ref={ref} className="h-[420px] w-full" aria-label="Map of the areas Aspen II Homes builds in" />;
