@@ -21,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/accessibility",
     "/privacy",
     "/terms",
+    "/sms-terms",
   ].map((path) => ({
     url: `${site.url}${path}`,
     lastModified: new Date(),

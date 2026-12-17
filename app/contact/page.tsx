@@ -14,7 +14,7 @@ export default function ContactPage() {
     <>
       <PageHero
         title="Contact us"
-        blurb={`Questions about lots, models, financing or timelines? Call, email, or send the form — we follow up ${site.followUp}.`}
+        blurb={`Questions about lots, models, financing or timelines? Call, email, or send the form — we follow up ${site.followUp}. Sending a question commits you to nothing.`}
       />
       <div className="mx-auto max-w-6xl px-5 py-16">
       <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-start">

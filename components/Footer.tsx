@@ -90,6 +90,9 @@ export default function Footer() {
             
             <Link href="/terms" className="underline hover:text-ink">
               Terms
+            </Link>
+            <Link href="/sms-terms" className="underline hover:text-ink">
+              Text terms
             </Link>{" "}
             Equal Housing Opportunity
           </p>
