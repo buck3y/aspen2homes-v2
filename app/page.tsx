@@ -120,7 +120,7 @@ export default function HomePage() {
           <h2 className="mx-auto mt-3 text-center text-3xl font-display font-semibold tracking-tight text-ink sm:text-4xl">
             Common questions
           </h2>
-          <div className="mx-auto mt-10 max-w-3xl">
+          <div className="mx-auto mt-10 max-w-5xl">
             <Faq />
           </div>
         </div>
