@@ -67,24 +67,6 @@ export default async function PlanPage({ params }: Props) {
             {plan.name}
           </h1>
           <p className="mt-2 text-lg text-clay">{plan.headline}</p>
-          <div className="mt-5 flex flex-wrap gap-2 text-sm">
-            {[
-              `${plan.sqft.toLocaleString("en-US")} sq ft`,
-              bedroomLabel(plan),
-              `${plan.baths} baths`,
-              plan.stories === 1 ? "Single-story" : "Two-story",
-              plan.garage ?? undefined,
-            ]
-              .filter(Boolean)
-              .map((chip) => (
-                <span
-                  key={chip as string}
-                  className="rounded-full border border-sand bg-bone px-4 py-1.5 font-medium text-ink"
-                >
-                  {chip}
-                </span>
-              ))}
-          </div>
           {plan.price && (
             <p className="mt-5 font-display text-3xl font-semibold text-clay">
               From {usd(plan.price)}
@@ -103,6 +85,24 @@ export default async function PlanPage({ params }: Props) {
           </p>
           <div className="mt-8">
             <PhotoGallery photos={plan.photos} captions={photos.map((ph) => ph.caption)} />
+          <div className="mt-5 flex flex-wrap gap-2 text-sm">
+            {[
+              `${plan.sqft.toLocaleString("en-US")} sq ft`,
+              bedroomLabel(plan),
+              `${plan.baths} baths`,
+              plan.stories === 1 ? "Single-story" : "Two-story",
+              plan.garage ?? undefined,
+            ]
+              .filter(Boolean)
+              .map((chip) => (
+                <span
+                  key={chip as string}
+                  className="rounded-full border border-sand bg-bone px-4 py-1.5 font-medium text-ink"
+                >
+                  {chip}
+                </span>
+              ))}
+          </div>
             <p className="mt-3 text-xs leading-5 text-muted">
               Renderings are artist concepts and may differ from completed construction. Photos may
               show optional upgrades or furnishings that are not standard.

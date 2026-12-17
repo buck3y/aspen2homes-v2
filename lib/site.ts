@@ -167,7 +167,7 @@ export const plans: Plan[] = [
     tagline: "Everyday comfort",
     garage: "2-car garage",
     dimensions: "52′ × 58′ overall",
-    status: "Now reserving in the The California Ranch first release",
+    status: "Now reserving in The California Ranch first release",
     headline: "Now reserving in Tehachapi.",
     summary:
       "3 bedrooms with a 4-bedroom option. A welcoming open-concept layout connects the great room, dining area and kitchen, with a breakfast nook opening to a covered patio. The primary suite is a quiet retreat with its own bath and wardrobe.",
