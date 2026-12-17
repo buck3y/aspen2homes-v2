@@ -78,17 +78,13 @@ export default function ProcessPage() {
         </dl>
       </section>
 
-      <section className="mt-16 grid gap-8 rounded-card border border-sand bg-bone p-8 sm:p-10 lg:grid-cols-[1.2fr_1fr] lg:items-center">
-        <div>
-          <h2 className="font-display text-2xl font-semibold text-ink sm:text-3xl">Start with a call</h2>
-          <p className="mt-3 text-sm leading-6 text-muted">
-            A quick call or the form — that&rsquo;s it. We follow up {site.followUp}.
-          </p>
-        </div>
-        <div className="[&_input]:!bg-ink [&_input]:!border-ink-2 [&_input]:!text-bone [&_input]:!placeholder:text-muted/50">
-          <LeadForm intent="process" compact />
-        </div>
-      </section>
+      <div className="mx-auto mt-16 max-w-2xl">
+        <LeadForm
+          intent="process"
+          title="Send us a message"
+          blurb={`A quick call or the form — that's it. We follow up ${site.followUp}.`}
+        />
+      </div>
       </div>
     </>
   );
