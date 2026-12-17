@@ -35,7 +35,7 @@ export default function FinancingPage() {
 
       <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {financing.perks.map(([title, text]) => (
-          <div key={title} className="rounded-card border border-sand bg-paper p-7">
+          <div key={title} className="rounded-card bg-card shadow-soft p-7">
             <h2 className="font-display text-xl font-semibold text-clay">{title}</h2>
             <p className="mt-2.5 text-sm leading-6 text-muted">{text}</p>
           </div>

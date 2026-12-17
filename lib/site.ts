@@ -3,7 +3,7 @@
 
 export const site = {
   name: "Aspen II Homes",
-  tagline: "A Local New Home Builder",
+  tagline: "New homes in Tehachapi, reserving now",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://aspen2homes-v2.vercel.app",
   phone: "(661) 776-8635",
   phoneHref: "tel:+16617768635",

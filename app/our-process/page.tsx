@@ -43,7 +43,7 @@ export default function ProcessPage() {
         {detailSteps.map(([title, text, points], i) => (
           <li
             key={title}
-            className="grid gap-6 rounded-card border border-sand bg-paper p-7 sm:grid-cols-[auto_1fr_1fr] sm:items-start sm:p-9"
+            className="grid gap-6 rounded-card bg-card shadow-soft p-7 sm:grid-cols-[auto_1fr_1fr] sm:items-start sm:p-9"
           >
             <p className="font-display text-5xl font-semibold text-sand">
               {String(i + 1).padStart(2, "0")}
@@ -55,7 +55,7 @@ export default function ProcessPage() {
             <ul className="space-y-2">
               {points.map((pt) => (
                 <li key={pt} className="flex items-start gap-2.5 text-sm text-ink">
-                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-clay" aria-hidden />
+                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" aria-hidden />
                   {pt}
                 </li>
               ))}

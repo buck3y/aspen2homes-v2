@@ -1,14 +1,18 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Fira_Sans } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
 import { site } from "@/lib/site";
 
-const inter = Inter({
+// One family, like homelight/opendoor/zillow: Fira Sans for everything.
+// The wordmark is a condensed cut of the same family, so headings in
+// bold Fira read as the logo's voice without introducing a second face.
+const body = Fira_Sans({
   subsets: ["latin"],
-  variable: "--font-inter",
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-fira",
   display: "swap",
 });
 
@@ -49,7 +53,7 @@ const orgSchema = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en" className={body.variable}>
       <body className="flex min-h-dvh flex-col overflow-x-clip">
         <script
           type="application/ld+json"

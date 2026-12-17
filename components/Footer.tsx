@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import Year from "./Year";
 import { profiles, serviceAreaNames, site, disclaimer } from "@/lib/site";
@@ -7,9 +8,13 @@ export default function Footer() {
     <footer className="mt-24 border-t border-sand bg-bone">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
-          <p className="text-lg font-bold tracking-tight text-ink">
-            Aspen <span className="text-clay">II</span> Homes
-          </p>
+          <Image
+            src="/assets/logo-full.png"
+            alt="Aspen II Homes — Tehachapi, CA, CSLB #1004058"
+            width={1265}
+            height={952}
+            className="h-28 w-auto"
+          />
           <p className="mt-1 text-sm text-muted">{site.tagline}</p>
           <address className="mt-5 text-sm not-italic leading-6 text-muted">
             <a href={site.mapsUrl} className="hover:text-ink">

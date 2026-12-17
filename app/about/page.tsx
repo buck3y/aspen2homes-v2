@@ -64,7 +64,7 @@ export default function AboutPage() {
         </div>
       </div>
 
-      <section className="mt-16 rounded-card border border-sand bg-bone p-8">
+      <section className="mt-16 rounded-card bg-bone shadow-soft p-8">
         <h2 className="font-display text-2xl font-semibold text-ink">Where we build</h2>
         <p className="mt-3 max-w-3xl text-sm leading-6 text-muted">
           Our current release is Sunset Retreat in Tehachapi. We also take inquiries from buyers in

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -29,13 +30,33 @@ export default function Header() {
   }, [pathname]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-sand bg-paper/95 backdrop-blur-sm">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5">
-        <Link href="/" className="text-lg font-bold tracking-tight text-ink">
-          Aspen <span className="text-clay">II</span> Homes
+    <header className="sticky top-0 z-50 border-b border-sand bg-white/95 backdrop-blur-sm">
+      <div className="mx-auto grid max-w-6xl grid-cols-[1fr_auto] items-center gap-4 px-5 py-3 md:grid-cols-[1fr_auto_1fr]">
+        {/* Brand lockup: mark + wordmark, exactly as the logo is drawn */}
+        <Link
+          href="/"
+          className="flex items-center gap-2.5 justify-self-start"
+          aria-label="Aspen II Homes — home"
+        >
+          <Image
+            src="/assets/aspen2-mark-alpha.png"
+            alt=""
+            width={512}
+            height={512}
+            className="h-9 w-auto"
+            priority
+          />
+          <Image
+            src="/assets/logo-wordmark.png"
+            alt="Aspen II Homes"
+            width={1265}
+            height={184}
+            className="h-5 w-auto sm:h-6"
+            priority
+          />
         </Link>
 
-        <nav className="hidden items-center gap-6 md:flex" aria-label="Main">
+        <nav className="hidden items-center justify-center gap-7 md:flex" aria-label="Main">
           {links.map(([label, href]) => (
             <Link
               key={href}
@@ -47,17 +68,20 @@ export default function Header() {
               {label}
             </Link>
           ))}
+        </nav>
+
+        <div className="hidden items-center justify-end gap-4 md:flex">
           <a href={site.phoneHref} className="text-sm font-semibold text-clay hover:text-clay-hover">
             {site.phone}
           </a>
-          <Link href="/contact" className="btn-primary !px-4 !py-2">
-            Get in touch
+          <Link href="/available-homes#reserve" className="btn-primary !px-4 !py-2">
+            Reserve a home
           </Link>
-        </nav>
+        </div>
 
         <button
           type="button"
-          className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-sand md:hidden"
+          className="inline-flex h-9 w-9 items-center justify-center justify-self-end rounded-md border border-sand md:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           aria-label={open ? "Close menu" : "Open menu"}
@@ -87,7 +111,7 @@ export default function Header() {
         <nav
           id="mobile-nav"
           aria-label="Mobile"
-          className="fixed inset-0 top-[57px] z-40 flex flex-col gap-1 bg-paper px-5 py-6 md:hidden"
+          className="fixed inset-0 top-[61px] z-40 flex flex-col gap-1 bg-paper px-5 py-6 md:hidden"
         >
           {links.map(([label, href]) => (
             <Link
@@ -98,14 +122,11 @@ export default function Header() {
               {label}
             </Link>
           ))}
-          <a
-            href={site.phoneHref}
-            className="rounded-md px-3 py-3 text-lg font-semibold text-clay"
-          >
+          <a href={site.phoneHref} className="rounded-md px-3 py-3 text-lg font-semibold text-clay">
             {site.phone}
           </a>
-          <Link href="/contact" className="btn-primary mt-4 w-full">
-            Get in touch
+          <Link href="/available-homes#reserve" className="btn-primary mt-4 w-full">
+            Reserve a home
           </Link>
           <p className="mt-4 px-3 text-xs text-muted">
             {site.address} · {site.hours}

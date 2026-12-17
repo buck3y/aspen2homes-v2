@@ -6,6 +6,7 @@ type LeadBody = {
   email?: string;
   message?: string;
   intent?: string;
+  home?: string; // which release home they want to reserve
   website?: string; // honeypot
 };
 
@@ -32,6 +33,8 @@ export async function POST(req: Request) {
   const email = clean(body.email, 150);
   const message = clean(body.message, 3000);
   const intent = clean(body.intent, 60) || "contact";
+  const home = clean(body.home, 60);
+  const interest = home ? `${intent} — ${home}` : intent;
 
   if (!name || !phone) {
     return NextResponse.json({ ok: false, error: "missing fields" }, { status: 400 });
@@ -51,7 +54,7 @@ export async function POST(req: Request) {
     phone: phone || "not provided",
     email: email || null,
     notes: message || null,
-    interest: intent,
+    interest,
     plan: planMatch ? planMatch[1] : null,
     source: "Website",
     origin_domain: origin,
@@ -61,6 +64,7 @@ export async function POST(req: Request) {
       email,
       message,
       intent,
+      home: home || null,
       receivedAt: new Date().toISOString(),
     },
   };
@@ -100,8 +104,8 @@ export async function POST(req: Request) {
         body: JSON.stringify({
           from: process.env.LEAD_FROM_EMAIL ?? "Aspen II Homes Website <onboarding@resend.dev>",
           to: [notifyTo],
-          subject: `New lead (${intent}): ${name}`,
-          text: `Name: ${name}\nPhone: ${phone}\nEmail: ${email}\nIntent: ${intent}\n\n${message}`,
+          subject: `New lead (${interest}): ${name}`,
+          text: `Name: ${name}\nPhone: ${phone}\nEmail: ${email}\nIntent: ${intent}\nHome: ${home || "-"}\n\n${message}`,
         }),
       });
       emailed = res.ok;

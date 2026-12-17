@@ -3,16 +3,19 @@
 @theme {
   /* GitHub-clean dialect: white canvas, near-black ink, hairline borders,
      one green accent. Tokens keep their old names so pages inherit the change. */
-  --color-ink: #1c1b19; /* warm near-black text */
-  --color-ink-2: #2a2825;
-  --color-bone: #edebe4; /* warm subtle canvas */
-  --color-paper: #f6f5f2; /* warm off-white canvas (tv.chooch.net) */
-  --color-bg: #f6f5f2;
-  --color-sand: #e2dfd6; /* warm hairline borders */
-  --color-sand-2: #e8e5dc; /* subtle fills */
-  --color-clay: #1f883d; /* primary accent (light bg) */
-  --color-clay-hover: #1a7f37;
-  --color-gold: #1f883d; /* legacy accent name -> green */
+  --color-ink: #031126; /* hunt-country text navy */
+  --color-ink-2: #0a1c38;
+  --color-bone: #d5dde6; /* cool light section canvas */
+  --color-paper: #f7f8fa; /* cool white page canvas */
+  --color-card: #ffffff; /* pure white cards */
+  --color-bg: #f7f8fa;
+  --color-sand: #d8dde3; /* cool hairline borders */
+  --color-sand-2: #e8ecf1; /* subtle fills */
+  --color-taupe: #bfb4aa; /* warm neutral band */
+  --color-clay: #467302; /* hunt-country olive: buttons, eyebrows */
+  --color-clay-hover: #365a02;
+  --color-gold: #592014; /* hunt-country rust: badges, stand-out accents */
+  --color-blue: #034c8c; /* hunt-country blue: links, focus */
   --color-rust: #a40e26;
   --color-olive: #4a5320;
   --color-sage: #59636e;
@@ -20,10 +23,10 @@
   --color-on-dark-muted: #a8a49b;
   --color-accent-bright: #4ac26b; /* accent on dark bands */
 
-  --font-display: var(--font-inter), "Helvetica Neue", sans-serif;
-  --font-sans: var(--font-inter), "Helvetica Neue", sans-serif;
+  --font-display: var(--font-fira), "Helvetica Neue", sans-serif;
+  --font-sans: var(--font-fira), "Helvetica Neue", sans-serif;
 
-  --radius-card: 0.375rem; /* GitHub's 6px */
+  --radius-card: 1rem; /* soft 16px, zillow/opendoor cards */
 }
 
 html {
@@ -85,18 +88,18 @@ body {
   cursor: pointer;
 }
 .btn-primary {
-  background-color: var(--color-ink);
+  background-color: var(--color-clay);
   color: #ffffff;
 }
 .btn-primary:hover {
-  background-color: #000000;
+  background-color: var(--color-clay-hover);
 }
 .btn-gold {
-  background-color: var(--color-ink);
+  background-color: var(--color-gold);
   color: #ffffff;
 }
 .btn-gold:hover {
-  background-color: #000000;
+  background-color: #451a10;
 }
 .btn-ghost {
   border: 1px solid var(--color-ink);
@@ -105,6 +108,13 @@ body {
 }
 .btn-ghost:hover {
   background-color: rgba(28, 27, 25, 0.06);
+}
+
+/* Soft card shadow instead of borders */
+.shadow-soft {
+  box-shadow:
+    0 1px 2px rgba(30, 28, 26, 0.05),
+    0 12px 32px -12px rgba(30, 28, 26, 0.14);
 }
 
 /* Small-caps label used above section headings */
@@ -164,7 +174,7 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid #0969da;
+  outline: 2px solid var(--color-blue);
   outline-offset: 2px;
 }
 
@@ -182,7 +192,7 @@ textarea:focus-visible {
   color: #59636e99;
 }
 .field:focus {
-  border-color: #0969da;
-  outline: 2px solid #0969da33;
+  border-color: var(--color-blue);
+  outline: 2px solid rgba(3, 76, 140, 0.25);
   outline-offset: 0;
 }

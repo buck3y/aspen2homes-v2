@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { site } from "@/lib/site";
 
 type Props = {
@@ -9,10 +9,33 @@ type Props = {
   title?: string;
   blurb?: string;
   compact?: boolean;
+  /** Pre-selects a release home ("Home 1", "Home 2", "Phase 2"). */
+  defaultHome?: string;
 };
 
-export default function LeadForm({ intent, title = "Tell us about your home", blurb, compact }: Props) {
+const HOME_OPTIONS: [string, string][] = [
+  ["", "Which home? (not sure yet)"],
+  ["Home 1", "Home 1 — reserving now"],
+  ["Home 2", "Home 2 — reserving now"],
+  ["Phase 2", "Phase 2 — waitlist"],
+  ["Other", "A different model / not a release home"],
+];
+
+export default function LeadForm({
+  intent,
+  title = "Tell us about your home",
+  blurb,
+  compact,
+  defaultHome = "",
+}: Props) {
   const [state, setState] = useState<"idle" | "sending" | "ok" | "error">("idle");
+  const [home, setHome] = useState(defaultHome);
+
+  // Support deep links like /available-homes?home=Home%201
+  useEffect(() => {
+    const param = new URLSearchParams(window.location.search).get("home");
+    if (param) setHome(param);
+  }, []);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -49,7 +72,7 @@ export default function LeadForm({ intent, title = "Tell us about your home", bl
   }
 
   return (
-    <form onSubmit={onSubmit} className={compact ? "" : "rounded-card border border-sand bg-paper p-6 sm:p-8"}>
+    <form onSubmit={onSubmit} className={compact ? "" : "rounded-card bg-card shadow-soft p-6 sm:p-8"}>
       {!compact && (
         <>
           <p className="font-display text-2xl font-semibold text-ink">{title}</p>
@@ -65,6 +88,20 @@ export default function LeadForm({ intent, title = "Tell us about your home", bl
         </div>
         <label className="sr-only" htmlFor={`${intent}-email`}>Email</label>
         <input id={`${intent}-email`} name="email" type="email" required autoComplete="email" placeholder="Email" className="field" />
+        <label className="sr-only" htmlFor={`${intent}-home`}>Which home?</label>
+        <select
+          id={`${intent}-home`}
+          name="home"
+          value={home}
+          onChange={(e) => setHome(e.target.value)}
+          className="field"
+        >
+          {HOME_OPTIONS.map(([value, label]) => (
+            <option key={value || "any"} value={value}>
+              {label}
+            </option>
+          ))}
+        </select>
         {!compact && (
           <>
             <label className="sr-only" htmlFor={`${intent}-message`}>Message</label>
