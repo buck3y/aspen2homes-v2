@@ -4,25 +4,25 @@
   /* Warm PG dialect: vercel's skeleton, logo-derived colors. Moss green and
      honey straight from the stripe gradient; warm charcoal and cream instead
      of pure black and white. Photos stay in full color. */
-  --color-ink: #f3ede2; /* warm cream type */
-  --color-ink-2: #faf6ec;
-  --color-bone: #1c1712; /* raised section canvas */
-  --color-paper: #17130e; /* warm charcoal page canvas */
-  --color-card: #201a14; /* warm raised card */
-  --color-bg: #17130e;
-  --color-sand: #322b22; /* warm hairline borders */
-  --color-sand-2: #262019; /* subtle fills */
-  --color-taupe: #2a241c; /* waitlist chip */
-  --color-clay: #a9b445; /* moss green, from the logo stripes */
-  --color-clay-hover: #c2cc6b;
-  --color-gold: #e2b248; /* honey, from the logo stripes */
-  --color-blue: #a9b445; /* focus ring */
+  --color-ink: #efe7d8; /* cream type */
+  --color-ink-2: #f7f1e5;
+  --color-bone: #1a1712; /* raised section canvas */
+  --color-paper: #12100d; /* espresso page canvas */
+  --color-card: #201b14; /* raised card */
+  --color-bg: #12100d;
+  --color-sand: #352e24; /* warm hairline borders */
+  --color-sand-2: #29221a; /* subtle fills */
+  --color-taupe: #2e271d; /* waitlist chip */
+  --color-clay: #d8a43b; /* brass: links, chips */
+  --color-clay-hover: #e6bc63;
+  --color-gold: #d8a43b; /* brass badges */
+  --color-blue: #d8a43b; /* focus ring */
   --color-rust: #e5484d; /* error red */
   --color-olive: #4a5320;
-  --color-sage: #999083;
-  --color-muted: #a2988a;
-  --color-on-dark-muted: #a2988a;
-  --color-accent-bright: #4a5320; /* moss on the inverted cream panels */
+  --color-sage: #9a8f7d;
+  --color-muted: #a39684;
+  --color-on-dark-muted: #a39684;
+  --color-accent-bright: #7a561c; /* bronze on the inverted cream panels */
 
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
   --font-display: var(--font-geist), "Helvetica Neue", sans-serif;
@@ -33,22 +33,23 @@
 
 /* Light mode: warm off-white canvas, warm near-black type, moss + honey. */
 [data-theme="light"] {
-  --color-ink: #221e1a; /* warm near-black type */
-  --color-ink-2: #17130e;
-  --color-bone: #f3eee5; /* warm section canvas */
-  --color-paper: #faf7f2; /* warm off-white page canvas */
+  --color-ink: #221b10; /* espresso type */
+  --color-ink-2: #17120a;
+  --color-bone: #f1e9db; /* warm section canvas */
+  --color-paper: #faf6ee; /* warm cream page canvas */
   --color-card: #ffffff;
-  --color-bg: #faf7f2;
-  --color-sand: #e7e0d4; /* warm hairline borders */
-  --color-sand-2: #f6f1e8; /* subtle fills */
-  --color-taupe: #efe9de; /* waitlist chip */
-  --color-clay: #4a5320; /* moss green, from the logo stripes */
-  --color-clay-hover: #3a4218;
-  --color-gold: #8a6420; /* deep honey for badges on light */
-  --color-blue: #4a5320;
-  --color-muted: #6e6455;
-  --color-accent-bright: #c7cf6e; /* bright moss on the inverted dark panels */
+  --color-bg: #faf6ee;
+  --color-sand: #e4d9c6; /* warm hairline borders */
+  --color-sand-2: #f6f0e4; /* subtle fills */
+  --color-taupe: #efe6d4; /* waitlist chip */
+  --color-clay: #7a561c; /* bronze: links, chips */
+  --color-clay-hover: #63440f;
+  --color-gold: #2a2118; /* espresso badges with cream type */
+  --color-blue: #7a561c;
+  --color-muted: #6d5f4a;
+  --color-accent-bright: #d8a43b; /* brass on the inverted espresso panels */
 }
+
 
 /* Blueprint watermark: light linework on black, dark linework on white. */
 .wm {

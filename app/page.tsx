@@ -111,7 +111,7 @@ export default function HomePage() {
                 className="object-cover"
               />
             </div>
-            <div className="absolute inset-0 bg-gradient-to-r from-[#17130e] via-[#0a0a0a]/85 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#12100d] via-[#0a0a0a]/85 to-transparent" />
             <div className="relative flex flex-col gap-8 p-8 sm:p-12 md:flex-row md:items-center md:justify-between md:p-16">
               <div className="max-w-xl">
                 <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-white md:text-4xl">
