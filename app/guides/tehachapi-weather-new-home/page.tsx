@@ -88,7 +88,7 @@ export default function WeatherGuide() {
               Ask for the spec sheet for the plan you like, and tour The California Ranch.
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
-              <Link href="/available-homes#reserve" className="btn-primary !rounded-full !px-6 !py-3">
+              <Link href="/floor-plans/sunset-retreat#reserve" className="btn-primary !rounded-full !px-6 !py-3">
                 Reserve a home
               </Link>
               <a href={site.phoneHref} className="btn-quiet !rounded-full !px-6 !py-3">

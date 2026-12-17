@@ -26,7 +26,7 @@ export default function AreasPage() {
             Home of {offer.community}: {usd(offer.from)} from, {offer.sqft.toLocaleString("en-US")}{" "}
             sq ft, about {offer.moveIn} to move-in. {availability.reservingList} reserving now.
           </p>
-          <Link href="/available-homes" className="btn-primary mt-5">
+          <Link href="/floor-plans/sunset-retreat" className="btn-primary mt-5">
             See availability
           </Link>
         </div>

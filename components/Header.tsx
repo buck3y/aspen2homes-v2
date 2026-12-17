@@ -8,7 +8,7 @@ import { site } from "@/lib/site";
 
 const links: [string, string][] = [
   ["The Homes", "/floor-plans"],
-  ["What's Available", "/available-homes"],
+  ["What's Available", "/floor-plans/sunset-retreat"],
   ["Financing", "/financing"],
   ["How It Works", "/our-process"],
   ["About", "/about"],
@@ -84,7 +84,7 @@ export default function Header() {
               </svg>
               {site.phone}
             </a>
-          <Link href="/available-homes#reserve" className="btn-primary !rounded-full !px-4 !py-2">
+          <Link href="/floor-plans/sunset-retreat#reserve" className="btn-primary !rounded-full !px-4 !py-2">
             Reserve a home
           </Link>
         </div>
@@ -137,7 +137,7 @@ export default function Header() {
               {label}
             </Link>
           ))}
-          <Link href="/available-homes#reserve" className="btn-primary mt-4 w-full !rounded-full">
+          <Link href="/floor-plans/sunset-retreat#reserve" className="btn-primary mt-4 w-full !rounded-full">
             Reserve a home
           </Link>
           <p className="mt-4 px-3 text-xs text-muted">

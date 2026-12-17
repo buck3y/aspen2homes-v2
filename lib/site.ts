@@ -308,7 +308,7 @@ export const faq: [string, string, string][] = [
   [
     "How much do the new homes cost?",
     "The The California Ranch first release starts at $459,000. Pricing for other models depends on the home, lot, design, finishes and options. Ask us for a current quote.",
-    "/available-homes",
+    "/floor-plans/sunset-retreat",
   ],
   [
     "Which home models can I choose from?",
@@ -317,7 +317,7 @@ export const faq: [string, string, string][] = [
   ],
   [
     "Can I customize my new home?",
-    "Yes. Reserve a The California Ranch home and choose your finishes, or pick one of six semi-custom models. Available choices depend on the model and construction stage.",
+    "Yes. Reserve The California Ranch and choose your finishes, or pick one of six semi-custom models. Available choices depend on the model and construction stage.",
     "/our-process",
   ],
   [
@@ -333,7 +333,7 @@ export const faq: [string, string, string][] = [
   [
     "How long until I can move in?",
     "The California Ranch first-release homes are estimated at roughly three months to move-in.",
-    "/available-homes",
+    "/floor-plans/sunset-retreat",
   ],
   [
     "Can I use a VA loan?",

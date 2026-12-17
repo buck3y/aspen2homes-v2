@@ -12,7 +12,7 @@ export default function MobileActionBar() {
         Call {site.phone}
       </a>
       <Link
-        href="/available-homes#reserve"
+        href="/floor-plans/sunset-retreat#reserve"
         className="flex flex-1 items-center justify-center rounded-full bg-ink px-4 py-3 text-sm font-semibold text-paper transition-colors hover:bg-ink/90"
       >
         Reserve a home

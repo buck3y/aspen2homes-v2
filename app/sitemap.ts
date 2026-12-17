@@ -5,7 +5,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const statics = [
     "",
     "/floor-plans",
-    "/available-homes",
+    "/floor-plans/sunset-retreat",
     "/financing",
     "/about",
     "/our-process",

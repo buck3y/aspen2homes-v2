@@ -80,7 +80,7 @@ export default function HomePage() {
               {offer.moveIn} to move-in.
             </p>
             <div className="mt-10 flex flex-wrap items-center gap-3">
-              <Link href="/available-homes#reserve" className="btn-on-photo !rounded-full !px-6 !py-3">
+              <Link href="/floor-plans/sunset-retreat#reserve" className="btn-on-photo !rounded-full !px-6 !py-3">
                 Reserve a home
               </Link>
             </div>

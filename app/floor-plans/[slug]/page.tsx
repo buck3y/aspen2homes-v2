@@ -110,7 +110,7 @@ export default async function PlanPage({ params }: Props) {
           </div>
         </div>
 
-        <div className="lg:sticky lg:top-24">
+        <div id="reserve" className="scroll-mt-24 lg:sticky lg:top-24">
           <LeadForm
             intent={`plan:${plan.slug}`}
             title={plan.firstRelease ? `Reserve ${plan.name}` : `Ask about ${plan.name}`}

@@ -14,7 +14,7 @@ export default function BudgetGuide() {
     <>
       <PageHero
         title="What to budget for a new home in Tehachapi"
-        blurb="Reviewed October 2026. Examples use the The California Ranch starting price; your figures depend on your loan and address."
+        blurb="Reviewed October 2026. Examples use The California Ranch starting price; your figures depend on your loan and address."
       />
 
       <section className="py-14">
@@ -127,7 +127,7 @@ export default function BudgetGuide() {
               Ask us what the starting price includes for the home you are considering.
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
-              <Link href="/available-homes#reserve" className="btn-primary !rounded-full !px-6 !py-3">
+              <Link href="/floor-plans/sunset-retreat#reserve" className="btn-primary !rounded-full !px-6 !py-3">
                 Reserve a home
               </Link>
               <a href={site.phoneHref} className="btn-quiet !rounded-full !px-6 !py-3">
