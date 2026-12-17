@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from "react";
 
-/** Vercel-style theme switch: dark default, light on demand, persisted. */
+/** Vercel-style theme switch: light default, dark on demand, persisted. */
 export default function ThemeToggle() {
-  const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const [theme, setTheme] = useState<"dark" | "light">("light");
 
   useEffect(() => {
     const saved = window.localStorage.getItem("theme");
