@@ -14,7 +14,7 @@ export default function FloorPlansPage() {
   return (
     <>
       <PageHero
-        title="Homes we can build"
+        title="Floor plans"
         blurb="Six models, single-story and two-story, from 1,507 to 2,348 square feet, with semi-custom finishes on any of them."
       />
       <div className="mx-auto max-w-6xl px-5 pt-12 pb-16">

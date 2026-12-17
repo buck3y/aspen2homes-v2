@@ -8,11 +8,10 @@ import { site } from "@/lib/site";
 
 const links: [string, string][] = [
   ["For sale", "/floor-plans/sunset-retreat"],
-  ["Homes we can build", "/floor-plans"],
+  ["Floor plans", "/floor-plans"],
   ["Financing", "/financing"],
   ["How It Works", "/our-process"],
   ["About", "/about"],
-  ["Contact", "/contact"],
 ];
 
 export default function Header() {

@@ -57,7 +57,7 @@ export default function Footer() {
             {(
               [
                 ["Home", "/"],
-                ["Homes we can build", "/floor-plans"],
+                ["Floor plans", "/floor-plans"],
                 ["For sale", "/floor-plans/sunset-retreat"],
                 ["Financing", "/financing"],
                 ["About", "/about"],
