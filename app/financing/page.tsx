@@ -58,22 +58,12 @@ export default function FinancingPage() {
 
       <PaymentEstimator />
 
-      <div className="mt-16 grid gap-8 rounded-card border border-sand bg-bone p-8 sm:p-10 lg:grid-cols-[1.2fr_1fr] lg:items-center">
-        <div>
-          <h2 className="font-display text-2xl font-semibold text-ink sm:text-3xl">
-            Want to know what you qualify for?
-          </h2>
-          <p className="mt-3 max-w-xl text-sm leading-6 text-muted">
-            We&rsquo;ll walk you through the programs, current incentives and reservation terms for
-            the {offer.community} first release — no obligation, and we put terms in writing.
-          </p>
-          <p className="mt-4 text-sm text-muted">
-            Or call <a className="font-semibold text-clay" href={site.phoneHref}>{site.phone}</a>. {site.hours}
-          </p>
-        </div>
-        <div className="[&_input]:!bg-ink [&_input]:!border-ink-2 [&_input]:!text-bone [&_input]:!placeholder:text-muted/50">
-          <LeadForm intent="financing" compact />
-        </div>
+      <div className="mx-auto mt-16 max-w-2xl">
+        <LeadForm
+          intent="financing"
+          title="Send us a message"
+          blurb="We&rsquo;ll walk you through the programs, current incentives and reservation terms for the Sunset Retreat first release — no obligation, and we put terms in writing."
+        />
       </div>
 
       <p className="mt-8 max-w-3xl text-xs leading-5 text-muted">{financing.disclaimer}</p>
