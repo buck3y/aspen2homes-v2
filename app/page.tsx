@@ -118,21 +118,6 @@ export default function HomePage() {
           <div className="mx-auto mt-10 max-w-3xl">
             <Faq />
           </div>
-          <div className="mx-auto mt-16 grid max-w-4xl gap-10 lg:grid-cols-[1fr_1fr] lg:items-center">
-            <div>
-              <h3 className="text-2xl font-display font-semibold tracking-tight text-ink">Get in touch</h3>
-              <p className="mt-3 text-sm leading-6 text-muted">
-                Tell us your budget and timeline, and we&rsquo;ll follow up within 30 minutes
-                during business hours. Prefer to talk? Call{""}
-                <a className="font-semibold text-clay" href="tel:+16617768635">(661) 776-8635</a>.
-              </p>
-            </div>
-            <LeadForm
-              intent="home"
-              compact
-              title="Send"
-            />
-          </div>
         </div>
       </section>
     </>
