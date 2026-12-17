@@ -61,8 +61,6 @@ export default async function PlanPage({ params }: Props) {
         / <span className="text-ink">{plan.name}</span>
       </nav>
 
-      <div className="mt-6 grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:items-start">
-        <div>
           <h1 className="font-display text-4xl font-semibold leading-tight text-ink sm:text-5xl">
             {plan.name}
           </h1>
@@ -83,6 +81,8 @@ export default async function PlanPage({ params }: Props) {
               </>
             )}
           </p>
+      <div className="mt-6 grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:items-start">
+        <div>
           <div className="mt-8">
             <PhotoGallery photos={plan.photos} captions={photos.map((ph) => ph.caption)} />
           <div className="mt-5 flex flex-wrap gap-2 text-sm">
