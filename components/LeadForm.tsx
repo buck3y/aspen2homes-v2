@@ -87,7 +87,7 @@ export default function LeadForm({
     <form
       id="form"
       onSubmit={onSubmit}
-      className={compact ? "" : "rounded-card bg-card border border-sand p-6 sm:p-8"}
+      className={`scroll-mt-24 ${compact ? "" : "rounded-card bg-card border border-sand p-6 sm:p-8"}`}
     >
       {!compact && (
         <>
