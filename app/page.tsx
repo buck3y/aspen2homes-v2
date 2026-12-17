@@ -92,29 +92,6 @@ export default function HomePage() {
         </HeroSlideshow>
       </section>
 
-      {/* Availability caveat + building on your land */}
-      <section className="pb-16">
-        <div className="mx-auto max-w-6xl space-y-6 px-5">
-          <div className="flex flex-col gap-4 rounded-card border border-sand bg-bone p-8 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <h2 className="font-display text-xl font-semibold text-ink">
-                Building on your own land?
-              </h2>
-              <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">
-                Tell us where the parcel is and when you hope to build. We will tell you honestly
-                what a feasibility review involves.
-              </p>
-            </div>
-            <Link
-              href="/contact?interest=lot#form"
-              className="inline-flex shrink-0 items-center justify-center rounded-full bg-ink px-6 py-3 text-sm font-semibold text-paper transition-colors hover:bg-ink/90"
-            >
-              Start the conversation
-            </Link>
-          </div>
-        </div>
-      </section>
-
       <section className="pt-16 pb-24">
         <div className="mx-auto max-w-6xl px-5">
           <h2 className="mx-auto mt-3 text-center text-3xl font-display font-semibold tracking-tight text-ink sm:text-4xl">
