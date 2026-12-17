@@ -67,7 +67,7 @@ export default function ProcessPage() {
         <div>
           <h2 className="font-display text-2xl font-semibold sm:text-3xl">Start with step 01</h2>
           <p className="mt-3 text-sm leading-6 text-on-dark-muted">
-            A quick call or the form — that&apos;s it. We follow up {site.followUp}.
+            A quick call or the form — that&rsquo;s it. We follow up {site.followUp}.
           </p>
         </div>
         <div className="[&_input]:!bg-ink [&_input]:!border-ink-2 [&_input]:!text-bone [&_input]:!placeholder:text-on-dark-muted/50">

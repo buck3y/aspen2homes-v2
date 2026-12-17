@@ -20,15 +20,6 @@ export const metadata: Metadata = {
   description: `Sunset Retreat homes in Tehachapi from ${usd(offer.from)}. Six models, ${sqftRange()} sq ft. 0% down options for eligible first-time buyers. Terms apply.`,
 };
 
-const stats: [string, string][] = [
-  [fromShort, "Sunset Retreat from"],
-  [offer.sqft.toLocaleString("en-US"), "Sq ft · Sunset Retreat"],
-  ["6", "Home models"],
-  [offer.downPayment, "Down option, eligible buyers"],
-  [`$${Math.round(offer.earlyCredit / 1000)}K`, "Early savings, up to"],
-  [offer.moveIn, "To move-in"],
-];
-
 const advantage: [string, string, string][] = [
   [
     "Financing Advantage",
@@ -60,22 +51,22 @@ export default function HomePage() {
       {/* Hero — learn.chatgpt.com: white canvas, centered medium-weight type, pill row */}
       <section className="bg-paper">
         <div className="mx-auto max-w-4xl px-5 pb-20 pt-20 text-center md:pb-28 md:pt-28">
-          <p className="inline-flex items-center gap-2 rounded-full bg-sand-2 px-4 py-1.5 text-xs font-semibold text-ink">
+          <p className="rise inline-flex items-center gap-2 rounded-full bg-sand-2 px-4 py-1.5 text-xs font-semibold text-ink">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-clay opacity-70" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-clay" />
             </span>
             Now reserving in {offer.community}, {offer.city}
           </p>
-          <h1 className="mt-8 font-display text-5xl font-semibold leading-[1.05] tracking-tight text-ink sm:text-6xl lg:text-7xl">
+          <h1 className="rise rise-1 mt-8 font-display text-5xl font-semibold leading-[1.05] tracking-tight text-ink sm:text-6xl lg:text-7xl">
             Two new homes in Tehachapi, reserving now.
           </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-muted">
+          <p className="rise rise-2 mx-auto mt-6 max-w-2xl text-lg leading-8 text-muted">
             The first release at {offer.community}: {offer.sqft.toLocaleString("en-US")} square
             feet, three bedrooms, from {usd(offer.from)}. Reserve one and pick your finishes
-            before it&apos;s built.
+            before it&rsquo;s built.
           </p>
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+          <div className="rise rise-3 mt-10 flex flex-wrap items-center justify-center gap-3">
             <Link href="/available-homes#reserve" className="btn-primary !rounded-full !px-6">
               Reserve a home
             </Link>
@@ -102,9 +93,6 @@ export default function HomePage() {
             </div>
             <div className="relative flex flex-col gap-8 p-8 sm:p-12 md:flex-row md:items-center md:justify-between md:p-16">
               <div className="max-w-xl">
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-white/60">
-                  First release · {offer.city}
-                </p>
                 <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-white md:text-4xl">
                   Home 1 and Home 2 are reserving now.
                 </h2>
@@ -220,7 +208,7 @@ export default function HomePage() {
             <div>
               <h3 className="text-2xl font-display font-semibold tracking-tight text-ink">Ready when you are</h3>
               <p className="mt-3 text-sm leading-6 text-muted">
-                Tell us your budget and timeline, and we&apos;ll follow up within 30 minutes
+                Tell us your budget and timeline, and we&rsquo;ll follow up within 30 minutes
                 during business hours. Prefer to talk? Call{" "}
                 <a className="font-semibold text-clay" href="tel:+16617768635">(661) 776-8635</a>.
               </p>

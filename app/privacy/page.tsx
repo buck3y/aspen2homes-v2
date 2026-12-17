@@ -61,7 +61,7 @@ export default function PrivacyPage() {
           <h2>Security</h2>
           <p>
             We take reasonable steps to protect your information, including encrypted connections
-            and access-controlled storage. No system is perfect, but we don&apos;t store payment
+            and access-controlled storage. No system is perfect, but we don&rsquo;t store payment
             card numbers on this site.
           </p>
         </section>

@@ -61,7 +61,7 @@ export default function Footer() {
 
         <div>
           <p className="label text-ink">Service area</p>
-          <p className="mt-4 text-sm leading-6 text-muted">{serviceAreaNames.join(" · ")}</p>
+          <p className="mt-4 text-sm leading-6 text-muted">{serviceAreaNames.join(", ")}</p>
           <p className="label mt-6 text-ink">Find us on</p>
           <ul className="mt-3 space-y-2 text-sm">
             {profiles.map(([name, url]) => (
@@ -87,7 +87,7 @@ export default function Footer() {
             <Link href="/terms" className="underline hover:text-ink">
               Terms
             </Link>{" "}
-            · Equal Housing Opportunity
+            Equal Housing Opportunity
           </p>
         </div>
       </div>

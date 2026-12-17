@@ -63,7 +63,7 @@ export default function FloorPlansPage() {
             Not sure which model fits?
           </h2>
           <p className="mt-3 text-sm leading-6 text-muted">
-            Tell us your budget, timeline and how you plan to use the space. We&apos;ll walk you
+            Tell us your budget, timeline and how you plan to use the space. We&rsquo;ll walk you
             through the models that fit, current pricing, and what customization is still
             available at each construction stage.
           </p>

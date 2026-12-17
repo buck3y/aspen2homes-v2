@@ -15,7 +15,7 @@ export default function ThankYouPage() {
       </span>
       <h1 className="mt-6 font-display text-4xl font-semibold text-ink">Thank you — we got it.</h1>
       <p className="mt-4 max-w-xl text-base leading-7 text-muted">
-        We&apos;ll follow up {site.followUp}. If it&apos;s urgent, call us and we&apos;ll take care
+        We&rsquo;ll follow up {site.followUp}. If it&rsquo;s urgent, call us and we&rsquo;ll take care
         of you right away.
       </p>
       <div className="mt-8 flex flex-wrap justify-center gap-3">

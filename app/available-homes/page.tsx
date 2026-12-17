@@ -30,8 +30,23 @@ export default function AvailableHomesPage() {
         blurb={`Two homes, from ${usd(offer.from)}, move-in in about ${offer.moveIn}. Reserve one and pick your finishes before it's built.`}
       />
 
-      <div className="mx-auto max-w-6xl px-5 py-16">
-        <ReserveBoard />
+      <div className="relative mx-auto max-w-6xl px-5 py-16">
+        {/* The subject's own material: the plan drawing, as quiet linework */}
+        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
+          <Image
+            src="/assets/blueprints/sunset-retreat.webp"
+            alt=""
+            fill
+            sizes="42rem"
+            className="object-contain object-right opacity-[0.05] mix-blend-multiply"
+          />
+        </div>
+        <div className="relative">
+          <ReserveBoard />
+        </div>
+      </div>
+
+      <div className="mx-auto max-w-6xl px-5 pb-16">
 
         {/* The at-a-glance facts, like the live availability sheet */}
         <dl className="mt-12 grid gap-px overflow-hidden rounded-card bg-sand sm:grid-cols-2 lg:grid-cols-3">
@@ -40,7 +55,7 @@ export default function AvailableHomesPage() {
               <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">
                 {label}
               </dt>
-              <dd className="mt-1 text-lg font-bold tracking-tight text-ink">{value}</dd>
+              <dd className="tnum mt-1 text-lg font-bold tracking-tight text-ink">{value}</dd>
             </div>
           ))}
         </dl>

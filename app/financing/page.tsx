@@ -47,11 +47,11 @@ export default function FinancingPage() {
             Want to know what you qualify for?
           </h2>
           <p className="mt-3 max-w-xl text-sm leading-6 text-on-dark-muted">
-            We&apos;ll walk you through the programs, current incentives and reservation terms for
+            We&rsquo;ll walk you through the programs, current incentives and reservation terms for
             the {offer.community} first release — no obligation, and we put terms in writing.
           </p>
           <p className="mt-4 text-sm text-on-dark-muted">
-            Or call <a className="font-semibold text-accent-bright" href={site.phoneHref}>{site.phone}</a> · {site.hours}
+            Or call <a className="font-semibold text-accent-bright" href={site.phoneHref}>{site.phone}</a>. {site.hours}
           </p>
         </div>
         <div className="[&_input]:!bg-ink [&_input]:!border-ink-2 [&_input]:!text-bone [&_input]:!placeholder:text-on-dark-muted/50">

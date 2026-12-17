@@ -45,7 +45,7 @@ export default function TermsPage() {
           <h2 className="font-display text-xl font-semibold text-ink">Intellectual property</h2>
           <p>
             The content on this site — text, images, floor plans and branding — belongs to{" "}
-            {site.currentEntity} or its licensors. Don&apos;t reuse it commercially without
+            {site.currentEntity} or its licensors. Don&rsquo;t reuse it commercially without
             permission.
           </p>
         </section>

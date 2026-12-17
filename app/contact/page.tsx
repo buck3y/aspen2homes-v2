@@ -15,7 +15,7 @@ export default function ContactPage() {
       <PageHero
         title={
           <>
-            Let&apos;s talk <span className="text-clay">about your home</span>
+            Let&rsquo;s talk <span className="text-clay">about your home</span>
           </>
         }
         blurb={`Questions about lots, models, financing or timelines? Call, email, or send the form — we follow up ${site.followUp}.`}

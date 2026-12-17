@@ -25,14 +25,17 @@ export default function ReserveBoard() {
     <div>
       <div className="grid gap-4 md:grid-cols-3">
         {releaseHomes.map(([name, status]) => (
-          <div key={name} className="flex flex-col rounded-card bg-card p-6 shadow-soft">
+          <div
+            key={name}
+            className="flex flex-col rounded-card bg-card p-6 shadow-soft transition-transform duration-200 hover:-translate-y-0.5"
+          >
             <div className="flex items-center justify-between gap-3">
               <p className="font-display text-xl font-semibold tracking-tight text-ink">{name}</p>
               <span className="rounded-full bg-clay px-3 py-0.5 text-xs font-semibold text-white">
                 {status}
               </span>
             </div>
-            <p className="mt-4 text-2xl font-semibold tracking-tight text-ink">
+            <p className="tnum mt-4 text-2xl font-semibold tracking-tight text-ink">
               From {usd(offer.from)}
             </p>
             <button
@@ -46,7 +49,10 @@ export default function ReserveBoard() {
         ))}
 
         {waitlistRows.map(([name, status]) => (
-          <div key={name} className="flex flex-col rounded-card bg-bone p-6">
+          <div
+            key={name}
+            className="flex flex-col rounded-card bg-bone p-6 transition-transform duration-200 hover:-translate-y-0.5"
+          >
             <div className="flex items-center justify-between gap-3">
               <p className="font-display text-xl font-semibold tracking-tight text-ink">{name}</p>
               <span className="rounded-full bg-taupe px-3 py-0.5 text-xs font-semibold text-ink">

@@ -61,7 +61,7 @@ export default function LeadForm({
       <div className="rounded-card border border-sand bg-sand-2 p-8 text-center" role="status">
         <p className="font-display text-2xl text-ink">Got it — thank you.</p>
         <p className="mt-2 text-sm text-muted">
-          We&apos;ll follow up {site.followUp}. Prefer to talk now? Call{" "}
+          We&rsquo;ll follow up {site.followUp}. Prefer to talk now? Call{" "}
           <a className="font-semibold text-clay" href={site.phoneHref}>
             {site.phone}
           </a>
@@ -82,12 +82,21 @@ export default function LeadForm({
       <div className="mt-5 grid gap-3">
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="sr-only" htmlFor={`${intent}-name`}>Name</label>
-          <input id={`${intent}-name`} name="name" required autoComplete="name" placeholder="Name" className="field" />
+          <input id={`${intent}-name`} name="name" required autoComplete="name" placeholder="e.g. Jordan Reyes…" className="field" />
           <label className="sr-only" htmlFor={`${intent}-phone`}>Phone</label>
-          <input id={`${intent}-phone`} name="phone" required autoComplete="tel" inputMode="tel" placeholder="Phone" className="field" />
+          <input id={`${intent}-phone`} name="phone" required autoComplete="tel" inputMode="tel" placeholder="(661) 555-0100…" className="field" />
         </div>
         <label className="sr-only" htmlFor={`${intent}-email`}>Email</label>
-        <input id={`${intent}-email`} name="email" type="email" required autoComplete="email" placeholder="Email" className="field" />
+        <input
+          id={`${intent}-email`}
+          name="email"
+          type="email"
+          required
+          autoComplete="email"
+          spellCheck={false}
+          placeholder="you@example.com…"
+          className="field"
+        />
         <label className="sr-only" htmlFor={`${intent}-home`}>Which home?</label>
         <select
           id={`${intent}-home`}
@@ -109,7 +118,7 @@ export default function LeadForm({
               id={`${intent}-message`}
               name="message"
               rows={4}
-              placeholder="Budget, timeline, first-time buyer? Anything we should know."
+              placeholder="Budget, timeline, or questions…"
               className="field resize-y"
             />
           </>
@@ -122,7 +131,7 @@ export default function LeadForm({
           <p className="text-sm text-rust" role="alert">
             Something went wrong. Please call us at{" "}
             <a className="font-semibold underline" href={site.phoneHref}>{site.phone}</a>{" "}
-            and we&apos;ll take it from there.
+            and we&rsquo;ll take it from there.
           </p>
         )}
         <p className="text-xs leading-5 text-muted">

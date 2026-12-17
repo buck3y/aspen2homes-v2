@@ -60,7 +60,7 @@ export default function AreasPage() {
       <section className="mt-16 grid gap-8 rounded-card bg-card shadow-soft p-8 sm:p-10 lg:grid-cols-[1.2fr_1fr] lg:items-center">
         <div>
           <h2 className="font-display text-2xl font-semibold text-ink sm:text-3xl">
-            Don&apos;t see your community?
+            Don&rsquo;t see your community?
           </h2>
           <p className="mt-3 text-sm leading-6 text-muted">
             Ask anyway — we build throughout Tehachapi and eastern Kern County, and new opportunities
