@@ -91,12 +91,27 @@ export default function HomePage() {
               href="https://www.buildzoom.com/contractor/aspen-ii-homes-ca"
               target="_blank"
               rel="noreferrer"
-              className="mt-12 inline-flex flex-wrap items-center gap-x-2 gap-y-1 self-start rounded-full bg-black/45 px-5 py-2 backdrop-blur-md md:ml-16"
+              className="mt-12 inline-flex flex-wrap items-center gap-x-4 gap-y-2 self-start rounded-full bg-black/45 px-5 py-2.5 backdrop-blur-md md:ml-16"
             >
-              <span className="text-xs font-semibold tracking-wide text-[#f5efe2]">BuildZoom score</span>
-              <span className="tnum text-base font-semibold text-[#f5efe2]">116</span>
-              <span className="text-sm text-[#f5efe2]/85">top 2% of California licensed contractors</span>
-              <span aria-hidden className="text-sm text-[#f5efe2]/85">&#8599;</span>
+              <span className="text-sm font-medium text-[#f5efe2]">
+                Top 2% of California contractors
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <span className="text-[10px] font-semibold tracking-wider text-[#f5efe2]/80">BZ SCORE</span>
+                <span className="tnum text-base font-semibold text-[#f5efe2]">116</span>
+                <span className="h-1.5 w-16 overflow-hidden rounded-full bg-[#f5efe2]/30" aria-hidden>
+                  <span className="block h-full w-3/5 rounded-full bg-[#3fc0a0]" />
+                </span>
+              </span>
+              <span className="inline-flex items-center rounded-full bg-white px-2.5 py-1.5">
+                <Image
+                  src="/assets/buildzoom-logo.png"
+                  alt="BuildZoom"
+                  width={976}
+                  height={140}
+                  className="h-3.5 w-auto"
+                />
+              </span>
             </a>
             </div>
           </div>
