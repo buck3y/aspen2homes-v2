@@ -3,19 +3,19 @@
 @theme {
   /* GitHub-clean dialect: white canvas, near-black ink, hairline borders,
      one green accent. Tokens keep their old names so pages inherit the change. */
-  --color-ink: #031126; /* hunt-country text navy */
-  --color-ink-2: #0a1c38;
-  --color-bone: #d5dde6; /* cool light section canvas */
-  --color-paper: #f7f8fa; /* cool white page canvas */
-  --color-card: #ffffff; /* pure white cards */
-  --color-bg: #f7f8fa;
-  --color-sand: #d8dde3; /* cool hairline borders */
-  --color-sand-2: #e8ecf1; /* subtle fills */
-  --color-taupe: #bfb4aa; /* warm neutral band */
-  --color-clay: #467302; /* hunt-country olive: buttons, eyebrows */
-  --color-clay-hover: #365a02;
-  --color-gold: #592014; /* hunt-country rust: badges, stand-out accents */
-  --color-blue: #034c8c; /* hunt-country blue: links, focus */
+  --color-ink: #33312e; /* spring-forward warm charcoal text */
+  --color-ink-2: #403d39;
+  --color-bone: #c3c6bf; /* sage gray section canvas */
+  --color-paper: #ece6d9; /* cream page canvas */
+  --color-card: #ffffff; /* white cards */
+  --color-bg: #ece6d9;
+  --color-sand: #dcd6c8; /* warm hairline borders */
+  --color-sand-2: #e5dfd0; /* subtle fills */
+  --color-taupe: #879681; /* sage green */
+  --color-clay: #23645c; /* pine teal: eyebrows, links */
+  --color-clay-hover: #1b4f49;
+  --color-gold: #bc984e; /* honey: badges, waitlist, stand-out */
+  --color-blue: #23645c; /* pine teal: buttons, banner, focus */
   --color-rust: #a40e26;
   --color-olive: #4a5320;
   --color-sage: #59636e;
@@ -92,7 +92,7 @@ body {
   color: #ffffff;
 }
 .btn-primary:hover {
-  background-color: #023a6b;
+  background-color: #1b4f49;
 }
 .btn-quiet {
   background-color: var(--color-sand-2);
@@ -103,10 +103,10 @@ body {
 }
 .btn-gold {
   background-color: var(--color-gold);
-  color: #ffffff;
+  color: var(--color-ink);
 }
 .btn-gold:hover {
-  background-color: #451a10;
+  background-color: #a58544;
 }
 .btn-ghost {
   border: 1px solid var(--color-ink);
