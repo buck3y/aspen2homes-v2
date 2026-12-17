@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Image from "next/image";
 import LeadForm from "./LeadForm";
 import { offer, site, usd } from "@/lib/site";
 
@@ -27,46 +28,67 @@ export default function ReserveBoard() {
         {releaseHomes.map(([name, status]) => (
           <div
             key={name}
-            className="flex flex-col rounded-card bg-card p-6 border border-sand transition-transform duration-200 hover:-translate-y-0.5"
+            className="flex flex-col overflow-hidden rounded-card bg-card border border-sand transition-transform duration-200 hover:-translate-y-0.5"
           >
-            <div className="flex items-center justify-between gap-3">
-              <p className="font-display text-xl font-semibold tracking-tight text-ink">{name}</p>
-              <span className="rounded-full bg-ink px-3 py-0.5 text-xs font-semibold text-paper">
-                {status}
-              </span>
+            <Image
+              src="/assets/photos/sunset-retreat/01.webp"
+              alt={`${name}: the Sunset Retreat model exterior`}
+              width={1536}
+              height={1024}
+              className="aspect-[16/10] w-full object-cover"
+            />
+            <div className="flex flex-1 flex-col p-6">
+              <div className="flex items-center justify-between gap-3">
+                <p className="font-display text-xl font-semibold tracking-tight text-ink">{name}</p>
+                <span className="rounded-full bg-ink px-3 py-0.5 text-xs font-semibold text-paper">
+                  {status}
+                </span>
+              </div>
+              <p className="tnum mt-4 text-2xl font-semibold tracking-tight text-ink">
+                From {usd(offer.from)}
+              </p>
+              <button
+                type="button"
+                onClick={() => pick(name)}
+                className="btn-primary mt-auto w-full !rounded-full pt-0"
+                style={{ marginTop: "1.25rem" }}
+              >
+                Reserve {name}
+              </button>
             </div>
-            <p className="tnum mt-4 text-2xl font-semibold tracking-tight text-ink">
-              From {usd(offer.from)}
-            </p>
-            <button
-              type="button"
-              onClick={() => pick(name)}
-              className="btn-primary mt-5 w-full !rounded-full"
-            >
-              Reserve {name}
-            </button>
           </div>
         ))}
 
         {waitlistRows.map(([name, status]) => (
           <div
             key={name}
-            className="flex flex-col rounded-card bg-bone p-6 transition-transform duration-200 hover:-translate-y-0.5"
+            className="flex flex-col overflow-hidden rounded-card bg-bone border border-sand transition-transform duration-200 hover:-translate-y-0.5"
           >
-            <div className="flex items-center justify-between gap-3">
-              <p className="font-display text-xl font-semibold tracking-tight text-ink">{name}</p>
-              <span className="rounded-full bg-taupe px-3 py-0.5 text-xs font-semibold text-ink">
-                {status}
-              </span>
+            <Image
+              src="/assets/blueprints/sunset-retreat.webp"
+              alt=""
+              width={1536}
+              height={1024}
+              className="aspect-[16/10] w-full object-cover opacity-70"
+              aria-hidden
+            />
+            <div className="flex flex-1 flex-col p-6">
+              <div className="flex items-center justify-between gap-3">
+                <p className="font-display text-xl font-semibold tracking-tight text-ink">{name}</p>
+                <span className="rounded-full bg-taupe px-3 py-0.5 text-xs font-semibold text-ink">
+                  {status}
+                </span>
+              </div>
+              <p className="mt-4 text-2xl font-semibold tracking-tight text-ink">Pricing TBA</p>
+              <button
+                type="button"
+                onClick={() => pick(name)}
+                className="btn-gold mt-auto w-full !rounded-full"
+                style={{ marginTop: "1.25rem" }}
+              >
+                Join the {name} waitlist
+              </button>
             </div>
-            <p className="mt-4 text-2xl font-semibold tracking-tight text-ink">Pricing TBA</p>
-            <button
-              type="button"
-              onClick={() => pick(name)}
-              className="btn-gold mt-5 w-full !rounded-full"
-            >
-              Join the {name} waitlist
-            </button>
           </div>
         ))}
       </div>
