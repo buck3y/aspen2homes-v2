@@ -55,7 +55,7 @@ export default function ContactPage() {
             </div>
           </div>
 
-          <div className="mt-8 overflow-hidden rounded-card border border-sand">
+          <div className="relative mt-8 overflow-hidden rounded-card border border-sand">
             <iframe
               title="Map to the Aspen II Homes office in Tehachapi"
               src="https://www.openstreetmap.org/export/embed.html?bbox=-118.65797%2C35.08483%2C-118.64197%2C35.09283&layer=mapnik&marker=35.08883%2C-118.64997"
@@ -64,9 +64,21 @@ export default function ContactPage() {
               referrerPolicy="no-referrer-when-downgrade"
               allowFullScreen
             />
+            {/* Click anywhere on the map to open Google Maps in a new tab */}
+            <a
+              href={site.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open the office location in Google Maps in a new tab"
+              className="absolute inset-0 z-10 flex items-end justify-end p-3"
+            >
+              <span className="rounded-full border border-sand bg-paper/95 px-4 py-2 text-xs font-semibold text-ink shadow-sm">
+                Open in Google Maps &#8599;
+              </span>
+            </a>
           </div>
           <p className="mt-2 text-xs text-muted">
-            Map not loading?{" "}
+            Clicking the map opens Google Maps in a new tab. Map not loading?{" "}
             <a href={site.mapsUrl} className="font-medium text-clay hover:text-clay-hover">
               Open 30330 Horsethief Dr in Google Maps
             </a>
