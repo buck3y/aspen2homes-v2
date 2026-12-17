@@ -8,21 +8,18 @@ export const metadata: Metadata = {
   description: `How buying a new Aspen II Homes home works: share your goals, review financing options, reserve and customize your finishes before construction.`,
 };
 
-const detailSteps: [string, string, string[]][] = [
+const detailSteps: [string, string][] = [
   [
     "Tell us your goals",
-    "Share your budget, timeline and whether you're a first-time buyer. A quick call or form is all it takes.",
-    ["What you're looking for", "Budget range", "Timeline", "Financing questions"],
+    "Share what you're looking for — budget range, timeline, financing questions. A quick call or form is all it takes.",
   ],
   [
     "We explain your options",
-    "We introduce you to lenders and explain the programs, early-buyer savings and credits that may apply to you.",
-    ["0% down eligibility", "Early-buyer credit", "Rate buydowns", "FHA / VA / conventional"],
+    "We introduce you to lenders and explain what may apply to you: 0% down eligibility, early-buyer credit, rate buydowns, FHA, VA and conventional.",
   ],
   [
     "Reserve & customize",
-    "Reserve your home, choose your model and personalize your finishes before it is built. Pricing terms are in your reservation agreement.",
-    ["Choose your model", "Select finishes", "Reservation agreement", "Construction updates"],
+    "Reserve the home, choose your model and select finishes. Pricing terms go in your reservation agreement, and you get construction updates along the way.",
   ],
 ];
 
@@ -34,21 +31,16 @@ export default function ProcessPage() {
         blurb="Buying a new home shouldn't feel like a black box. Here's exactly how it works with Aspen II Homes — and we put the terms in writing at every step."
       />
       <div className="mx-auto max-w-6xl px-5 py-16">
-      <ol className="max-w-3xl space-y-8">
-        {detailSteps.map(([title, text, points], i) => (
-          <li key={title}>
+      <div className="grid gap-10 sm:grid-cols-3">
+        {detailSteps.map(([title, text], i) => (
+          <div key={title}>
             <h2 className="font-display text-xl font-semibold text-ink">
               {i + 1}. {title}
             </h2>
             <p className="mt-2 text-sm leading-6 text-muted">{text}</p>
-            <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-ink">
-              {points.map((pt) => (
-                <li key={pt}>{pt}</li>
-              ))}
-            </ul>
-          </li>
+          </div>
         ))}
-      </ol>
+      </div>
 
       <section className="mt-16">
         <h2 className="font-display text-2xl font-semibold text-ink">Words we use</h2>
