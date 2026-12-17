@@ -34,7 +34,7 @@ export default function ReserveBoard() {
       <div
         className={
           single
-            ? "grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:items-start"
+            ? "grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:items-stretch"
             : "grid gap-4 md:grid-cols-2"
         }
       >
@@ -45,15 +45,15 @@ export default function ReserveBoard() {
           >
             <Link
               href={`/gallery#${releaseSlug}`}
-              className="block"
+              className="relative block min-h-[220px] flex-1"
               aria-label={`See photos of the ${name} home`}
             >
               <Image
                 src="/assets/photos/sunset-retreat/01.webp"
                 alt={`${name}: the Sunset Retreat model exterior`}
-                width={1536}
-                height={1024}
-                className="aspect-[16/10] w-full object-cover"
+                fill
+                sizes="(min-width: 1024px) 55vw, 100vw"
+                className="object-cover"
               />
             </Link>
             <div className="flex flex-1 flex-col p-6">

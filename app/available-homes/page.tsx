@@ -12,14 +12,6 @@ export const metadata: Metadata = {
 
 const plan = plans.find((p) => p.slug === "sunset-retreat")!;
 
-const facts: [string, string][] = [
-  ["Starting price", usd(offer.from)],
-  ["Model", `${offer.community} model`],
-  ["Size", `${offer.sqft.toLocaleString("en-US")} sq ft`],
-  ["Bed / bath","3 bed (4-bed option) / 2 bath"],
-  ["Stories","Single"],
-  ["Est. move-in", `${offer.moveIn}*`],
-];
 
 export default function AvailableHomesPage() {
   return (
@@ -35,17 +27,6 @@ export default function AvailableHomesPage() {
 
       <div className="mx-auto max-w-6xl px-5 pb-16">
 
-        {/* The at-a-glance facts, like the live availability sheet */}
-        <dl className="mt-12 grid gap-px overflow-hidden rounded-card bg-sand sm:grid-cols-2 lg:grid-cols-3">
-          {facts.map(([label, value]) => (
-            <div key={label} className="bg-card p-5">
-              <dt className="text-xs font-medium text-muted">
-                {label}
-              </dt>
-              <dd className="tnum mt-1 text-lg font-bold tracking-tight text-ink">{value}</dd>
-            </div>
-          ))}
-        </dl>
 
         <div className="mt-12">
           <h2 className="font-display text-2xl font-semibold text-ink">Photos of the home</h2>
