@@ -94,7 +94,7 @@ export default function HomePage() {
       <section className="py-24">
         <div className="mx-auto max-w-6xl px-5">
           <h2 className="mx-auto mt-3 text-center text-3xl font-display font-semibold tracking-tight text-ink sm:text-4xl">
-            Six plans, {sqftRange()} sq ft
+            Pick your floor plan
           </h2>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {plansSorted.slice(0, 3).map((p) => (
@@ -103,7 +103,7 @@ export default function HomePage() {
           </div>
           <p className="mt-10 text-center">
             <Link href="/floor-plans" className="link-sweep text-sm text-ink">
-              Compare all six floor plans
+              See all six plans
             </Link>
           </p>
         </div>
