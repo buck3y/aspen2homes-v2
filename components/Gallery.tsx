@@ -43,7 +43,7 @@ export default function Gallery({ photos, planName }: Props) {
             key={p.src}
             type="button"
             onClick={() => setOpen(i)}
-            className="group relative aspect-[4/3] overflow-hidden rounded-xl bg-sand-2 focus-visible:outline-2 focus-visible:outline-gold"
+            className="group relative aspect-[4/3] overflow-hidden rounded-xl bg-sand-2 focus-visible:outline-2 focus-visible:outline-clay"
             aria-label={`Open photo: ${p.caption || `${planName} photo ${i + 1}`}`}
           >
             <Image

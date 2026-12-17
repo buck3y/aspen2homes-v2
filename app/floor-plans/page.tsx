@@ -16,7 +16,7 @@ export default function FloorPlansPage() {
         eyebrow="The model collection"
         title={
           <>
-            Six home models, <span className="text-gold">{sqftRange()} sq ft</span>
+            Six home models, <span className="text-clay">{sqftRange()} sq ft</span>
           </>
         }
         blurb="Every model has a floor plan blueprint and photo gallery. Pricing, availability and customization options vary by model and construction stage — contact us for a current quote."

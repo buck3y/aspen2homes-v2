@@ -33,7 +33,7 @@ export default function ProcessPage() {
         eyebrow="Our process"
         title={
           <>
-            From first call <span className="text-gold">to keys</span>
+            From first call <span className="text-clay">to keys</span>
           </>
         }
         blurb="Buying a new home shouldn't feel like a black box. Here's exactly how it works with Aspen II Homes — and we put the terms in writing at every step."
@@ -55,7 +55,7 @@ export default function ProcessPage() {
             <ul className="space-y-2">
               {points.map((pt) => (
                 <li key={pt} className="flex items-start gap-2.5 text-sm text-ink">
-                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" aria-hidden />
+                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-clay" aria-hidden />
                   {pt}
                 </li>
               ))}

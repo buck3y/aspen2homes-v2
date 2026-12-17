@@ -16,7 +16,7 @@ export default function AvailableHomesPage() {
         eyebrow={`Phase 1 · ${availability.releaseCount.toLowerCase()} homes`}
         title={
           <>
-            Sunset Retreat, <span className="text-gold">now reserving</span>
+            Sunset Retreat, <span className="text-clay">now reserving</span>
           </>
         }
         blurb={`${availability.reservingNow}.${availability.waitlistSentence} Reserve early in the phase and apply up to ${usd(offer.earlyCredit)} toward personalization, selections, or a rate buydown.`}

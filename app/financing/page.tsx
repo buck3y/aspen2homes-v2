@@ -16,7 +16,7 @@ export default function FinancingPage() {
         eyebrow="Financing"
         title={
           <>
-            Get into your new home with <span className="text-gold">options that work</span>
+            Get into your new home with <span className="text-clay">options that work</span>
           </>
         }
         blurb="From 0% down first-time buyer programs to early-buyer credits, we'll introduce you to lenders and explain what may apply to your reservation."
@@ -52,7 +52,7 @@ export default function FinancingPage() {
             the {offer.community} first release — no obligation, and we put terms in writing.
           </p>
           <p className="mt-4 text-sm text-on-dark-muted">
-            Or call <a className="font-semibold text-gold" href={site.phoneHref}>{site.phone}</a> · {site.hours}
+            Or call <a className="font-semibold text-accent-bright" href={site.phoneHref}>{site.phone}</a> · {site.hours}
           </p>
         </div>
         <div className="[&_input]:!bg-ink [&_input]:!border-ink-2 [&_input]:!text-bone [&_input]:!placeholder:text-on-dark-muted/50">

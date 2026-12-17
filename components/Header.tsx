@@ -15,17 +15,7 @@ const links: [string, string][] = [
 
 export default function Header() {
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
-  // The homepage hero is dark ink: header sits on it with light text until scrolled.
-  const light = pathname === "/" && !scrolled;
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -34,52 +24,40 @@ export default function Header() {
     };
   }, [open]);
 
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
   return (
-    <header
-      className={`sticky top-0 z-50 transition-colors ${
-        light
-          ? "bg-ink"
-          : scrolled
-            ? "bg-paper/90 shadow-[0_1px_0_0_var(--color-sand)] backdrop-blur-md"
-            : "bg-transparent"
-      }`}
-    >
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4">
-        <Link
-          href="/"
-          className={`font-display text-xl font-semibold tracking-tight ${light ? "text-bone" : "text-ink"}`}
-        >
-          Aspen <span className={light ? "text-gold" : "text-clay"}>II</span> Homes
+    <header className="sticky top-0 z-50 border-b border-sand bg-paper/95 backdrop-blur-sm">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5">
+        <Link href="/" className="text-lg font-bold tracking-tight text-ink">
+          Aspen <span className="text-clay">II</span> Homes
         </Link>
 
-        <nav className="hidden items-center gap-7 md:flex" aria-label="Main">
+        <nav className="hidden items-center gap-6 md:flex" aria-label="Main">
           {links.map(([label, href]) => (
             <Link
               key={href}
               href={href}
               className={`text-sm font-medium transition-colors ${
-                light ? "text-bone/85 hover:text-bone" : "text-muted hover:text-ink"
+                pathname === href ? "text-ink" : "text-muted hover:text-ink"
               }`}
             >
               {label}
             </Link>
           ))}
-          <a
-            href={site.phoneHref}
-            className={`text-sm font-semibold ${light ? "text-bone" : "text-clay hover:text-clay-hover"}`}
-          >
+          <a href={site.phoneHref} className="text-sm font-semibold text-clay hover:text-clay-hover">
             {site.phone}
           </a>
-          <Link href="/contact" className={`${light ? "btn-gold" : "btn-primary"} !px-5 !py-2.5`}>
+          <Link href="/contact" className="btn-primary !px-4 !py-2">
             Get in touch
           </Link>
         </nav>
 
         <button
           type="button"
-          className={`inline-flex h-10 w-10 items-center justify-center rounded-full border md:hidden ${
-            light ? "border-bone/40" : "border-sand"
-          }`}
+          className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-sand md:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           aria-label={open ? "Close menu" : "Open menu"}
@@ -87,19 +65,19 @@ export default function Header() {
         >
           <span className="relative block h-3.5 w-5">
             <span
-              className={`absolute left-0 block h-0.5 w-full transition-transform ${
-                light && !open ? "bg-bone" : "bg-ink"
-              } ${open ? "top-1.5 rotate-45" : "top-0"}`}
+              className={`absolute left-0 block h-0.5 w-full bg-ink transition-transform ${
+                open ? "top-1.5 rotate-45" : "top-0"
+              }`}
             />
             <span
-              className={`absolute left-0 top-1.5 block h-0.5 w-full transition-opacity ${
-                light && !open ? "bg-bone" : "bg-ink"
-              } ${open ? "opacity-0" : "opacity-100"}`}
+              className={`absolute left-0 top-1.5 block h-0.5 w-full bg-ink transition-opacity ${
+                open ? "opacity-0" : "opacity-100"
+              }`}
             />
             <span
-              className={`absolute left-0 block h-0.5 w-full transition-transform ${
-                light && !open ? "bg-bone" : "bg-ink"
-              } ${open ? "top-1.5 -rotate-45" : "top-3"}`}
+              className={`absolute left-0 block h-0.5 w-full bg-ink transition-transform ${
+                open ? "top-1.5 -rotate-45" : "top-3"
+              }`}
             />
           </span>
         </button>
@@ -109,30 +87,24 @@ export default function Header() {
         <nav
           id="mobile-nav"
           aria-label="Mobile"
-          className="fixed inset-0 top-[68px] z-40 flex flex-col gap-1 bg-paper px-5 py-6 md:hidden"
+          className="fixed inset-0 top-[57px] z-40 flex flex-col gap-1 bg-paper px-5 py-6 md:hidden"
         >
           {links.map(([label, href]) => (
             <Link
               key={href}
               href={href}
-              onClick={() => setOpen(false)}
-              className="rounded-xl px-3 py-3 font-display text-2xl text-ink hover:bg-sand-2"
+              className="rounded-md px-3 py-3 text-lg font-semibold text-ink hover:bg-bone"
             >
               {label}
             </Link>
           ))}
           <a
             href={site.phoneHref}
-            className="mt-2 rounded-xl px-3 py-3 font-display text-2xl text-clay"
-            onClick={() => setOpen(false)}
+            className="rounded-md px-3 py-3 text-lg font-semibold text-clay"
           >
             {site.phone}
           </a>
-          <Link
-            href="/contact"
-            onClick={() => setOpen(false)}
-            className="btn-primary mt-4 w-full"
-          >
+          <Link href="/contact" className="btn-primary mt-4 w-full">
             Get in touch
           </Link>
           <p className="mt-4 px-3 text-xs text-muted">

@@ -81,7 +81,7 @@ export default async function PlanPage({ params }: Props) {
           <ul className="mt-6 grid gap-2.5 sm:grid-cols-2">
             {plan.highlights.map((h) => (
               <li key={h} className="flex items-start gap-2.5 text-sm text-ink">
-                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" aria-hidden />
+                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-clay" aria-hidden />
                 {h}
               </li>
             ))}

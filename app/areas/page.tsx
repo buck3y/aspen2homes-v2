@@ -16,7 +16,7 @@ export default function AreasPage() {
         eyebrow="Where we build"
         title={
           <>
-            Tehachapi and <span className="text-gold">eastern Kern County</span>
+            Tehachapi and <span className="text-clay">eastern Kern County</span>
           </>
         }
         blurb={`${availability.reservingNow}.${availability.waitlistSentence} Everywhere else we serve, availability is confirmed case by case — call us and we'll tell you what's currently possible.`}
@@ -24,7 +24,7 @@ export default function AreasPage() {
       <div className="mx-auto max-w-6xl px-5 py-16">
       <div className="grid gap-5 sm:grid-cols-2">
         <div className="rounded-card border-2 border-clay bg-paper p-7">
-          <p className="label text-gold">Current release</p>
+          <p className="label text-clay">Current release</p>
           <h2 className="mt-2 font-display text-2xl font-semibold text-ink">Tehachapi</h2>
           <p className="mt-2 text-sm leading-6 text-muted">
             Home of {offer.community}: {usd(offer.from)} from, {offer.sqft.toLocaleString("en-US")}{" "}

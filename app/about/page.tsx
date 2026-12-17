@@ -16,7 +16,7 @@ export default function AboutPage() {
         eyebrow="About us"
         title={
           <>
-            Local builders, <span className="text-gold">not a national franchise</span>
+            Local builders, <span className="text-clay">not a national franchise</span>
           </>
         }
       />
