@@ -97,10 +97,6 @@ export default function HomePage() {
           <h2 className="mx-auto mt-3 text-center text-3xl font-display font-semibold tracking-tight text-ink sm:text-4xl">
             The models we build
           </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-center text-sm leading-6 text-muted">
-            Only Home 1 is reserving now. These are the plans we build — the others are reference
-            builds we can quote or put on your own land.
-          </p>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {plansSorted.slice(0, 3).map((p) => (
               <PlanCard key={p.slug} plan={p} />
