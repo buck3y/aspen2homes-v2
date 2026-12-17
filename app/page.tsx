@@ -176,9 +176,12 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* FAQ + contact */}
-      <section className="pt-12">
-        <figure className="mx-auto max-w-3xl rounded-2xl border border-sand bg-bone px-8 py-10 text-center sm:px-12">
+      {/* Reviews + FAQ */}
+      <section className="pb-2 pt-12">
+        <h2 className="text-center text-3xl font-display font-semibold tracking-tight text-ink sm:text-4xl">
+          What our clients have said
+        </h2>
+        <figure className="mx-auto mt-8 max-w-3xl rounded-2xl border border-sand bg-bone px-8 py-10 text-center sm:px-12">
           <span
             className="text-lg tracking-widest text-[#e8a020]"
             role="img"

@@ -13,8 +13,15 @@ The app builds to a **standalone** server bundle: one `server.js` plus a trimmed
 ## Build & run (on the VPS)
 
 ```bash
-git clone https://github.com/buck3y/aspen2homes-v2.git
-cd aspen2homes-v2
+# build-time variables first: NEXT_PUBLIC_* is baked into the bundle
+export NEXT_PUBLIC_SITE_URL="https://your-domain.example"   # canonical, sitemap, OG
+# optional, also build-time; leave unset to track nobody:
+# export NEXT_PUBLIC_GA4_ID="G-XXXXXXXXXX"
+# export NEXT_PUBLIC_CLARITY_ID="xxxxxxxx"
+# export NEXT_PUBLIC_META_PIXEL_ID="000000000000000"
+
+sudo git clone https://github.com/buck3y/aspen2homes-v2.git /opt/aspen2homes
+cd /opt/aspen2homes
 npm ci
 npm run build
 
@@ -23,10 +30,10 @@ cp -r public .next/standalone/
 cp -r .next/static .next/standalone/.next/static
 
 # env (put these in /etc/aspen2homes.env, chmod 600 — never in the repo)
-export NEXT_PUBLIC_SITE_URL="https://your-domain.example"   # baked at BUILD time
 export DATABASE_URL="postgres://aspen2:CHANGE_ME@127.0.0.1:5432/aspen2_leads"
 # optional email notification:
 # export RESEND_API_KEY="re_..."
+# export LEAD_FROM_EMAIL="homes@your-domain.example"
 # export LEAD_NOTIFY_EMAIL="you@example.com"
 
 HOSTNAME=127.0.0.1 PORT=3111 node .next/standalone/server.js
@@ -43,7 +50,8 @@ On the VPS (Debian/Ubuntu):
 ```bash
 sudo apt-get install -y postgresql
 sudo -u postgres createuser aspen2          # then set a password:
-sudo -u postgres psql -c "ALTER USER aspen2 WITH PASSWORD 'CHANGE_ME';"
+openssl rand -base64 24                     # generate it, don't invent it
+sudo -u postgres psql -c "ALTER USER aspen2 WITH PASSWORD 'PASTE_IT';"
 sudo -u postgres createdb -O aspen2 aspen2_leads
 
 # apply the schema once:
@@ -70,7 +78,7 @@ EnvironmentFile=/etc/aspen2homes.env
 Environment=HOSTNAME=127.0.0.1
 Environment=PORT=3111
 ExecStart=/usr/bin/node /opt/aspen2homes/.next/standalone/server.js
-Restart=on-success
+Restart=always
 RestartSec=3
 
 [Install]
@@ -122,6 +130,18 @@ cp -r public .next/standalone/
 cp -r .next/static .next/standalone/.next/static
 sudo systemctl restart aspen2homes
 ```
+
+## Smoke test after deploy
+
+```bash
+curl -s -o /dev/null -w "%{http_code}\n" https://your-domain.example/          # 200
+curl -s -X POST https://your-domain.example/api/lead \
+  -H 'content-type: application/json' \
+  -d '{"name":"Smoke test","phone":"661-555-0100"}'                              # {"ok":true,...}
+psql "$DATABASE_URL" -c "SELECT name, interest FROM leads ORDER BY created_at DESC LIMIT 3;"
+```
+
+Then delete the smoke-test row and submit one real form from your phone.
 
 ## Leads
 
