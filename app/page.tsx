@@ -49,8 +49,13 @@ export default function HomePage() {
   return (
     <>
       {/* Hero — learn.chatgpt.com: white canvas, centered medium-weight type, pill row */}
-      <section className="bg-paper">
-        <div className="mx-auto max-w-4xl px-5 pb-20 pt-20 text-center md:pb-28 md:pt-28">
+      <section className="relative bg-paper">
+        {/* Vercel-style column rules framing the opening */}
+        <div className="pointer-events-none absolute inset-0 mx-auto max-w-6xl px-5" aria-hidden>
+          <span className="absolute inset-y-0 left-5 hidden w-px bg-sand/70 md:block" />
+          <span className="absolute inset-y-0 right-5 hidden w-px bg-sand/70 md:block" />
+        </div>
+        <div className="relative mx-auto max-w-4xl px-5 pb-20 pt-20 text-center md:pb-28 md:pt-28">
           <p className="rise inline-flex items-center gap-2 rounded-full bg-sand-2 px-4 py-1.5 text-xs font-semibold text-ink">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-clay opacity-70" />
@@ -58,7 +63,7 @@ export default function HomePage() {
             </span>
             Now reserving in {offer.community}, {offer.city}
           </p>
-          <h1 className="rise rise-1 mt-8 font-display text-5xl font-semibold leading-[1.05] tracking-tight text-ink sm:text-6xl lg:text-7xl">
+          <h1 className="rise rise-1 mt-8 font-display text-5xl font-semibold leading-[1.05] tracking-tight text-ink sm:text-6xl lg:text-8xl">
             Two new homes in Tehachapi, reserving now.
           </h1>
           <p className="rise rise-2 mx-auto mt-6 max-w-2xl text-lg leading-8 text-muted">
@@ -87,7 +92,7 @@ export default function HomePage() {
                 alt=""
                 fill
                 sizes="(min-width: 640px) 66vw, 100vw"
-                className="object-cover"
+                className="duotone object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/70 to-transparent" />
             </div>

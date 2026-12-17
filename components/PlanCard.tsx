@@ -25,7 +25,7 @@ export default function PlanCard({ plan }: { plan: Plan }) {
             alt={`${plan.name} exterior`}
             fill
             sizes="(min-width: 768px) 33vw, 90vw"
-            className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+            className="duotone object-cover transition-transform duration-500 group-hover:scale-[1.04]"
           />
         ) : (
           // No photography yet: show the blueprint instead.

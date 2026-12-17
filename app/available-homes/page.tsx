@@ -52,7 +52,7 @@ export default function AvailableHomesPage() {
         <dl className="mt-12 grid gap-px overflow-hidden rounded-card bg-sand sm:grid-cols-2 lg:grid-cols-3">
           {facts.map(([label, value]) => (
             <div key={label} className="bg-card p-5">
-              <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">
+              <dt className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-muted">
                 {label}
               </dt>
               <dd className="tnum mt-1 text-lg font-bold tracking-tight text-ink">{value}</dd>
@@ -67,7 +67,7 @@ export default function AvailableHomesPage() {
               alt="Kitchen with island in the Sunset Retreat model"
               fill
               sizes="(min-width: 1024px) 55vw, 100vw"
-              className="object-cover"
+              className="duotone object-cover"
             />
           </div>
         </div>

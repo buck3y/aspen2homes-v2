@@ -23,6 +23,7 @@
   --color-on-dark-muted: #a8a49b;
   --color-accent-bright: #bc984e; /* accent on dark bands */
 
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
   --font-display: var(--font-fira), "Helvetica Neue", sans-serif;
   --font-sans: var(--font-fira), "Helvetica Neue", sans-serif;
 
@@ -95,11 +96,13 @@ body {
   background-color: #1b4f49;
 }
 .btn-quiet {
-  background-color: var(--color-sand-2);
+  background-color: transparent;
   color: var(--color-ink);
+  border: 1px solid rgba(51, 49, 46, 0.25);
 }
 .btn-quiet:hover {
-  background-color: var(--color-sand);
+  background-color: var(--color-sand-2);
+  border-color: rgba(51, 49, 46, 0.45);
 }
 .btn-gold {
   background-color: var(--color-gold);
@@ -211,6 +214,12 @@ h3 {
 
 .tnum {
   font-variant-numeric: tabular-nums;
+}
+
+/* Warm partial-monochrome treatment for cover photography so color shots
+   sit inside the cream/sage world instead of fighting it (magnitude.money). */
+.duotone {
+  filter: grayscale(0.55) sepia(0.16) saturate(0.95) contrast(1.02);
 }
 
 /* One authored moment: the hero settles in once, staggered. */
