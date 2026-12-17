@@ -115,18 +115,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* FAQ + contact */}
-      <section className="pb-24 pt-2">
-        <div className="mx-auto max-w-6xl px-5">
-          <h2 className="mx-auto mt-3 text-center text-3xl font-display font-semibold tracking-tight text-ink sm:text-4xl">
-            Common questions
-          </h2>
-          <div className="mx-auto mt-10 max-w-3xl">
-            <Faq />
-          </div>
-        </div>
-      </section>
-      {/* Model collection */}
       <section className="pt-16 pb-24">
         <div className="mx-auto max-w-6xl px-5">
           <h2 className="mx-auto mt-3 text-center text-3xl font-display font-semibold tracking-tight text-ink sm:text-4xl">
@@ -149,6 +137,18 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* FAQ + contact */}
+      <section className="pb-24 pt-2">
+        <div className="mx-auto max-w-6xl px-5">
+          <h2 className="mx-auto mt-3 text-center text-3xl font-display font-semibold tracking-tight text-ink sm:text-4xl">
+            Common questions
+          </h2>
+          <div className="mx-auto mt-10 max-w-3xl">
+            <Faq />
+          </div>
+        </div>
+      </section>
+      {/* Model collection */}
     </>
   );
 }
