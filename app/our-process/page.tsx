@@ -42,24 +42,6 @@ export default function ProcessPage() {
         ))}
       </div>
 
-      <section className="mt-16">
-        <h2 className="font-display text-2xl font-semibold text-ink">Words we use</h2>
-        <dl className="mt-6 grid gap-6 sm:grid-cols-2">
-          {(
-            [
-              ["Earnest money", "A small deposit that shows you mean it. It goes toward the purchase at closing."],
-              ["Escrow", "A neutral company holds the money and paperwork until everything is signed and recorded."],
-              ["Closing", "The final step: money changes hands, the title transfers, you get the keys."],
-              ["Walk-through", "One last look before closing to check the home is complete and nothing is damaged."],
-            ] as [string, string][]
-          ).map(([term, def]) => (
-            <div key={term}>
-              <dt className="font-semibold text-ink">{term}</dt>
-              <dd className="mt-1 text-sm leading-6 text-muted">{def}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
 
       <div className="mx-auto mt-16 max-w-4xl">
         <LeadForm

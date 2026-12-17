@@ -3,13 +3,13 @@
 import { useState } from "react";
 import Image from "next/image";
 
-type Props = { photos: string[] };
+type Props = { photos: string[]; captions?: string[] };
 
 /**
  * The listing gallery: one big photo, round arrows to step through, and a
  * thumbnail strip underneath to jump anywhere. The visitor drives it.
  */
-export default function PhotoGallery({ photos }: Props) {
+export default function PhotoGallery({ photos, captions }: Props) {
   const [idx, setIdx] = useState(0);
 
   function step(dir: 1 | -1) {
@@ -61,6 +61,11 @@ export default function PhotoGallery({ photos }: Props) {
               {idx + 1} / {photos.length}
             </span>
           </>
+        )}
+        {captions?.[idx] && (
+          <span className="absolute bottom-3 left-3 rounded-full bg-black/45 px-3 py-1 text-xs font-semibold text-[#f5efe2] backdrop-blur-sm">
+            {captions[idx]}
+          </span>
         )}
       </div>
 

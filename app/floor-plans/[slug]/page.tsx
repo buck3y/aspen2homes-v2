@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import BlueprintView from "@/components/BlueprintView";
-import Gallery from "@/components/Gallery";
+import PhotoGallery from "@/components/PhotoGallery";
 import LeadForm from "@/components/LeadForm";
 import { bedroomLabel, plans, plansSorted, planUrl, site, usd } from "@/lib/site";
 import captions from "@/data/captions.json";
@@ -101,15 +101,12 @@ export default async function PlanPage({ params }: Props) {
               </>
             )}
           </p>
-          <div className="relative mt-8 aspect-[16/10] overflow-hidden rounded-card">
-            <Image
-              src={plan.photos[0]}
-              alt={`${plan.name} exterior`}
-              fill
-              sizes="(min-width: 1024px) 45vw, 100vw"
-              className="object-cover"
-              priority
-            />
+          <div className="mt-8">
+            <PhotoGallery photos={plan.photos} captions={photos.map((ph) => ph.caption)} />
+            <p className="mt-3 text-xs leading-5 text-muted">
+              Renderings are artist concepts and may differ from completed construction. Photos may
+              show optional upgrades or furnishings that are not standard.
+            </p>
           </div>
         </div>
 
@@ -126,19 +123,6 @@ export default async function PlanPage({ params }: Props) {
         </div>
       </div>
 
-      {/* Gallery */}
-      {photos.length > 0 && (
-        <section className="mt-16">
-          <h2 className="font-display text-2xl font-semibold text-ink">Photos</h2>
-          <p className="mt-2 text-sm text-muted">
-            Renderings are artist concepts and may differ from completed construction. Photos may
-            show optional upgrades or furnishings that are not standard.
-          </p>
-          <div className="mt-6">
-            <Gallery photos={photos} planName={plan.name} />
-          </div>
-        </section>
-      )}
 
       {/* Blueprint */}
       {plan.blueprint && (
