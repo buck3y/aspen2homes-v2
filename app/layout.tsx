@@ -72,7 +72,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Apply the persisted theme before first paint */}
         <script
           dangerouslySetInnerHTML={{
-            __html: "try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;var m=matchMedia('(prefers-color-scheme: dark)');var f=function(e){document.documentElement.dataset.theme=e.matches?'dark':'light'};if(m.addEventListener)m.addEventListener('change',f);else if(m.addListener)m.addListener(f)}catch(e){document.documentElement.dataset.theme='light'}",
+            __html: "try{document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';var m=matchMedia('(prefers-color-scheme: dark)');var f=function(e){document.documentElement.dataset.theme=e.matches?'dark':'light'};if(m.addEventListener)m.addEventListener('change',f);else if(m.addListener)m.addListener(f)}catch(e){document.documentElement.dataset.theme='light'}",
           }}
         />
         <script
