@@ -94,8 +94,8 @@ export default function HomePage() {
                 sizes="(min-width: 640px) 66vw, 100vw"
                 className="duotone object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/70 to-transparent" />
             </div>
+            <div className="absolute inset-0 bg-gradient-to-r from-[#23645c] via-[#23645c]/85 to-transparent" />
             <div className="relative flex flex-col gap-8 p-8 sm:p-12 md:flex-row md:items-center md:justify-between md:p-16">
               <div className="max-w-xl">
                 <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-white md:text-4xl">
