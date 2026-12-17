@@ -11,6 +11,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/our-process",
     "/contact",
     "/areas",
+    "/guides",
+    "/guides/first-time-buyer-programs-kern-county",
+    "/guides/new-home-costs-tehachapi",
+    "/guides/tehachapi-weather-new-home",
     "/privacy",
     "/terms",
   ].map((path) => ({
