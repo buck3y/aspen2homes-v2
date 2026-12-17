@@ -87,73 +87,40 @@ export default function HomePage() {
       />
       {/* Hero — vercel.com: black canvas, headline left, glowing mark center, facts right */}
       <section className="relative overflow-hidden">
-        {/* Mobile: copy on cream first, then the photo as a whole card */}
-        <div className="mx-auto max-w-6xl px-5 pb-6 pt-9 md:hidden">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <span className="rounded-full bg-ink px-3 py-1 text-[11px] font-semibold tracking-wide text-paper">
-              Now reserving
-            </span>
-            <span className="text-xs text-muted">
-              {offer.community}, {offer.city}
-            </span>
-          </div>
-          <h1 className="mt-5 font-display text-4xl font-semibold leading-[1.02] tracking-tight text-ink">
-            Reserve your home now
-          </h1>
-          <p className="mt-4 max-w-md text-base leading-7 text-muted">
-            The California Ranch model: 1,715 sq ft, 3 bedrooms with a 4-bedroom option, 2 baths. About{" "}
-            {offer.moveIn} to move-in.
-          </p>
-          <div className="mt-6 flex flex-wrap items-center gap-3">
-            <Link href="/floor-plans/sunset-retreat#reserve" className="btn-primary !rounded-full !px-5 !py-2.5 text-sm">
-              Reserve a home
-            </Link>
-          </div>
-          <p className="tnum mt-6 text-sm font-medium text-muted">
-            <span className="text-base font-semibold text-ink">From {usd(offer.from)}</span> &middot; 1,715 sq
-            ft &middot; 3 bedrooms (4-bed option) &middot; 2 baths
-          </p>
-        </div>
-        <div className="px-4 pb-5 md:px-0 md:pb-0">
-        <HeroSlideshow photos={photos} wrapperClassName="aspect-[4/3] w-full rounded-card md:aspect-auto md:rounded-none">
-          <div aria-hidden className="absolute inset-0 hidden bg-gradient-to-r from-black/75 via-black/45 to-black/10 md:block" />
-          <div className="absolute inset-x-0 top-6 z-10 hidden justify-center px-5 md:flex">
-            <div className="flex flex-wrap items-center justify-center gap-3 rounded-full bg-black/45 px-5 py-2 backdrop-blur-md">
-              <span className="text-xs font-semibold tracking-wide text-[#f5efe2]">Now reserving</span>
-              <span className="text-base text-[#f5efe2]/85">
-                The first home at {offer.community}, {offer.city}
+        <HeroSlideshow photos={photos}>
+          <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-black/10" />
+          <div className="absolute inset-x-0 top-5 z-10 flex justify-center px-4 md:top-6 md:px-5">
+            <div className="flex flex-wrap items-center justify-center gap-2.5 rounded-full bg-black/45 px-4 py-1.5 backdrop-blur-md md:gap-3 md:px-5 md:py-2">
+              <span className="text-[11px] font-semibold tracking-wide text-[#f5efe2] md:text-xs">Now reserving</span>
+              <span className="text-xs text-[#f5efe2]/85 md:text-base">
+                {offer.community}, {offer.city}
               </span>
             </div>
           </div>
-          <div className="relative mx-auto hidden min-h-[78vh] max-w-7xl flex-col justify-center px-5 py-20 md:flex">
+          <div className="relative mx-auto flex min-h-[64vh] max-w-7xl flex-col justify-center px-5 pb-12 pt-24 md:min-h-[78vh] md:pb-20 md:pt-20">
             <div className="max-w-2xl">
-              <h1 className="max-w-2xl font-display text-6xl font-semibold leading-[0.98] tracking-tight text-[#f5efe2] md:text-7xl">
+              <h1 className="max-w-2xl font-display text-5xl font-semibold leading-[0.98] tracking-tight text-[#f5efe2] md:text-7xl">
                 Reserve your home now
               </h1>
-              <p className="mt-6 max-w-md text-lg leading-8 text-[#f5efe2]/85">
+              <p className="mt-5 max-w-md text-base leading-7 text-[#f5efe2]/85 md:mt-6 md:text-lg md:leading-8">
                 The California Ranch model: 1,715 sq ft, 3 bedrooms with a 4-bedroom option, 2 baths. About{" "}
                 {offer.moveIn} to move-in.
               </p>
-              <div className="mt-10 flex flex-wrap items-center gap-3">
+              <div className="mt-8 flex flex-wrap items-center gap-3 md:mt-10">
                 <Link href="/floor-plans/sunset-retreat#reserve" className="btn-on-photo !rounded-full !px-6 !py-3">
                   Reserve a home
                 </Link>
               </div>
-              <p className="tnum mt-10 text-base font-semibold tracking-wide text-[#f5efe2]/90">
-                From {usd(offer.from)} &middot; 1,715 sq ft &middot; 3 bedrooms (4-bed option) &middot; 2 baths
+              <p className="tnum mt-8 text-sm font-medium text-[#f5efe2]/80 md:mt-10 md:text-base">
+                <span className="font-semibold text-[#f5efe2]">From {usd(offer.from)}</span>{" "}
+                &middot; 1,715 sq ft &middot; 3 bedrooms (4-bed option) &middot; 2 baths
               </p>
+              {bzBadge(
+                "mt-6 inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1 rounded-full bg-black/45 px-4 py-2 backdrop-blur-md md:absolute md:bottom-10 md:left-1/2 md:mt-0 md:-translate-x-1/2 md:gap-x-4 md:gap-y-2 md:px-5 md:py-2.5",
+              )}
             </div>
           </div>
-          {bzBadge(
-            "absolute bottom-10 left-1/2 z-10 hidden -translate-x-1/2 flex-wrap items-center justify-center gap-x-4 gap-y-2 rounded-full bg-black/45 px-5 py-2.5 backdrop-blur-md md:inline-flex",
-          )}
         </HeroSlideshow>
-        </div>
-        <div className="mx-auto max-w-6xl px-5 pb-6 text-center md:hidden">
-          {bzBadge(
-            "mx-auto inline-flex flex-wrap items-center justify-center gap-x-4 gap-y-2 rounded-full bg-ink px-5 py-2.5",
-          )}
-        </div>
       </section>
 
 
