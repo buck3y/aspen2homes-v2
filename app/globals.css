@@ -137,6 +137,13 @@ body {
   background-color: var(--color-sand-2);
   border-color: var(--color-muted);
 }
+.btn-on-photo {
+  background-color: #faf6ee;
+  color: #221b10;
+}
+.btn-on-photo:hover {
+  background-color: #ffffff;
+}
 .btn-gold {
   background-color: transparent;
   color: var(--color-ink);
