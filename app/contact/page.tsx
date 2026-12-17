@@ -58,7 +58,7 @@ export default function ContactPage() {
           <div className="mt-8 overflow-hidden rounded-card border border-sand">
             <iframe
               title="Map to the Aspen II Homes office in Tehachapi"
-              src="https://www.google.com/maps?q=30330+Horsethief+Dr,+Tehachapi,+CA+93561&z=16&output=embed"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=-118.65797%2C35.08483%2C-118.64197%2C35.09283&layer=mapnik&marker=35.08883%2C-118.64997"
               className="h-72 w-full border-0"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
