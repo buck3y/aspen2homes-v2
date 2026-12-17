@@ -53,6 +53,14 @@ const orgSchema = {
   },
   areaServed: "Tehachapi and eastern Kern County, CA",
   foundingDate: "1994",
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      opens: "07:00",
+      closes: "19:00",
+    },
+  ],
   slogan: site.tagline,
 };
 

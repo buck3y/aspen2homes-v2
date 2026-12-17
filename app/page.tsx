@@ -42,8 +42,21 @@ const photos = heroPlan.photos;
 export default function HomePage() {
   const firstRelease = plans.filter((p) => p.firstRelease);
 
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map(([q, a]) => ({
+      "@type": "Question",
+      name: q,
+      acceptedAnswer: { "@type": "Answer", text: a },
+    })),
+  };
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
       {/* Hero — vercel.com: black canvas, headline left, glowing mark center, facts right */}
       <section className="relative overflow-hidden">
         <HeroSlideshow photos={photos}>
@@ -106,6 +119,36 @@ export default function HomePage() {
               See all six plans
             </Link>
           </p>
+        </div>
+      </section>
+
+      {/* Availability caveat + building on your land */}
+      <section className="pb-16">
+        <div className="mx-auto max-w-6xl space-y-6 px-5">
+          <p className="text-center text-sm text-muted">
+            Pricing and availability change.{" "}
+            <Link href="/available-homes" className="font-medium text-clay hover:text-clay-hover">
+              See the current release
+            </Link>{" "}
+            or contact us to confirm what is available today.
+          </p>
+          <div className="flex flex-col gap-4 rounded-card border border-sand bg-bone p-8 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 className="font-display text-xl font-semibold text-ink">
+                Building on your own land?
+              </h2>
+              <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">
+                Tell us where the parcel is and when you hope to build. We will tell you honestly
+                what a feasibility review involves.
+              </p>
+            </div>
+            <Link
+              href="/contact?interest=lot#form"
+              className="inline-flex shrink-0 items-center justify-center rounded-full bg-ink px-6 py-3 text-sm font-semibold text-paper transition-colors hover:bg-ink/90"
+            >
+              Start the conversation
+            </Link>
+          </div>
         </div>
       </section>
 
