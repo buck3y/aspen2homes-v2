@@ -38,7 +38,7 @@ export default function PlanCard({ plan }: { plan: Plan }) {
           />
         )}
         {plan.firstRelease && (
-          <span className="absolute left-3 top-3 rounded-full bg-clay px-3 py-1 text-xs font-semibold text-white">
+          <span className="absolute left-3 top-3 rounded-full bg-ink px-3 py-1 text-xs font-semibold text-white">
             Now reserving
           </span>
         )}

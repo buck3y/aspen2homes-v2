@@ -3,21 +3,21 @@
 @theme {
   /* GitHub-clean dialect: white canvas, near-black ink, hairline borders,
      one green accent. Tokens keep their old names so pages inherit the change. */
-  --color-ink: #1f2328; /* primary text / dark bands */
-  --color-ink-2: #24292f; /* dark band cards */
-  --color-bone: #f6f8fa; /* subtle section canvas */
-  --color-paper: #ffffff; /* main canvas */
-  --color-bg: #f6f8fa;
-  --color-sand: #d1d9e0; /* hairline borders */
-  --color-sand-2: #eaeef2; /* subtle fills */
+  --color-ink: #1c1b19; /* warm near-black text */
+  --color-ink-2: #2a2825;
+  --color-bone: #edebe4; /* warm subtle canvas */
+  --color-paper: #f6f5f2; /* warm off-white canvas (tv.chooch.net) */
+  --color-bg: #f6f5f2;
+  --color-sand: #e2dfd6; /* warm hairline borders */
+  --color-sand-2: #e8e5dc; /* subtle fills */
   --color-clay: #1f883d; /* primary accent (light bg) */
   --color-clay-hover: #1a7f37;
   --color-gold: #1f883d; /* legacy accent name -> green */
   --color-rust: #a40e26;
   --color-olive: #4a5320;
   --color-sage: #59636e;
-  --color-muted: #59636e;
-  --color-on-dark-muted: #9198a1;
+  --color-muted: #6b675f;
+  --color-on-dark-muted: #a8a49b;
   --color-accent-bright: #4ac26b; /* accent on dark bands */
 
   --font-display: var(--font-inter), "Helvetica Neue", sans-serif;
@@ -76,35 +76,35 @@ body {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border-radius: 6px;
-  padding: 0.625rem 1rem;
-  font-size: 0.875rem;
+  border-radius: 9999px; /* chooch-style pills */
+  padding: 0.75rem 1.75rem;
+  font-size: 0.9375rem;
   font-weight: 600;
   line-height: 1.2;
   transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
   cursor: pointer;
 }
 .btn-primary {
-  background-color: #1f883d;
+  background-color: var(--color-ink);
   color: #ffffff;
 }
 .btn-primary:hover {
-  background-color: #1a7f37;
+  background-color: #000000;
 }
 .btn-gold {
-  background-color: #2da44e;
+  background-color: var(--color-ink);
   color: #ffffff;
 }
 .btn-gold:hover {
-  background-color: #26903f;
+  background-color: #000000;
 }
 .btn-ghost {
-  border: 1px solid var(--color-sand);
-  background-color: var(--color-paper);
+  border: 1px solid var(--color-ink);
+  background-color: transparent;
   color: var(--color-ink);
 }
 .btn-ghost:hover {
-  background-color: var(--color-bone);
+  background-color: rgba(28, 27, 25, 0.06);
 }
 
 /* Small-caps label used above section headings */
@@ -171,7 +171,7 @@ textarea:focus-visible {
 /* Form fields */
 .field {
   width: 100%;
-  border-radius: 6px;
+  border-radius: 10px;
   border: 1px solid var(--color-sand);
   background: var(--color-paper);
   padding: 0.5rem 0.75rem;
