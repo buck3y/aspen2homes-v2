@@ -78,7 +78,7 @@ export default function ProcessPage() {
         </dl>
       </section>
 
-      <div className="mx-auto mt-16 max-w-2xl">
+      <div className="mx-auto mt-16 max-w-4xl">
         <LeadForm
           intent="process"
           title="Send us a message"

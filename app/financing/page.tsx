@@ -58,7 +58,7 @@ export default function FinancingPage() {
 
       <PaymentEstimator />
 
-      <div className="mx-auto mt-16 max-w-2xl">
+      <div className="mx-auto mt-16 max-w-4xl">
         <LeadForm
           intent="financing"
           title="Send us a message"
