@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import BlueprintView from "@/components/BlueprintView";
 import Gallery from "@/components/Gallery";
 import LeadForm from "@/components/LeadForm";
-import { bedroomLabel, plans, plansSorted, planUrl, usd } from "@/lib/site";
+import { bedroomLabel, plans, plansSorted, planUrl, site, usd } from "@/lib/site";
 import captions from "@/data/captions.json";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -23,6 +23,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: `${plan.name}: ${bedroomLabel(plan)}, ${plan.baths} baths, ${
       plan.stories === 1 ? "single-story" : "two-story"
     }. ${plan.price ? `From ${usd(plan.price)}.` : "Contact us for pricing."} Photos and blueprint.`,
+    openGraph: plan.photos[0]
+      ? {
+          type: "website",
+          images: [
+            {
+              url: `${site.url}${plan.photos[0]}`,
+              width: 1536,
+              height: 1024,
+              alt: plan.name,
+            },
+          ],
+        }
+      : undefined,
   };
 }
 
