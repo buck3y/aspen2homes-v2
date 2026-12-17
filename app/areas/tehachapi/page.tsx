@@ -40,7 +40,7 @@ export default function TehachapiPage() {
           <div className="rounded-card border border-sand bg-card p-8 text-center">
             <p className="text-lg font-semibold text-ink">Are homes available in Tehachapi now?</p>
             <p className="mt-2 text-sm leading-6 text-muted">
-              Yes. Home 1 is reserving now, from $459,000. Call us and we&rsquo;ll confirm the
+              Yes. The California Ranch is reserving now, from $459,000. Call us and we&rsquo;ll confirm the
               current status.
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">

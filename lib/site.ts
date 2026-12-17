@@ -36,7 +36,7 @@ export const offer = {
   downPayment: "0%",
   earlyCredit: 15000,
   release: [
-    ["Home 1", "Reserving"],
+    ["The California Ranch", "Reserving"],
   ] as [string, string][],
 };
 

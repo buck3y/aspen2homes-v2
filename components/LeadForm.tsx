@@ -9,7 +9,7 @@ type Props = {
   title?: string;
   blurb?: string;
   compact?: boolean;
-  /** Pre-selects a release home ("Home 1", "Phase 2", ...). */
+  /** Pre-selects a release home ("The California Ranch", ...). */
   defaultHome?: string;
 };
 
