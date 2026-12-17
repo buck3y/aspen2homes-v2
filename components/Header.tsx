@@ -69,8 +69,7 @@ export default function Header() {
         </nav>
 
         <div className="ml-auto hidden items-center gap-2 sm:flex">
-          <ThemeToggle />
-          <a href={site.phoneHref} className="btn-quiet hidden !rounded-full !px-4 !py-2 sm:inline-flex">
+            <a href={site.phoneHref} className="btn-quiet hidden !rounded-full !px-4 !py-2 sm:inline-flex">
             {site.phone}
           </a>
           <Link href="/available-homes#reserve" className="btn-primary !rounded-full !px-4 !py-2">
@@ -113,8 +112,7 @@ export default function Header() {
           className="fixed inset-0 z-40 flex flex-col gap-1 bg-paper px-5 pb-6 pt-24 md:hidden"
         >
           <div className="mb-3 flex items-center justify-between px-3">
-            <ThemeToggle />
-            <a href={site.phoneHref} className="text-sm font-semibold text-ink">
+                <a href={site.phoneHref} className="text-sm font-semibold text-ink">
               {site.phone}
             </a>
           </div>
