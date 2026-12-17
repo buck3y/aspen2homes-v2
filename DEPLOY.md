@@ -7,7 +7,8 @@ The app builds to a **standalone** server bundle: one `server.js` plus a trimmed
 
 - Node.js **20.9+** on the VPS (`node -v`). Next 16 needs it.
 - A reverse proxy in front (Caddy or nginx) for TLS and port 80/443.
-- The Supabase service-role key (or a Resend key) so leads can be stored. See env below.
+- A Postgres database for leads (self-hosted on the same box, or anywhere
+  reachable). See "Postgres" below. No third-party lead services.
 
 ## Build & run (on the VPS)
 
@@ -23,8 +24,7 @@ cp -r .next/static .next/standalone/.next/static
 
 # env (put these in /etc/aspen2homes.env, chmod 600 — never in the repo)
 export NEXT_PUBLIC_SITE_URL="https://your-domain.example"   # baked at BUILD time
-export SUPABASE_URL="https://<project>.supabase.co"
-export SUPABASE_SERVICE_ROLE_KEY="<service role key>"
+export DATABASE_URL="postgres://aspen2:CHANGE_ME@127.0.0.1:5432/aspen2_leads"
 # optional email notification:
 # export RESEND_API_KEY="re_..."
 # export LEAD_NOTIFY_EMAIL="you@example.com"
@@ -33,7 +33,25 @@ HOSTNAME=127.0.0.1 PORT=3111 node .next/standalone/server.js
 ```
 
 `NEXT_PUBLIC_SITE_URL` is a **build-time** variable (canonical tags, sitemap, OG).
-Rebuild after changing it. The Supabase/Resend vars are read at request time.
+Rebuild after changing it. `DATABASE_URL` (and the optional Resend vars) are
+read at request time.
+
+## Postgres
+
+On the VPS (Debian/Ubuntu):
+
+```bash
+sudo apt-get install -y postgresql
+sudo -u postgres createuser aspen2          # then set a password:
+sudo -u postgres psql -c "ALTER USER aspen2 WITH PASSWORD 'CHANGE_ME';"
+sudo -u postgres createdb -O aspen2 aspen2_leads
+
+# apply the schema once:
+psql "postgres://aspen2:CHANGE_ME@127.0.0.1:5432/aspen2_leads" -f sql/schema.sql
+```
+
+Keep Postgres on localhost or a private network only; the app connects over
+`DATABASE_URL` and nothing else needs to reach it.
 
 ## systemd unit
 
@@ -107,8 +125,14 @@ sudo systemctl restart aspen2homes
 
 ## Leads
 
-`POST /api/lead` inserts into the shared `public.leads` table
-(schema: `apen2website/supabase/migrations/20261006000000_create_leads.sql`,
-already applied on the `aspen2-leads` Supabase project). If neither Supabase
-nor Resend is configured the endpoint returns 502 and the form shows a
-"call us" error — a lead is never dropped silently.
+`POST /api/lead` inserts into the `leads` table in your own Postgres
+(schema: `sql/schema.sql` in this repo). The optional Resend email is a
+notification on top, never the store. If Postgres is unreachable and no email
+went out, the endpoint returns 502 and the form shows a "call us" error — a
+lead is never dropped silently.
+
+Read the leads:
+
+```bash
+psql "$DATABASE_URL" -c "SELECT created_at, name, phone, interest FROM leads ORDER BY created_at DESC LIMIT 20;"
+```

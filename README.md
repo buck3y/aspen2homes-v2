@@ -20,21 +20,22 @@ npm run build      # production build, all pages prerendered
 
 ## Lead delivery
 
-`POST /api/lead` stores each lead and/or emails it. It fails loudly (502, form shows a
-"call us" error) if nothing is configured — leads are never dropped silently.
+`POST /api/lead` stores each lead in self-hosted Postgres and optionally emails it.
+It fails loudly (502, form shows a "call us" error) if nothing is configured —
+leads are never dropped silently.
 
-Env vars (Vercel project settings):
+Env vars (see DEPLOY.md for where they live on the VPS):
 
 | Var | Purpose |
 |---|---|
-| `SUPABASE_URL` | Supabase project URL (stores to `public.leads`) |
-| `SUPABASE_SERVICE_ROLE_KEY` | Service-role key, server-only |
+| `DATABASE_URL` | Postgres connection string (stores to the `leads` table) |
 | `RESEND_API_KEY` | Optional: email each lead via Resend |
 | `LEAD_NOTIFY_EMAIL` | Optional: where lead emails go |
 | `LEAD_FROM_EMAIL` | Optional: Resend sender |
 | `NEXT_PUBLIC_SITE_URL` | Canonical origin (canonical tags, sitemap, OG) |
 
-At least one of the Supabase pair or the Resend trio must be set, or every submission 502s.
+Apply the schema once with `psql "$DATABASE_URL" -f sql/schema.sql`. Without
+`DATABASE_URL` (and no working Resend email) every submission 502s.
 
 ## Content
 

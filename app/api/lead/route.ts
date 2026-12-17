@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { insertLead } from "@/lib/db";
 
 type LeadBody = {
   name?: string;
@@ -13,10 +14,8 @@ type LeadBody = {
 const clean = (v: unknown, max = 2000) =>
   typeof v === "string" ? v.trim().slice(0, max) : "";
 
-// Maps the form onto the shared public.leads schema
-// (apen2website/supabase/migrations/20261006000000_create_leads.sql).
-// Columns that don't exist on that table (message, intent) are mapped:
-// message -> notes, intent -> interest (+ plan when it's a model page).
+// Leads land in self-hosted Postgres (sql/schema.sql). message -> notes,
+// intent -> interest, and the release home rides along in interest and raw.
 export async function POST(req: Request) {
   let body: LeadBody;
   try {
@@ -49,50 +48,34 @@ export async function POST(req: Request) {
     }
   })();
 
-  const row = {
-    name,
-    phone: phone || "not provided",
-    email: email || null,
-    notes: message || null,
-    interest,
-    plan: planMatch ? planMatch[1] : null,
-    source: "Website",
-    origin_domain: origin,
-    raw: {
+  // 1) Postgres is the source of truth.
+  let stored = false;
+  try {
+    await insertLead({
       name,
       phone,
-      email,
-      message,
-      intent,
-      home: home || null,
-      receivedAt: new Date().toISOString(),
-    },
-  };
-
-  // 1) Supabase (shared public.leads table; service-role key, server only).
-  const supabaseUrl = process.env.SUPABASE_URL;
-  const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  let stored = false;
-  if (supabaseUrl && supabaseKey) {
-    try {
-      const res = await fetch(`${supabaseUrl.replace(/\/$/, "")}/rest/v1/leads`, {
-        method: "POST",
-        headers: {
-          apikey: supabaseKey,
-          Authorization: `Bearer ${supabaseKey}`,
-          "Content-Type": "application/json",
-          Prefer: "return=minimal",
-        },
-        body: JSON.stringify(row),
-      });
-      stored = res.ok;
-      if (!res.ok) console.error("lead: supabase rejected", res.status, await res.text());
-    } catch (err) {
-      console.error("lead: supabase error", err);
-    }
+      email: email || null,
+      notes: message || null,
+      interest,
+      plan: planMatch ? planMatch[1] : null,
+      source: "Website",
+      originDomain: origin,
+      raw: {
+        name,
+        phone,
+        email,
+        message,
+        intent,
+        home: home || null,
+        receivedAt: new Date().toISOString(),
+      },
+    });
+    stored = true;
+  } catch (err) {
+    console.error("lead: postgres insert failed", err);
   }
 
-  // 2) Optional email notification via Resend.
+  // 2) Optional email notification via Resend (not required to store).
   let emailed = false;
   const resendKey = process.env.RESEND_API_KEY;
   const notifyTo = process.env.LEAD_NOTIFY_EMAIL;
