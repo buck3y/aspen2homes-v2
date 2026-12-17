@@ -73,7 +73,7 @@ export default function HomePage() {
           <div className="relative mx-auto flex min-h-[78vh] max-w-7xl flex-col justify-center px-5 py-20">
             <div className="max-w-2xl">
             <h1 className="max-w-2xl font-display text-6xl font-semibold leading-[0.98] tracking-tight text-[#f5efe2] md:text-7xl">
-              Reserving now.
+              Reserve your home now
             </h1>
             <p className="mt-6 max-w-md text-lg leading-8 text-[#f5efe2]/85">
               The California Ranch model: 1,715 sq ft, 3 bedrooms with a 4-bedroom option, 2 baths. About{" "}
