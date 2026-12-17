@@ -34,7 +34,7 @@ export default function BlueprintView({ src, alt, pdfHref, planName }: Props) {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="group relative block w-full overflow-hidden rounded-card border border-sand bg-card"
+        className="group relative mx-auto block w-full max-w-3xl overflow-hidden rounded-card border border-sand bg-card"
         aria-label={`Open the ${planName} floor plan full screen`}
       >
         <Image
@@ -42,7 +42,7 @@ export default function BlueprintView({ src, alt, pdfHref, planName }: Props) {
           alt={alt}
           width={1600}
           height={1000}
-          className="plan-inv h-auto w-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+          className="plan-inv mx-auto max-h-[50vh] w-full max-w-3xl object-contain transition-transform duration-300 group-hover:scale-[1.02]"
           sizes="(min-width: 1152px) 1100px, 100vw"
         />
         <span className="absolute bottom-3 right-3 rounded-full bg-ink/85 px-3 py-1 text-xs font-semibold text-paper opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
@@ -50,7 +50,7 @@ export default function BlueprintView({ src, alt, pdfHref, planName }: Props) {
         </span>
       </button>
 
-      <p className="mt-3 text-sm">
+      <p className="mt-3 text-center text-sm">
         <a href={pdfHref} target="_blank" rel="noopener" className="font-semibold text-clay hover:underline">
           Download the {planName} floor plan (PDF)
         </a>
