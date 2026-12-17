@@ -119,20 +119,11 @@ export default function HomePage() {
       </section>
 
 
-      <section className="border-b border-sand bg-paper">
-        <div className="mx-auto max-w-6xl px-5 pb-8 pt-10 sm:pb-10 sm:pt-14">
-          <h2 className="max-w-3xl text-3xl font-semibold leading-tight tracking-tight text-ink sm:text-4xl">
+      <section className="pt-16 pb-24">
+        <div className="mx-auto max-w-6xl px-5">
+          <h2 className="mx-auto mt-3 text-center text-3xl font-display font-semibold tracking-tight text-ink sm:text-4xl">
             Homes we can build
           </h2>
-          <p className="mt-3 max-w-2xl text-base leading-7 text-muted">
-            Six models, single-story and two-story, from 1,507 to 2,348 square feet, with
-            semi-custom finishes on any of them.
-          </p>
-        </div>
-      </section>
-
-      <section className="pt-12 pb-24">
-        <div className="mx-auto max-w-6xl px-5">
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {plansSorted.slice(0, 3).map((p) => (
               <PlanCard key={p.slug} plan={p} />
