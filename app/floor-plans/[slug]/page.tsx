@@ -77,16 +77,7 @@ export default async function PlanPage({ params }: Props) {
               From {usd(plan.price)}
             </p>
           )}
-          <p className="mt-5 max-w-2xl text-base leading-7 text-muted">{plan.summary}</p>
-
-          <ul className="mt-6 grid gap-2.5 sm:grid-cols-2">
-            {plan.highlights.map((h) => (
-              <li key={h} className="flex items-start gap-2.5 text-sm text-ink">
-                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" aria-hidden />
-                {h}
-              </li>
-            ))}
-          </ul>
+          
 
           <p className="mt-6 rounded-xl bg-bone px-4 py-3 text-xs leading-5 text-muted">
             <strong className="text-ink">Status:</strong> {plan.status}
