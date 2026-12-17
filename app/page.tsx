@@ -87,11 +87,13 @@ export default function HomePage() {
             <p className="tnum mt-10 text-base font-semibold tracking-wide text-[#f5efe2]/90">
               From {usd(offer.from)} &middot; 1,715 sq ft &middot; 3 bd + 4-bed option &middot; 2 ba
             </p>
+            </div>
+          </div>
             <a
               href="https://www.buildzoom.com/contractor/aspen-ii-homes-ca"
               target="_blank"
               rel="noreferrer"
-              className="mt-12 inline-flex flex-wrap items-center gap-x-4 gap-y-2 self-start rounded-full bg-black/45 px-5 py-2.5 backdrop-blur-md md:ml-16"
+              className="absolute bottom-8 left-1/2 z-10 inline-flex -translate-x-1/2 flex-wrap items-center justify-center gap-x-4 gap-y-2 rounded-full bg-black/45 px-5 py-2.5 backdrop-blur-md md:bottom-10"
             >
               <span className="text-sm font-medium text-[#f5efe2]">
                 Top 2% of California contractors
@@ -113,8 +115,6 @@ export default function HomePage() {
                 />
               </span>
             </a>
-            </div>
-          </div>
         </HeroSlideshow>
       </section>
 
