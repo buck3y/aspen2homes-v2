@@ -19,7 +19,7 @@ export default function PhotoGallery({ photos, captions }: Props) {
   if (photos.length === 0) return null;
 
   return (
-    <div>
+    <div className="mx-auto max-w-2xl">
       <div className="relative overflow-hidden rounded-card border border-sand">
         <div className="relative aspect-[16/10]">
           {photos.map((src, i) => (
@@ -79,11 +79,11 @@ export default function PhotoGallery({ photos, captions }: Props) {
               aria-selected={i === idx}
               aria-label={`Photo ${i + 1} of ${photos.length}`}
               onClick={() => setIdx(i)}
-              className={`relative h-16 w-24 shrink-0 overflow-hidden rounded-md transition-opacity ${
+              className={`relative h-12 w-16 shrink-0 overflow-hidden rounded-md transition-opacity ${
                 i === idx ? "opacity-100 ring-2 ring-clay" : "opacity-60 hover:opacity-100"
               }`}
             >
-              <Image src={src} alt="" fill sizes="96px" className="object-cover" />
+              <Image src={src} alt="" fill sizes="64px" className="object-cover" />
             </button>
           ))}
         </div>
