@@ -76,7 +76,7 @@ export default function HomePage() {
               Reserving now.
             </h1>
             <p className="mt-6 max-w-md text-lg leading-8 text-[#f5efe2]/85">
-              The The California Ranch model: 1,715 sq ft, 3 bedrooms with a 4-bedroom option, 2 baths. About{" "}
+              The California Ranch model: 1,715 sq ft, 3 bedrooms with a 4-bedroom option, 2 baths. About{" "}
               {offer.moveIn} to move-in.
             </p>
             <div className="mt-10 flex flex-wrap items-center gap-3">
@@ -87,6 +87,17 @@ export default function HomePage() {
             <p className="tnum mt-10 text-base font-semibold tracking-wide text-[#f5efe2]/90">
               From {usd(offer.from)} &middot; 1,715 sq ft &middot; 3 bd + 4-bed option &middot; 2 ba
             </p>
+            <a
+              href="https://www.buildzoom.com/contractor/aspen-ii-homes-ca"
+              target="_blank"
+              rel="noreferrer"
+              className="mt-8 inline-flex flex-wrap items-center gap-x-2 gap-y-1 self-start rounded-full bg-black/45 px-5 py-2 backdrop-blur-md"
+            >
+              <span className="text-xs font-semibold tracking-wide text-[#f5efe2]">BuildZoom score</span>
+              <span className="tnum text-base font-semibold text-[#f5efe2]">116</span>
+              <span className="text-sm text-[#f5efe2]/85">top 2% of California licensed contractors</span>
+              <span aria-hidden className="text-sm text-[#f5efe2]/85">&#8599;</span>
+            </a>
             </div>
           </div>
         </HeroSlideshow>
