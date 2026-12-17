@@ -100,51 +100,34 @@ export default function LeadForm({
           {blurb && <p className="mt-2 text-sm text-muted">{blurb}</p>}
         </>
       )}
-      <div className="mt-5 grid gap-4">
-        <div className="grid gap-3 sm:grid-cols-2">
+      <div className="mt-6 space-y-5">
+        <div>
           <label htmlFor={`${intent}-name`} className="text-sm font-semibold text-ink">Name</label>
-          <input id={`${intent}-name`} name="name" required autoComplete="name" placeholder="e.g. Jordan Reyes…" className="field" />
-          <label htmlFor={`${intent}-phone`} className="text-sm font-semibold text-ink">Phone</label>
-          <input id={`${intent}-phone`} name="phone" required autoComplete="tel" inputMode="tel" placeholder="(661) 555-0100…" className="field" />
+          <input id={`${intent}-name`} name="name" required autoComplete="name" placeholder="e.g. Jordan Reyes…" className="field mt-1.5" />
         </div>
-        <label htmlFor={`${intent}-email`} className="text-sm font-semibold text-ink">Email</label>
-        <input
-          id={`${intent}-email`}
-          name="email"
-          type="email"
-          required
-          autoComplete="email"
-          spellCheck={false}
-          placeholder="you@example.com…"
-          className="field"
-        />
-        <label htmlFor={`${intent}-home`} className="text-sm font-semibold text-ink">Which home?</label>
-        <select
-          id={`${intent}-home`}
-          name="home"
-          value={home}
-          onChange={(e) => setHome(e.target.value)}
-          className="field"
-        >
-          {HOME_OPTIONS.map(([value, label]) => (
-            <option key={value || "any"} value={value}>
-              {label}
-            </option>
-          ))}
-        </select>
+        <div>
+          <label htmlFor={`${intent}-phone`} className="text-sm font-semibold text-ink">Phone</label>
+          <input id={`${intent}-phone`} name="phone" required autoComplete="tel" inputMode="tel" placeholder="(661) 555-0100…" className="field mt-1.5" />
+        </div>
+        <div>
+          <label htmlFor={`${intent}-email`} className="text-sm font-semibold text-ink">Email</label>
+          <input id={`${intent}-email`} name="email" type="email" required autoComplete="email" spellCheck={false} placeholder="you@example.com…" className="field mt-1.5" />
+        </div>
+        <div>
+          <label htmlFor={`${intent}-home`} className="text-sm font-semibold text-ink">Which home?</label>
+          <select id={`${intent}-home`} name="home" value={home} onChange={(e) => setHome(e.target.value)} className="field mt-1.5">
+            {HOME_OPTIONS.map(([value, label]) => (
+              <option key={value || "any"} value={value}>
+                {label}
+              </option>
+            ))}
+          </select>
+        </div>
         {!compact && (
-          <>
+          <div>
             <label htmlFor={`${intent}-message`} className="text-sm font-semibold text-ink">Message (optional)</label>
-            <textarea
-              id={`${intent}-message`}
-              name="message"
-              rows={4}
-              value={msg}
-              onChange={(e) => setMsg(e.target.value)}
-              placeholder="Budget, timeline, or questions…"
-              className="field resize-y"
-            />
-          </>
+            <textarea id={`${intent}-message`} name="message" rows={4} value={msg} onChange={(e) => setMsg(e.target.value)} placeholder="Budget, timeline, or questions…" className="field mt-1.5 resize-y" />
+          </div>
         )}
         <input type="hidden" name="website" value="" tabIndex={-1} autoComplete="off" />
         <button type="submit" disabled={state === "sending"} className="btn-primary w-full disabled:opacity-60">
