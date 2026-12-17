@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import BlueprintView from "@/components/BlueprintView";
 import Gallery from "@/components/Gallery";
 import LeadForm from "@/components/LeadForm";
-import { bedroomLabel, plans, planUrl, usd } from "@/lib/site";
+import { bedroomLabel, plans, plansSorted, planUrl, usd } from "@/lib/site";
 import captions from "@/data/captions.json";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -36,7 +37,7 @@ export default async function PlanPage({ params }: Props) {
     caption: caps[`${plan.folder}/${src.split("/").pop()}`] ?? "",
   }));
 
-  const others = plans.filter((p) => p.slug !== plan.slug).slice(0, 3);
+  const others = plansSorted.filter((p) => p.slug !== plan.slug).slice(0, 3);
 
   return (
     <div className="mx-auto max-w-6xl px-5 py-12">
@@ -129,14 +130,12 @@ export default async function PlanPage({ params }: Props) {
       {plan.blueprint && (
         <section className="mt-16">
           <h2 className="font-display text-2xl font-semibold text-ink">Floor plan</h2>
-          <div className="mt-5 overflow-hidden rounded-card bg-card border border-sand">
-            <Image
+          <div className="mt-5">
+            <BlueprintView
               src={plan.blueprint}
               alt={`${plan.name} floor plan blueprint`}
-              width={1600}
-              height={1000}
-              className="h-auto w-full object-contain"
-              sizes="(min-width: 1152px) 1100px, 100vw"
+              pdfHref={`/plans/${plan.slug}.pdf`}
+              planName={plan.name}
             />
           </div>
         </section>

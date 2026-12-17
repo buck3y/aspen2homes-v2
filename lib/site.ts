@@ -37,7 +37,6 @@ export const offer = {
   earlyCredit: 15000,
   release: [
     ["Home 1", "Reserving"],
-    ["Phase 2", "Waitlist"],
   ] as [string, string][],
 };
 
@@ -296,6 +295,11 @@ export const plans: Plan[] = [
     blueprint: "/assets/blueprints/grand-haven.webp",
   },
 ];
+
+/** The reserving home first, wherever plans are listed. */
+export const plansSorted = [...plans].sort(
+  (a, b) => Number(!!b.firstRelease) - Number(!!a.firstRelease)
+);
 
 export const faq: [string, string, string][] = [
   [

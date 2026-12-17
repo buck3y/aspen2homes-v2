@@ -2,12 +2,21 @@ import type { Metadata } from"next";
 import Image from"next/image";
 import PageHero from"@/components/PageHero";
 import ReserveBoard from"@/components/ReserveBoard";
-import { availability, cardKitchenPhoto, offer, site, usd } from"@/lib/site";
+import Gallery from "@/components/Gallery";
+import captions from "@/data/captions.json";
+import { availability, offer, plans, site, usd } from"@/lib/site";
 
 export const metadata: Metadata = {
   title:"Reserve a Home — Sunset Retreat First Release",
   description: `Sunset Retreat first release in Tehachapi: ${availability.reservingNow}. From ${usd(offer.from)}, ${offer.sqft.toLocaleString("en-US")} sq ft, about ${offer.moveIn} to move-in.`,
 };
+
+const plan = plans.find((p) => p.slug === "sunset-retreat")!;
+const caps = captions as Record<string, string>;
+const photos = plan.photos.map((src) => ({
+  src,
+  caption: caps[`${plan.folder}/${src.split("/").pop()}`] ?? "",
+}));
 
 const facts: [string, string][] = [
   ["Starting price", usd(offer.from)],
@@ -60,15 +69,10 @@ export default function AvailableHomesPage() {
           ))}
         </dl>
 
-        <div className="mx-auto mt-10 max-w-4xl overflow-hidden rounded-card border border-sand">
-          <div className="relative aspect-[16/9]">
-            <Image
-              src={cardKitchenPhoto}
-              alt="Kitchen with island in the Sunset Retreat model"
-              fill
-              sizes="(min-width: 1024px) 55vw, 100vw"
-              className="object-cover"
-            />
+        <div className="mt-12">
+          <h2 className="font-display text-2xl font-semibold text-ink">Photos of the home</h2>
+          <div className="mt-5">
+            <Gallery photos={photos} planName={plan.name} />
           </div>
         </div>
         <p className="mx-auto mt-4 max-w-4xl text-xs text-muted">

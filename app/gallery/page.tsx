@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Gallery from "@/components/Gallery";
 import PageHero from "@/components/PageHero";
-import { plans } from "@/lib/site";
+import { plansSorted } from "@/lib/site";
 import captions from "@/data/captions.json";
 
 export const metadata: Metadata = {
@@ -21,7 +21,7 @@ export default function GalleryPage() {
         blurb="Sets labeled by model. Artist renderings are marked and may differ from completed construction; photos may show optional upgrades or furnishings that are not standard."
       />
       <div className="mx-auto max-w-6xl space-y-16 px-5 py-16">
-        {plans.map((p) => {
+        {plansSorted.map((p) => {
           const photos = p.photos.map((src) => ({
             src,
             caption: caps[src.replace("/assets/photos/", "")] ?? p.name,

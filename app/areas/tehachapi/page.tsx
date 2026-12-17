@@ -21,8 +21,7 @@ export default function TehachapiPage() {
         <div className="mx-auto max-w-3xl px-5">
           <ul className="space-y-3 text-base leading-7 text-muted">
             <li>
-              <strong className="text-ink">Sunset Retreat first release</strong>, one home reserving, with
-              Phase 2 on a waitlist.
+              <strong className="text-ink">Sunset Retreat first release</strong>, one home reserving.
             </li>
             <li>
               <strong className="text-ink">Six floor plans</strong>, 1,507 to 2,348 sq ft, to ask about for

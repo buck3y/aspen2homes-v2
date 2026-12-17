@@ -2,6 +2,7 @@ import Image from"next/image";
 import Link from"next/link";
 import type { Metadata } from"next";
 import LeadForm from"@/components/LeadForm";
+import HeroSlideshow from "@/components/HeroSlideshow";
 import PlanCard from"@/components/PlanCard";
 import Faq from"@/components/Faq";
 import {
@@ -10,6 +11,7 @@ import {
   fromShort,
   offer,
   plans,
+  plansSorted,
   site,
   sqftRange,
   usd,
@@ -34,6 +36,9 @@ const advantage: [string, string, string][] = [
   ],
 ];
 
+const heroPlan = plans.find((p) => p.slug === "sunset-retreat")!;
+const photos = heroPlan.photos;
+
 export default function HomePage() {
   const firstRelease = plans.filter((p) => p.firstRelease);
 
@@ -42,19 +47,12 @@ export default function HomePage() {
       {/* Hero — vercel.com: black canvas, headline left, glowing mark center, facts right */}
       <section className="relative overflow-hidden">
         <div className="relative isolate min-h-[78vh]">
-          <Image
-            src="/assets/photos/sunset-retreat/01.webp"
-            alt=""
-            fill
-            sizes="100vw"
-            priority
-            className="absolute inset-0 h-full w-full object-cover"
-          />
+          <HeroSlideshow photos={photos} />
           <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-black/10" />
           <div className="absolute inset-x-0 top-6 z-10 flex justify-center px-5">
             <div className="flex flex-wrap items-center justify-center gap-3 rounded-full bg-black/45 px-5 py-2 backdrop-blur-md">
               <span className="text-xs font-semibold tracking-wide text-[#f5efe2]">Now reserving</span>
-              <span className="text-sm text-[#f5efe2]/85">
+              <span className="text-base text-[#f5efe2]/85">
                 The first home at {offer.community}, {offer.city}
               </span>
               <Link
@@ -67,8 +65,6 @@ export default function HomePage() {
           </div>
           <div className="relative mx-auto max-w-7xl px-5 py-28">
             <h1 className="max-w-2xl font-display text-6xl font-semibold leading-[0.98] tracking-tight text-[#f5efe2] md:text-7xl">
-              One home.
-              <br />
               Reserving now.
             </h1>
             <p className="mt-6 max-w-md text-lg leading-8 text-[#f5efe2]/85">
@@ -86,57 +82,9 @@ export default function HomePage() {
                 See floor plans
               </Link>
             </div>
-            <p className="tnum mt-10 text-sm font-semibold tracking-wide text-[#f5efe2]/90">
+            <p className="tnum mt-10 text-base font-semibold tracking-wide text-[#f5efe2]/90">
               From {usd(offer.from)} &middot; 1,715 sq ft &middot; 3 bd + 4-bed option &middot; 2 ba
             </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Advantage */}
-      <section className="py-24">
-        <div className="mx-auto max-w-6xl px-5">
-          <h2 className="mx-auto mt-3 max-w-2xl text-center text-3xl font-display font-semibold tracking-tight text-ink sm:text-4xl">
-            Why buyers choose Aspen II Homes
-          </h2>
-          <div className="mt-10">
-            {advantage.map(([kicker, big, text]) => (
-              <div
-                key={kicker}
-                className="grid gap-2 border-t border-sand py-8 first:border-t-0 sm:grid-cols-[14rem_1fr] sm:gap-10"
-              >
-                <div>
-                  <p className="text-2xl font-display font-semibold tracking-tight text-ink">{big}</p>
-                  <p className="mt-1 text-sm text-clay">{kicker}</p>
-                </div>
-                <p className="text-sm leading-7 text-muted">{text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* First release */}
-      <section className="bg-bone py-24">
-        <div className="mx-auto max-w-6xl px-5">
-          <h2 className="mx-auto mt-3 text-center text-3xl font-display font-semibold tracking-tight text-ink sm:text-4xl">
-            The Sunset Retreat release
-          </h2>
-          <div className="mt-12 grid gap-6 md:grid-cols-2">
-            {firstRelease.map((p) => (
-              <PlanCard key={p.slug} plan={p} />
-            ))}
-            <div className="flex flex-col items-center justify-center rounded-card bg-card p-8 text-center border border-sand">
-              <p className="max-w-xl text-2xl font-display font-semibold tracking-tight text-ink">
-                More homes are coming. Hear about phase 2 first.
-              </p>
-              <p className="mt-2 max-w-xl text-sm leading-6 text-muted">
-                Reserve your spot and get phase 2 pricing and release dates before anyone else.
-              </p>
-              <Link href="/contact" className="btn-primary mt-6">
-                Join the waitlist
-              </Link>
-            </div>
           </div>
         </div>
       </section>
@@ -148,7 +96,7 @@ export default function HomePage() {
             Six plans, {sqftRange()} sq ft
           </h2>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {plans.slice(0, 3).map((p) => (
+            {plansSorted.slice(0, 3).map((p) => (
               <PlanCard key={p.slug} plan={p} />
             ))}
           </div>

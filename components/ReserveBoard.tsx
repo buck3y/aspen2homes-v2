@@ -26,7 +26,7 @@ export default function ReserveBoard() {
 
   return (
     <div>
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className={`grid gap-4 ${releaseHomes.length + waitlistRows.length > 1 ? "md:grid-cols-2" : "mx-auto max-w-2xl"}`}>
         {releaseHomes.map(([name, status]) => (
           <div
             key={name}

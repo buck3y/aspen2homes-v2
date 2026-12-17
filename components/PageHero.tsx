@@ -6,18 +6,17 @@ type Props = {
   children?: ReactNode;
 };
 
-/** Page opening band: white canvas, big ink headline, hairline below. */
+/** Plain page title: left-aligned, no marketing band. */
 export default function PageHero({ title, blurb, children }: Props) {
   return (
     <section className="border-b border-sand bg-paper">
-      <div className="mx-auto max-w-6xl px-5 pb-12 pt-16 text-center sm:pb-14 sm:pt-20">
-        <h1 className="mx-auto max-w-3xl text-4xl font-semibold leading-[1.08] tracking-tight text-ink sm:text-5xl">
+      <div className="mx-auto max-w-6xl px-5 pb-8 pt-10 sm:pb-10 sm:pt-14">
+        <h1 className="max-w-3xl text-3xl font-semibold leading-tight tracking-tight text-ink sm:text-4xl">
           {title}
         </h1>
-        {blurb && <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-muted">{blurb}</p>}
-        {children && <div className="mt-8">{children}</div>}
+        {blurb && <p className="mt-3 max-w-2xl text-base leading-7 text-muted">{blurb}</p>}
+        {children && <div className="mt-6">{children}</div>}
       </div>
     </section>
   );
 }
-

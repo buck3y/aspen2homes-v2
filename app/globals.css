@@ -307,3 +307,21 @@ h3 {
   outline: 2px solid var(--color-blue);
   outline-offset: 0;
 }
+
+/* Slow Ken Burns drift on the active hero photo */
+.kenburns {
+  animation: kenburns 14s ease-out forwards;
+}
+@keyframes kenburns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kenburns {
+    animation: none;
+  }
+}

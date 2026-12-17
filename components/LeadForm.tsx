@@ -95,14 +95,14 @@ export default function LeadForm({
           {blurb && <p className="mt-2 text-sm text-muted">{blurb}</p>}
         </>
       )}
-      <div className="mt-5 grid gap-3">
+      <div className="mt-5 grid gap-4">
         <div className="grid gap-3 sm:grid-cols-2">
-          <label className="sr-only" htmlFor={`${intent}-name`}>Name</label>
+          <label htmlFor={`${intent}-name`} className="text-sm font-semibold text-ink">Name</label>
           <input id={`${intent}-name`} name="name" required autoComplete="name" placeholder="e.g. Jordan Reyes…" className="field" />
-          <label className="sr-only" htmlFor={`${intent}-phone`}>Phone</label>
+          <label htmlFor={`${intent}-phone`} className="text-sm font-semibold text-ink">Phone</label>
           <input id={`${intent}-phone`} name="phone" required autoComplete="tel" inputMode="tel" placeholder="(661) 555-0100…" className="field" />
         </div>
-        <label className="sr-only" htmlFor={`${intent}-email`}>Email</label>
+        <label htmlFor={`${intent}-email`} className="text-sm font-semibold text-ink">Email</label>
         <input
           id={`${intent}-email`}
           name="email"
@@ -113,7 +113,7 @@ export default function LeadForm({
           placeholder="you@example.com…"
           className="field"
         />
-        <label className="sr-only" htmlFor={`${intent}-home`}>Which home?</label>
+        <label htmlFor={`${intent}-home`} className="text-sm font-semibold text-ink">Which home?</label>
         <select
           id={`${intent}-home`}
           name="home"
@@ -129,7 +129,7 @@ export default function LeadForm({
         </select>
         {!compact && (
           <>
-            <label className="sr-only" htmlFor={`${intent}-message`}>Message</label>
+            <label htmlFor={`${intent}-message`} className="text-sm font-semibold text-ink">Message (optional)</label>
             <textarea
               id={`${intent}-message`}
               name="message"

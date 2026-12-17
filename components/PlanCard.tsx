@@ -52,11 +52,11 @@ export default function PlanCard({ plan }: { plan: Plan }) {
             <p className="shrink-0 text-sm text-muted">{plan.sqft.toLocaleString()} sq ft</p>
           )}
         </div>
-        <p className="mt-1 text-sm text-muted">
+        <p className="mt-1 text-base text-muted">
           {bedroomLabel(plan)}, {plan.baths} baths, {plan.stories === 1 ?"Single-story" :"Two-story"}
         </p>
-        <p className="mt-3 text-sm leading-6 text-muted">{teaser(plan)}</p>
-        <p className="mt-4 text-sm font-semibold text-clay group-hover:text-clay-hover">
+        <p className="mt-3 text-base leading-7 text-muted">{teaser(plan)}</p>
+        <p className="mt-4 text-base font-semibold text-clay group-hover:text-clay-hover">
           View plan & photos
         </p>
       </div>

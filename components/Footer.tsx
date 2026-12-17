@@ -38,7 +38,7 @@ export default function Footer() {
 
         <nav aria-label="Footer">
           <p className="label text-ink">Explore</p>
-          <ul className="mt-4 space-y-2.5 text-sm">
+          <ul className="mt-4 space-y-2.5 text-base">
             {(
               [
                 ["Home", "/"],

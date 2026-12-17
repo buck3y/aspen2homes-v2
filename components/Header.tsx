@@ -49,8 +49,8 @@ export default function Header() {
             <Link
               key={href}
               href={href}
-              className={`text-sm transition-colors ${
-                pathname === href ? "text-ink" : "text-muted hover:text-ink"
+              className={`text-base transition-colors ${
+                pathname === href ? "font-semibold text-clay" : "font-medium text-muted hover:text-ink"
               }`}
             >
               {label}
@@ -60,7 +60,7 @@ export default function Header() {
 
         <div className="ml-auto hidden items-center gap-2 md:flex">
           <ThemeToggle />
-          <a href={site.phoneHref} className="btn-quiet hidden !rounded-full !px-4 !py-2 lg:inline-flex">
+          <a href={site.phoneHref} className="btn-quiet hidden !rounded-full !px-4 !py-2 sm:inline-flex">
             {site.phone}
           </a>
           <Link href="/available-homes#reserve" className="btn-primary !rounded-full !px-4 !py-2">
