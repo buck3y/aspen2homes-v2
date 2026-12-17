@@ -27,11 +27,11 @@ export default function ReserveBoard() {
         {releaseHomes.map(([name, status]) => (
           <div
             key={name}
-            className="flex flex-col rounded-card bg-card p-6 shadow-soft transition-transform duration-200 hover:-translate-y-0.5"
+            className="flex flex-col rounded-card bg-card p-6 border border-sand transition-transform duration-200 hover:-translate-y-0.5"
           >
             <div className="flex items-center justify-between gap-3">
               <p className="font-display text-xl font-semibold tracking-tight text-ink">{name}</p>
-              <span className="rounded-full bg-clay px-3 py-0.5 text-xs font-semibold text-white">
+              <span className="rounded-full bg-ink px-3 py-0.5 text-xs font-semibold text-paper">
                 {status}
               </span>
             </div>

@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import ThemeToggle from "./ThemeToggle";
 import { site } from "@/lib/site";
 
 const links: [string, string][] = [
@@ -30,44 +31,26 @@ export default function Header() {
   }, [pathname]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-sand bg-white/95 backdrop-blur-sm">
-      <div className="mx-auto grid max-w-6xl grid-cols-[1fr_auto] items-center gap-4 px-5 py-3 md:grid-cols-[1fr_auto_1fr]">
-        {/* Brand lockup: mark + wordmark, exactly as the logo is drawn */}
-        <Link
-          href="/"
-          className="flex items-center gap-2.5 justify-self-start"
-          aria-label="Aspen II Homes — home"
-        >
+    <header className="sticky top-0 z-50 border-b border-sand bg-paper/80 backdrop-blur-md">
+      <div className="mx-auto flex max-w-7xl items-center gap-8 px-5 py-3">
+        <Link href="/" className="shrink-0" aria-label="Aspen II Homes — home">
           <Image
-            src="/assets/aspen2-mark-alpha.png"
-            alt=""
-            width={512}
-            height={512}
-            className="h-9 w-auto"
-            priority
-          />
-          <Image
-            src="/assets/logo-wordmark.png"
-            alt="Aspen II Homes"
+            src="/assets/logo-full.png"
+            alt="Aspen II Homes — Tehachapi, CA, CSLB #1004058"
             width={1265}
-            height={184}
-            className="h-5 w-auto sm:h-6"
+            height={952}
+            className="h-11 w-auto"
             priority
           />
         </Link>
 
-        <nav
-          className="hidden items-center justify-center gap-1 rounded-full md:flex"
-          aria-label="Main"
-        >
+        <nav className="hidden items-center gap-6 md:flex" aria-label="Main">
           {links.map(([label, href]) => (
             <Link
               key={href}
               href={href}
-              className={`rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
-                pathname === href
-                  ? "bg-sand-2 text-ink"
-                  : "text-muted hover:text-ink"
+              className={`text-sm transition-colors ${
+                pathname === href ? "text-ink" : "text-muted hover:text-ink"
               }`}
             >
               {label}
@@ -75,18 +58,19 @@ export default function Header() {
           ))}
         </nav>
 
-        <div className="hidden items-center justify-end gap-4 md:flex">
-          <a href={site.phoneHref} className="text-sm font-semibold text-clay hover:text-clay-hover">
+        <div className="ml-auto hidden items-center gap-2 md:flex">
+          <ThemeToggle />
+          <a href={site.phoneHref} className="btn-quiet hidden !rounded-full !px-4 !py-2 lg:inline-flex">
             {site.phone}
           </a>
-          <Link href="/available-homes#reserve" className="btn-primary !px-4 !py-2">
+          <Link href="/available-homes#reserve" className="btn-primary !rounded-full !px-4 !py-2">
             Reserve a home
           </Link>
         </div>
 
         <button
           type="button"
-          className="inline-flex h-9 w-9 items-center justify-center justify-self-end rounded-md border border-sand md:hidden"
+          className="ml-auto inline-flex h-9 w-9 items-center justify-center rounded-full border border-sand md:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           aria-label={open ? "Close menu" : "Open menu"}
@@ -116,21 +100,24 @@ export default function Header() {
         <nav
           id="mobile-nav"
           aria-label="Mobile"
-          className="fixed inset-0 top-[61px] z-40 flex flex-col gap-1 bg-paper px-5 py-6 md:hidden"
+          className="fixed inset-0 z-40 flex flex-col gap-1 bg-paper px-5 pb-6 pt-24 md:hidden"
         >
+          <div className="mb-3 flex items-center justify-between px-3">
+            <ThemeToggle />
+            <a href={site.phoneHref} className="text-sm font-semibold text-ink">
+              {site.phone}
+            </a>
+          </div>
           {links.map(([label, href]) => (
             <Link
               key={href}
               href={href}
-              className="rounded-md px-3 py-3 text-lg font-semibold text-ink hover:bg-bone"
+              className="rounded-md px-3 py-3 text-lg font-medium text-ink hover:bg-sand-2"
             >
               {label}
             </Link>
           ))}
-          <a href={site.phoneHref} className="rounded-md px-3 py-3 text-lg font-semibold text-clay">
-            {site.phone}
-          </a>
-          <Link href="/available-homes#reserve" className="btn-primary mt-4 w-full">
+          <Link href="/available-homes#reserve" className="btn-primary mt-4 w-full !rounded-full">
             Reserve a home
           </Link>
           <p className="mt-4 px-3 text-xs text-muted">

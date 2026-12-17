@@ -72,7 +72,7 @@ export default function LeadForm({
   }
 
   return (
-    <form onSubmit={onSubmit} className={compact ? "" : "rounded-card bg-card shadow-soft p-6 sm:p-8"}>
+    <form onSubmit={onSubmit} className={compact ? "" : "rounded-card bg-card border border-sand p-6 sm:p-8"}>
       {!compact && (
         <>
           <p className="font-display text-2xl font-semibold text-ink">{title}</p>

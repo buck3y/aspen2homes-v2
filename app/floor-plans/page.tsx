@@ -22,7 +22,7 @@ export default function FloorPlansPage() {
       />
       <div className="mx-auto max-w-6xl px-5 py-16">
       {/* Comparison table */}
-      <div className="mt-10 overflow-x-auto rounded-card bg-card shadow-soft">
+      <div className="mt-10 overflow-x-auto rounded-card bg-card border border-sand">
         <table className="w-full min-w-[640px] text-left text-sm">
           <thead>
             <tr className="border-b border-sand bg-bone text-xs tracking-wide text-muted uppercase">
@@ -57,7 +57,7 @@ export default function FloorPlansPage() {
         ))}
       </div>
 
-      <div className="mt-16 grid gap-8 rounded-card bg-bone shadow-soft p-8 sm:p-10 lg:grid-cols-[1.2fr_1fr] lg:items-center">
+      <div className="mt-16 grid gap-8 rounded-card bg-bone border border-sand p-8 sm:p-10 lg:grid-cols-[1.2fr_1fr] lg:items-center">
         <div>
           <h2 className="font-display text-2xl font-semibold text-ink sm:text-3xl">
             Not sure which model fits?

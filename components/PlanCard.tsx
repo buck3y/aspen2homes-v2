@@ -16,7 +16,7 @@ export default function PlanCard({ plan }: { plan: Plan }) {
   return (
     <Link
       href={planUrl(plan)}
-      className="group overflow-hidden rounded-card bg-card shadow-soft transition-shadow hover:shadow-[0_12px_40px_-12px_rgba(16,40,11,0.25)]"
+      className="group overflow-hidden rounded-card bg-card border border-sand transition-shadow hover:shadow-[0_12px_40px_-12px_rgba(16,40,11,0.25)]"
     >
       <div className="relative aspect-[4/3] overflow-hidden bg-sand-2">
         {cover ? (
@@ -38,7 +38,7 @@ export default function PlanCard({ plan }: { plan: Plan }) {
           />
         )}
         {plan.firstRelease && (
-          <span className="absolute left-3 top-3 rounded-full bg-gold px-3 py-1 text-xs font-semibold text-ink">
+          <span className="absolute left-3 top-3 rounded-full bg-gold px-3 py-1 text-xs font-semibold text-paper">
             Now reserving
           </span>
         )}

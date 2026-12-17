@@ -62,7 +62,7 @@ export default function Gallery({ photos, planName }: Props) {
           role="dialog"
           aria-modal="true"
           aria-label={`${planName} photo viewer`}
-          className="fixed inset-0 z-[60] flex flex-col bg-ink p-4"
+          className="fixed inset-0 z-[60] flex flex-col bg-black/95 p-4"
           onClick={close}
         >
           <div className="flex items-center justify-between text-bone">

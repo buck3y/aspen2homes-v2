@@ -115,7 +115,7 @@ export default async function PlanPage({ params }: Props) {
       {plan.blueprint && (
         <section className="mt-16">
           <h2 className="font-display text-2xl font-semibold text-ink">Floor plan</h2>
-          <div className="mt-5 overflow-hidden rounded-card bg-card shadow-soft">
+          <div className="mt-5 overflow-hidden rounded-card bg-card border border-sand">
             <Image
               src={plan.blueprint}
               alt={`${plan.name} floor plan blueprint`}
@@ -130,7 +130,7 @@ export default async function PlanPage({ params }: Props) {
 
       {/* Room-by-room layout (owner-approved text only) */}
       {plan.layout && (
-        <section className="mt-12 grid gap-8 rounded-card bg-bone shadow-soft p-8 lg:grid-cols-2">
+        <section className="mt-12 grid gap-8 rounded-card bg-bone border border-sand p-8 lg:grid-cols-2">
           <div>
             <h2 className="font-display text-2xl font-semibold text-ink">Layout, room by room</h2>
             <p className="mt-4 text-sm leading-7 text-muted">{plan.layout.text}</p>

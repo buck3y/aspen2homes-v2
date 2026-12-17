@@ -38,7 +38,7 @@ export default function AvailableHomesPage() {
             alt=""
             fill
             sizes="42rem"
-            className="object-contain object-right opacity-[0.05] mix-blend-multiply"
+            className="object-contain object-right wm"
           />
         </div>
         <div className="relative">
@@ -60,7 +60,7 @@ export default function AvailableHomesPage() {
           ))}
         </dl>
 
-        <div className="mx-auto mt-10 max-w-4xl overflow-hidden rounded-card shadow-soft">
+        <div className="mx-auto mt-10 max-w-4xl overflow-hidden rounded-card border border-sand">
           <div className="relative aspect-[16/9]">
             <Image
               src={cardKitchenPhoto}

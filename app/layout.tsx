@@ -1,17 +1,15 @@
 import type { Metadata } from "next";
-import { Fira_Sans, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { site } from "@/lib/site";
 
-// One family, like homelight/opendoor/zillow: Fira Sans for everything.
-// The wordmark is a condensed cut of the same family, so headings in
-// bold Fira read as the logo's voice without introducing a second face.
-const body = Fira_Sans({
+// Instrument Serif for display (quiet, high-contrast, editorial),
+// Geist for UI/body, Geist Mono strictly for data labels.
+const body = Geist({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-fira",
+  variable: "--font-geist",
   display: "swap",
 });
 
@@ -62,6 +60,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${body.variable} ${mono.variable}`}>
       <body className="flex min-h-dvh flex-col overflow-x-clip">
+        {/* Apply the persisted theme before first paint */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){document.documentElement.dataset.theme='dark'}",
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }}
@@ -69,7 +73,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-paper"
         >
           Skip to content
         </a>

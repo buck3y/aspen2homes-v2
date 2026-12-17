@@ -48,44 +48,69 @@ export default function HomePage() {
 
   return (
     <>
-      {/* Hero — learn.chatgpt.com: white canvas, centered medium-weight type, pill row */}
-      <section className="relative bg-paper">
-        {/* Vercel-style column rules framing the opening */}
-        <div className="pointer-events-none absolute inset-0 mx-auto max-w-6xl px-5" aria-hidden>
-          <span className="absolute inset-y-0 left-5 hidden w-px bg-sand/70 md:block" />
-          <span className="absolute inset-y-0 right-5 hidden w-px bg-sand/70 md:block" />
-        </div>
-        <div className="relative mx-auto max-w-4xl px-5 pb-20 pt-20 text-center md:pb-28 md:pt-28">
-          <p className="rise inline-flex items-center gap-2 rounded-full bg-sand-2 px-4 py-1.5 text-xs font-semibold text-ink">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-clay opacity-70" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-clay" />
+      {/* Hero — vercel.com: black canvas, headline left, glowing mark center, facts right */}
+      <section className="relative overflow-hidden">
+        <div className="mx-auto max-w-7xl px-5 pt-8">
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <span className="rounded-full bg-clay/15 px-3 py-1 text-xs font-semibold text-clay">
+              Now reserving
             </span>
-            Now reserving in {offer.community}, {offer.city}
-          </p>
-          <h1 className="rise rise-1 mt-8 font-display text-5xl font-semibold leading-[1.05] tracking-tight text-ink sm:text-6xl lg:text-8xl">
-            Two new homes in Tehachapi, reserving now.
-          </h1>
-          <p className="rise rise-2 mx-auto mt-6 max-w-2xl text-lg leading-8 text-muted">
-            The first release at {offer.community}: {offer.sqft.toLocaleString("en-US")} square
-            feet, three bedrooms, from {usd(offer.from)}. Reserve one and pick your finishes
-            before it&rsquo;s built.
-          </p>
-          <div className="rise rise-3 mt-10 flex flex-wrap items-center justify-center gap-3">
-            <Link href="/available-homes#reserve" className="btn-primary !rounded-full !px-6">
-              Reserve a home
-            </Link>
-            <Link href="/floor-plans" className="btn-quiet !rounded-full !px-6">
-              See floor plans
+            <span className="text-sm text-muted">
+              The first two homes at {offer.community}, {offer.city}
+            </span>
+            <Link
+              href="/floor-plans"
+              className="rounded-full border border-sand px-4 py-1.5 text-sm text-ink transition-colors hover:border-ink/40"
+            >
+              See availability ›
             </Link>
           </div>
+        </div>
+
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 pb-24 pt-16 md:grid-cols-[1.25fr_auto_0.75fr] md:pb-32 md:pt-24">
+          <div>
+            <h1 className="font-display text-6xl font-semibold leading-[0.98] tracking-tight text-ink md:text-7xl">
+              Two homes.
+              <br />
+              Reserving now.
+            </h1>
+            <div className="mt-10 flex flex-wrap items-center gap-3">
+              <Link href="/available-homes#reserve" className="btn-primary !rounded-full !px-6 !py-3">
+                Reserve a home
+              </Link>
+              <Link href="/floor-plans" className="btn-quiet !rounded-full !px-6 !py-3">
+                See floor plans
+              </Link>
+            </div>
+          </div>
+
+          <div className="relative flex items-center justify-center">
+            <div
+              aria-hidden
+              className="absolute h-[26rem] w-[26rem] rounded-full bg-[radial-gradient(circle,rgba(226,178,72,0.20),transparent_62%)]"
+            />
+            <Image
+              src="/assets/aspen2-mark-clean.png"
+              alt=""
+              width={512}
+              height={512}
+              className="relative w-52 drop-shadow-[0_0_45px_rgba(226,178,72,0.28)] md:w-64"
+              priority
+            />
+          </div>
+
+          <ul className="space-y-4 text-lg text-ink">
+            <li>Six floor plans, 1,507–2,348 sq ft</li>
+            <li>From {usd(offer.from)}, 0% down eligible</li>
+            <li>Move-in in about {offer.moveIn}</li>
+          </ul>
         </div>
       </section>
 
       {/* Dark banner card, gpt-style: the release in one rounded block */}
       <section className="bg-paper pb-24 md:pb-32">
         <div className="mx-auto max-w-6xl px-5">
-          <div className="relative overflow-hidden rounded-3xl bg-blue">
+          <div className="relative overflow-hidden rounded-2xl bg-card border border-sand">
             <div className="absolute inset-y-0 right-0 w-full opacity-45 sm:w-2/3">
               <Image
                 src={cardKitchenPhoto}
@@ -95,7 +120,7 @@ export default function HomePage() {
                 className="duotone object-cover"
               />
             </div>
-            <div className="absolute inset-0 bg-gradient-to-r from-[#23645c] via-[#23645c]/85 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#0a0a0a] via-[#0a0a0a]/85 to-transparent" />
             <div className="relative flex flex-col gap-8 p-8 sm:p-12 md:flex-row md:items-center md:justify-between md:p-16">
               <div className="max-w-xl">
                 <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-white md:text-4xl">
@@ -104,7 +129,7 @@ export default function HomePage() {
               </div>
               <Link
                 href="/available-homes#reserve"
-                className="inline-flex shrink-0 items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-ink transition-colors hover:bg-sand-2"
+                className="inline-flex shrink-0 items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-black transition-colors hover:bg-sand-2"
               >
                 Reserve a home
               </Link>
@@ -146,7 +171,7 @@ export default function HomePage() {
             {firstRelease.map((p) => (
               <PlanCard key={p.slug} plan={p} />
             ))}
-            <div className="flex flex-col justify-center rounded-card bg-paper p-8 shadow-soft">
+            <div className="flex flex-col justify-center rounded-card bg-card p-8 border border-sand">
               <p className="mt-3 max-w-xl text-2xl font-display font-semibold tracking-tight text-ink">
                 More homes are coming. Hear about phase 2 first.
               </p>
@@ -188,7 +213,7 @@ export default function HomePage() {
           </h2>
           <ol className="mt-12 grid gap-6 md:grid-cols-3">
             {buyingSteps.map(([title, text], i) => (
-              <li key={title} className="rounded-card bg-card shadow-soft p-8 text-center">
+              <li key={title} className="rounded-card bg-card border border-sand p-8 text-center">
                 <p className="text-5xl font-display font-semibold tracking-tight text-sand">
                   {String(i + 1).padStart(2, "0")}
                 </p>

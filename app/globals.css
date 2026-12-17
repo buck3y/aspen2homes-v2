@@ -1,33 +1,63 @@
 @import "tailwindcss";
 
 @theme {
-  /* GitHub-clean dialect: white canvas, near-black ink, hairline borders,
-     one green accent. Tokens keep their old names so pages inherit the change. */
-  --color-ink: #33312e; /* spring-forward warm charcoal text */
-  --color-ink-2: #403d39;
-  --color-bone: #c3c6bf; /* sage gray section canvas */
-  --color-paper: #ece6d9; /* cream page canvas */
-  --color-card: #ffffff; /* white cards */
-  --color-bg: #ece6d9;
-  --color-sand: #dcd6c8; /* warm hairline borders */
-  --color-sand-2: #e5dfd0; /* subtle fills */
-  --color-taupe: #879681; /* sage green */
-  --color-clay: #23645c; /* pine teal: eyebrows, links */
-  --color-clay-hover: #1b4f49;
-  --color-gold: #bc984e; /* honey: badges, waitlist, stand-out */
-  --color-blue: #23645c; /* pine teal: buttons, banner, focus */
-  --color-rust: #a40e26;
+  /* Vercel dialect: true black canvas, white type, hairline borders,
+     one blue for chips/links/focus. Tokens keep their old names so every
+     page inherits the retokenization. */
+  --color-ink: #fafafa; /* white type on black */
+  --color-ink-2: #eaeaea;
+  --color-bone: #0a0a0a; /* raised section canvas */
+  --color-paper: #000000; /* true black page canvas */
+  --color-card: #0a0a0a; /* vercel card black */
+  --color-bg: #000000;
+  --color-sand: #1f1f1f; /* hairline borders */
+  --color-sand-2: #141414; /* subtle fills */
+  --color-taupe: #141414; /* waitlist chip */
+  --color-clay: #fafafa; /* monochrome links/chips */
+  --color-clay-hover: #eaeaea;
+  --color-gold: #fafafa; /* white badges */
+  --color-blue: #fafafa; /* focus ring */
+  --color-rust: #e5484d; /* error red */
   --color-olive: #4a5320;
-  --color-sage: #59636e;
-  --color-muted: #5d5a52;
-  --color-on-dark-muted: #a8a49b;
-  --color-accent-bright: #bc984e; /* accent on dark bands */
+  --color-sage: #8f8f8f;
+  --color-muted: #888888;
+  --color-on-dark-muted: #8f8f8f;
+  --color-accent-bright: #000000; /* on the inverted white panels */
 
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-  --font-display: var(--font-fira), "Helvetica Neue", sans-serif;
-  --font-sans: var(--font-fira), "Helvetica Neue", sans-serif;
+  --font-display: var(--font-geist), "Helvetica Neue", sans-serif;
+  --font-sans: var(--font-geist), "Helvetica Neue", sans-serif;
 
   --radius-card: 1rem; /* soft 16px, zillow/opendoor cards */
+}
+
+/* Vercel light mode: off-white canvas, near-black type, neutral hairlines. */
+[data-theme="light"] {
+  --color-ink: #171717;
+  --color-ink-2: #0a0a0a;
+  --color-bone: #fafafa;
+  --color-paper: #fafafa;
+  --color-card: #ffffff;
+  --color-bg: #fafafa;
+  --color-sand: #eaeaea;
+  --color-sand-2: #f5f5f5;
+  --color-taupe: #f0f0f0;
+  --color-clay: #171717;
+  --color-clay-hover: #005ecb;
+  --color-gold: #171717;
+  --color-muted: #666666;
+}
+
+/* Blueprint watermark: light linework on black, dark linework on white. */
+.wm {
+  mix-blend-mode: screen;
+  filter: invert(1);
+  opacity: 0.07;
+}
+[data-theme="light"] .wm {
+  mix-blend-mode: multiply;
+  filter: none;
+  opacity: 0.06;
 }
 
 html {
@@ -89,27 +119,29 @@ body {
   cursor: pointer;
 }
 .btn-primary {
-  background-color: var(--color-blue);
-  color: #ffffff;
+  background-color: var(--color-ink);
+  color: var(--color-paper);
 }
 .btn-primary:hover {
-  background-color: #1b4f49;
+  background-color: #eaeaea;
 }
 .btn-quiet {
   background-color: transparent;
   color: var(--color-ink);
-  border: 1px solid rgba(51, 49, 46, 0.25);
+  border: 1px solid var(--color-sand);
 }
 .btn-quiet:hover {
   background-color: var(--color-sand-2);
-  border-color: rgba(51, 49, 46, 0.45);
+  border-color: var(--color-muted);
 }
 .btn-gold {
-  background-color: var(--color-gold);
+  background-color: transparent;
   color: var(--color-ink);
+  border: 1px solid var(--color-sand);
 }
 .btn-gold:hover {
-  background-color: #a58544;
+  background-color: var(--color-sand-2);
+  border-color: var(--color-muted);
 }
 .btn-ghost {
   border: 1px solid var(--color-ink);
@@ -199,11 +231,11 @@ textarea:focus-visible {
   color: var(--color-ink);
 }
 .field::placeholder {
-  color: #59636e99;
+  color: #88888899;
 }
 ::selection {
-  background: var(--color-gold);
-  color: var(--color-ink);
+  background: var(--color-ink);
+  color: #000000;
 }
 
 h1,
@@ -219,7 +251,7 @@ h3 {
 /* Warm partial-monochrome treatment for cover photography so color shots
    sit inside the cream/sage world instead of fighting it (magnitude.money). */
 .duotone {
-  filter: grayscale(0.55) sepia(0.16) saturate(0.95) contrast(1.02);
+  filter: grayscale(1) contrast(1.05);
 }
 
 /* One authored moment: the hero settles in once, staggered. */
@@ -265,6 +297,6 @@ h3 {
 
 .field:focus {
   border-color: var(--color-blue);
-  outline: 2px solid rgba(3, 76, 140, 0.25);
+  outline: 2px solid var(--color-blue);
   outline-offset: 0;
 }
