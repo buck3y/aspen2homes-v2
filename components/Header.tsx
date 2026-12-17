@@ -7,8 +7,8 @@ import { usePathname } from "next/navigation";
 import { site } from "@/lib/site";
 
 const links: [string, string][] = [
-  ["The Homes", "/floor-plans"],
-  ["What's Available", "/floor-plans/sunset-retreat"],
+  ["For sale", "/floor-plans/sunset-retreat"],
+  ["Homes we can build", "/floor-plans"],
   ["Financing", "/financing"],
   ["How It Works", "/our-process"],
   ["About", "/about"],

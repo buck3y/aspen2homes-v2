@@ -51,8 +51,8 @@ export default function Footer() {
             {(
               [
                 ["Home", "/"],
-                ["Floor Plans", "/floor-plans"],
-                ["The California Ranch", "/floor-plans/sunset-retreat"],
+                ["Homes we can build", "/floor-plans"],
+                ["For sale", "/floor-plans/sunset-retreat"],
                 ["Financing", "/financing"],
                 ["About", "/about"],
                 ["Our Process", "/our-process"],
