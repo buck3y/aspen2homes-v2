@@ -41,23 +41,6 @@ export default function HomePage() {
     <>
       {/* Hero — vercel.com: black canvas, headline left, glowing mark center, facts right */}
       <section className="relative overflow-hidden">
-        <div className="mx-auto max-w-7xl px-5 pt-8">
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            <span className="rounded-full bg-clay/15 px-3 py-1 text-xs font-semibold text-clay">
-              Now reserving
-            </span>
-            <span className="text-sm text-muted">
-              The first two homes at {offer.community}, {offer.city}
-            </span>
-            <Link
-              href="/floor-plans"
-              className="rounded-full border border-sand px-4 py-1.5 text-sm text-ink transition-colors hover:border-ink/40"
-            >
-              See availability ›
-            </Link>
-          </div>
-        </div>
-
         <div className="relative isolate min-h-[78vh]">
           <Image
             src="/assets/photos/sunset-retreat/01.webp"
@@ -68,6 +51,20 @@ export default function HomePage() {
             className="absolute inset-0 h-full w-full object-cover"
           />
           <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-black/10" />
+          <div className="absolute inset-x-0 top-6 z-10 flex justify-center px-5">
+            <div className="flex flex-wrap items-center justify-center gap-3 rounded-full bg-black/45 px-5 py-2 backdrop-blur-md">
+              <span className="text-xs font-semibold tracking-wide text-[#f5efe2]">Now reserving</span>
+              <span className="text-sm text-[#f5efe2]/85">
+                The first two homes at {offer.community}, {offer.city}
+              </span>
+              <Link
+                href="/floor-plans"
+                className="rounded-full border border-[#f5efe2]/40 px-4 py-1 text-sm text-[#f5efe2] transition-colors hover:bg-white/10"
+              >
+                See availability ›
+              </Link>
+            </div>
+          </div>
           <div className="relative mx-auto max-w-7xl px-5 py-28">
             <h1 className="max-w-2xl font-display text-6xl font-semibold leading-[0.98] tracking-tight text-[#f5efe2] md:text-7xl">
               Two homes.
@@ -92,37 +89,6 @@ export default function HomePage() {
             <p className="tnum mt-10 text-sm font-semibold tracking-wide text-[#f5efe2]/90">
               From {usd(offer.from)} &middot; 1,715 sq ft &middot; 3 bd + 4-bed option &middot; 2 ba
             </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Dark banner card, gpt-style: the release in one rounded block */}
-      <section className="bg-paper pb-24 md:pb-32">
-        <div className="mx-auto max-w-6xl px-5">
-          <div className="relative overflow-hidden rounded-2xl bg-card border border-sand">
-            <div className="absolute inset-y-0 right-0 w-full opacity-45 sm:w-2/3">
-              <Image
-                src={cardKitchenPhoto}
-                alt=""
-                fill
-                sizes="(min-width: 640px) 66vw, 100vw"
-                className="object-cover"
-              />
-            </div>
-            <div className="absolute inset-0 bg-gradient-to-r from-[#12100d] via-[#0a0a0a]/85 to-transparent" />
-            <div className="relative flex flex-col gap-8 p-8 sm:p-12 md:flex-row md:items-center md:justify-between md:p-16">
-              <div className="max-w-xl">
-                <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-white md:text-4xl">
-                  Home 1 and Home 2 are reserving now.
-                </h2>
-              </div>
-              <Link
-                href="/available-homes#reserve"
-                className="inline-flex shrink-0 items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-black transition-colors hover:bg-sand-2"
-              >
-                Reserve a home
-              </Link>
-            </div>
           </div>
         </div>
       </section>
