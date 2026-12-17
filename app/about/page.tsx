@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import LeadForm from "@/components/LeadForm";
 import PageHero from "@/components/PageHero";
-import { heroPhoto, serviceAreaNames, site } from "@/lib/site";
+import { serviceAreaNames, site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About — A Local Tehachapi Builder Since 1994",
@@ -29,29 +29,14 @@ export default function AboutPage() {
             That local knowledge is why we can give you realistic timelines — and why we answer
             the phone ourselves.
           </p>
-          <dl className="mt-8 grid grid-cols-2 gap-6">
-            {(
-              [
-                [String(site.since), "Building in Tehachapi since"],
-                [site.license, "California licensed contractor"],
-                ["6", "Home models, 1,507–2,348 sq ft"],
-                [site.hours, "When you can reach us"],
-              ] as [string, string][]
-            ).map(([v, l]) => (
-              <div key={l}>
-                <dt className="sr-only">{l}</dt>
-                <dd>
-                  <p className="font-display text-2xl font-semibold text-clay">{v}</p>
-                  <p className="mt-1 text-xs font-medium tracking-wide text-muted uppercase">{l}</p>
-                </dd>
-              </div>
-            ))}
-          </dl>
+          <p className="mt-8 text-base font-medium text-ink">
+            Building in Tehachapi since {site.since} &middot; {site.license}
+          </p>
         </div>
         <div className="relative aspect-[4/3] overflow-hidden rounded-card">
           <Image
-            src={heroPhoto}
-            alt="Aspen II Homes neighborhood in Tehachapi"
+            src="/assets/photos/sunrise-view/01.webp"
+            alt="A finished Aspen II Homes home in Tehachapi"
             fill
             sizes="(min-width: 1024px) 50vw, 100vw"
             className="object-cover"
