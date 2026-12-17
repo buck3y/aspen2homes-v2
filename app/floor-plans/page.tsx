@@ -31,6 +31,7 @@ export default function FloorPlansPage() {
               <th className="px-5 py-3 font-semibold">Beds</th>
               <th className="px-5 py-3 font-semibold">Baths</th>
               <th className="px-5 py-3 font-semibold">Stories</th>
+              <th className="px-5 py-3 font-semibold">Status</th>
               <th className="px-5 py-3 font-semibold">Price</th>
             </tr>
           </thead>
@@ -42,6 +43,15 @@ export default function FloorPlansPage() {
                 <td className="px-5 py-3.5 text-muted">{bedroomLabel(p)}</td>
                 <td className="px-5 py-3.5 text-muted">{p.baths}</td>
                 <td className="px-5 py-3.5 text-muted">{p.stories === 1 ? "Single" : "Two"}</td>
+                <td className="px-5 py-3.5">
+                  {p.firstRelease ? (
+                    <span className="rounded-full bg-ink px-2.5 py-0.5 text-xs font-semibold text-paper">
+                      Reserving now
+                    </span>
+                  ) : (
+                    <span className="text-xs text-muted">Ask us</span>
+                  )}
+                </td>
                 <td className="px-5 py-3.5 font-semibold text-clay">
                   {p.price ? `From ${usd(p.price)}` : "Ask us"}
                 </td>
