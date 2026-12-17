@@ -44,14 +44,12 @@ export default function PlanCard({ plan }: { plan: Plan }) {
         )}
       </div>
       <div className="p-5">
-        <div className="flex items-baseline justify-between gap-3">
-          <h3 className="font-display text-xl font-semibold text-ink">{plan.name}</h3>
-          {plan.price ? (
-            <p className="shrink-0 text-sm font-semibold text-clay">From {usd(plan.price)}</p>
-          ) : (
-            <p className="shrink-0 text-sm text-muted">{plan.sqft.toLocaleString()} sq ft</p>
-          )}
-        </div>
+        <h3 className="whitespace-nowrap font-display text-xl font-semibold text-ink">{plan.name}</h3>
+        {plan.price ? (
+          <p className="mt-1 text-sm font-semibold text-clay">From {usd(plan.price)}</p>
+        ) : (
+          <p className="mt-1 text-sm text-muted">{plan.sqft.toLocaleString()} sq ft</p>
+        )}
         <p className="mt-1 text-base text-muted">
           {bedroomLabel(plan)}, {plan.baths} baths, {plan.stories === 1 ?"Single-story" :"Two-story"}
         </p>
