@@ -140,10 +140,6 @@ export default async function PlanPage({ params }: Props) {
         </section>
       )}
 
-      {/* Room-by-room layout (owner-approved text only) */}
-      {plan.layout && (
-        )}
-
       {/* Other plans */}
       <section className="mt-20 border-t border-sand pt-10">
         <h2 className="font-display text-2xl font-semibold text-ink">Other models</h2>
