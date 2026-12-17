@@ -19,14 +19,14 @@ export default function Footer() {
             alt="Aspen II Homes"
             width={1265}
             height={871}
-            className="h-32 w-auto only-light"
+            className="h-24 w-auto only-light"
           />
           <Image
             src="/assets/logo-full-light.png"
             alt=""
             width={1265}
             height={871}
-            className="h-32 w-auto only-dark"
+            className="h-24 w-auto only-dark"
             aria-hidden
           />
           <p className="mt-2 text-base text-muted">{site.tagline}</p>
