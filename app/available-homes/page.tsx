@@ -29,6 +29,15 @@ export default function AvailableHomesPage() {
         blurb={`One home, from ${usd(offer.from)}, move-in in about ${offer.moveIn}. Reserve it and pick your finishes before it's built.`}
       />
 
+      <div className="mx-auto max-w-6xl px-5 pt-12">
+        <h2 className="font-display text-2xl font-semibold text-ink">How reserving works</h2>
+        <ol className="mt-4 grid gap-3 text-sm leading-6 text-muted sm:grid-cols-3">
+          <li><span className="font-semibold text-ink">1.</span> Pick the home on the card below.</li>
+          <li><span className="font-semibold text-ink">2.</span> Send the form. It takes a minute.</li>
+          <li><span className="font-semibold text-ink">3.</span> We call you within 30 minutes during business hours to confirm price, terms and timing.</li>
+        </ol>
+      </div>
+
       <div className="relative mx-auto max-w-6xl px-5 py-16">
         <ReserveBoard />
       </div>
@@ -39,7 +48,7 @@ export default function AvailableHomesPage() {
         <dl className="mt-12 grid gap-px overflow-hidden rounded-card bg-sand sm:grid-cols-2 lg:grid-cols-3">
           {facts.map(([label, value]) => (
             <div key={label} className="bg-card p-5">
-              <dt className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-muted">
+              <dt className="text-xs font-medium text-muted">
                 {label}
               </dt>
               <dd className="tnum mt-1 text-lg font-bold tracking-tight text-ink">{value}</dd>

@@ -41,7 +41,7 @@ export default function ReserveBoard() {
         {releaseHomes.map(([name, status]) => (
           <div
             key={name}
-            className="flex flex-col overflow-hidden rounded-card bg-card border border-sand transition-transform duration-200 hover:-translate-y-0.5"
+            className="flex flex-col overflow-hidden rounded-card bg-card border border-sand"
           >
             <Link
               href={`/gallery#${releaseSlug}`}

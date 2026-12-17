@@ -8,9 +8,10 @@ import ThemeToggle from "./ThemeToggle";
 import { site } from "@/lib/site";
 
 const links: [string, string][] = [
-  ["Floor Plans", "/floor-plans"],
-  ["Available Homes", "/available-homes"],
+  ["The Homes", "/floor-plans"],
+  ["What's Available", "/available-homes"],
   ["Financing", "/financing"],
+  ["How It Works", "/our-process"],
   ["About", "/about"],
   ["Contact", "/contact"],
 ];
@@ -53,7 +54,7 @@ export default function Header() {
           />
         </Link>
 
-        <nav className="hidden items-center gap-6 md:flex" aria-label="Main">
+        <nav className="hidden items-center gap-5 lg:flex" aria-label="Main">
           {links.map(([label, href]) => (
             <Link
               key={href}
@@ -67,7 +68,7 @@ export default function Header() {
           ))}
         </nav>
 
-        <div className="ml-auto hidden items-center gap-2 md:flex">
+        <div className="ml-auto hidden items-center gap-2 sm:flex">
           <ThemeToggle />
           <a href={site.phoneHref} className="btn-quiet hidden !rounded-full !px-4 !py-2 sm:inline-flex">
             {site.phone}
@@ -79,7 +80,7 @@ export default function Header() {
 
         <button
           type="button"
-          className="ml-auto inline-flex h-9 w-9 items-center justify-center rounded-full border border-sand md:hidden"
+          className="ml-auto inline-flex h-9 w-9 items-center justify-center rounded-full border border-sand lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           aria-label={open ? "Close menu" : "Open menu"}

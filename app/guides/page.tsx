@@ -39,7 +39,7 @@ export default function GuidesPage() {
             <Link
               key={g.href}
               href={g.href}
-              className="rounded-card border border-sand bg-card p-6 transition-transform duration-200 hover:-translate-y-0.5"
+              className="rounded-card border border-sand bg-card p-6"
             >
               <h2 className="text-lg font-semibold tracking-tight text-ink">{g.title}</h2>
               <p className="mt-2 text-sm leading-6 text-muted">{g.blurb}</p>

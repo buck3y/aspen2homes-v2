@@ -68,12 +68,6 @@ export default function HomePage() {
               <span className="text-base text-[#f5efe2]/85">
                 The first home at {offer.community}, {offer.city}
               </span>
-              <Link
-                href="/floor-plans"
-                className="rounded-full border border-[#f5efe2]/40 px-4 py-1 text-sm text-[#f5efe2] transition-colors hover:bg-white/10"
-              >
-                See availability ›
-              </Link>
             </div>
           </div>
           <div className="relative mx-auto flex min-h-[78vh] max-w-7xl flex-col justify-center px-5 py-20">
@@ -89,12 +83,6 @@ export default function HomePage() {
               <Link href="/available-homes#reserve" className="btn-on-photo !rounded-full !px-6 !py-3">
                 Reserve a home
               </Link>
-              <Link
-                href="/floor-plans"
-                className="!rounded-full border border-[#f5efe2]/40 !px-6 !py-3 text-[#f5efe2] transition-colors hover:bg-white/10"
-              >
-                See floor plans
-              </Link>
             </div>
             <p className="tnum mt-10 text-base font-semibold tracking-wide text-[#f5efe2]/90">
               From {usd(offer.from)} &middot; 1,715 sq ft &middot; 3 bd + 4-bed option &middot; 2 ba
@@ -102,25 +90,6 @@ export default function HomePage() {
             </div>
           </div>
         </HeroSlideshow>
-      </section>
-
-      {/* Model collection */}
-      <section className="pt-24 pb-6">
-        <div className="mx-auto max-w-6xl px-5">
-          <h2 className="mx-auto mt-3 text-center text-3xl font-display font-semibold tracking-tight text-ink sm:text-4xl">
-            Pick your floor plan
-          </h2>
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {plansSorted.slice(0, 3).map((p) => (
-              <PlanCard key={p.slug} plan={p} />
-            ))}
-          </div>
-          <p className="mt-4 text-center">
-            <Link href="/floor-plans" className="link-sweep text-sm text-ink">
-              See all six plans
-            </Link>
-          </p>
-        </div>
       </section>
 
       {/* Availability caveat + building on your land */}
@@ -164,6 +133,29 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      {/* Model collection */}
+      <section className="pt-16 pb-24">
+        <div className="mx-auto max-w-6xl px-5">
+          <h2 className="mx-auto mt-3 text-center text-3xl font-display font-semibold tracking-tight text-ink sm:text-4xl">
+            The models we build
+          </h2>
+          <p className="mx-auto mt-3 max-w-2xl text-center text-sm leading-6 text-muted">
+            Only Home 1 is reserving now. These are the plans we build — the others are reference
+            builds we can quote or put on your own land.
+          </p>
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {plansSorted.slice(0, 3).map((p) => (
+              <PlanCard key={p.slug} plan={p} />
+            ))}
+          </div>
+          <p className="mt-4 text-center">
+            <Link href="/floor-plans" className="link-sweep text-sm text-ink">
+              See all six plans
+            </Link>
+          </p>
+        </div>
+      </section>
+
     </>
   );
 }
