@@ -3,6 +3,12 @@ import Link from "next/link";
 import Year from "./Year";
 import { profiles, serviceAreaNames, site, disclaimer } from "@/lib/site";
 
+const FIND_ICONS: Record<string, string> = {
+  Google: "/assets/find-google.png",
+  Houzz: "/assets/find-houzz.png",
+  BuildZoom: "/assets/find-buildzoom.png",
+};
+
 export default function Footer() {
   return (
     <footer className="mt-24 border-t border-sand bg-bone">
@@ -79,7 +85,18 @@ export default function Footer() {
           <ul className="mt-3 space-y-2 text-sm">
             {profiles.map(([name, url]) => (
               <li key={name}>
-                <a href={url} className="text-muted hover:text-ink" rel="me">
+                <a
+                  href={url}
+                  className="inline-flex items-center gap-2.5 text-muted hover:text-ink"
+                  rel="me"
+                >
+                  <Image
+                    src={FIND_ICONS[name]}
+                    alt=""
+                    width={16}
+                    height={16}
+                    className="h-4 w-4 object-contain"
+                  />
                   {name}
                 </a>
               </li>

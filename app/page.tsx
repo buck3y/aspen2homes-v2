@@ -101,7 +101,7 @@ export default function HomePage() {
               <span className="inline-flex items-center gap-2">
                 <span className="text-[10px] font-semibold tracking-wider text-[#f5efe2]/80">BZ SCORE</span>
                 <span className="tnum text-base font-semibold text-[#f5efe2]">116</span>
-                <span className="h-1.5 w-16 overflow-hidden rounded-full bg-[#f5efe2]/30" aria-hidden>
+                <span className="h-1.5 w-10 overflow-hidden rounded-full bg-[#f5efe2]/30" aria-hidden>
                   <span className="block h-full w-3/5 rounded-full bg-[#3fc0a0]" />
                 </span>
               </span>
@@ -140,7 +140,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="pb-24">
+      <section className="pb-4">
         <div className="mx-auto max-w-6xl px-5">
           <h2 className="text-center text-3xl font-display font-semibold tracking-tight text-ink sm:text-4xl">
             Floor plans we&rsquo;ve done in the past
@@ -172,7 +172,7 @@ export default function HomePage() {
       </section>
 
       {/* FAQ + contact */}
-      <section className="pt-16">
+      <section className="pt-12">
         <figure className="mx-auto max-w-3xl rounded-2xl border border-sand bg-bone px-8 py-10 text-center sm:px-12">
           <span
             className="text-lg tracking-widest text-[#e8a020]"

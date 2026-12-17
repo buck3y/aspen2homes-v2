@@ -60,9 +60,12 @@ export default function PrivacyPage() {
         <section>
           <h2>Cookies and analytics</h2>
           <p>
-            This website sets no tracking cookies and runs no analytics or advertising scripts. A
-            brief notice on first visit says the same. If that ever changes, we will update this
-            policy and ask for consent before anything tracks you.
+            On a first visit a consent bar asks whether measurement tools may run. If you accept,
+            we load Google Analytics and, when configured, Microsoft Clarity and a Meta pixel;
+            those services set their own cookies and device identifiers under their own terms. If
+            you choose &ldquo;Essential only&rdquo;, nothing but the bare minimum to run this site
+            loads, and we collect no analytics at all. Your choice stays in your browser until you
+            clear it, and you can withdraw it any time by clearing site data or contacting us.
           </p>
         </section>
 
@@ -74,6 +77,7 @@ export default function PrivacyPage() {
             or share personal information, and we do not collect or sell sensitive personal
             information. Call, email or write to us using the details below and we will answer
             within 30 days. We will never discriminate against you for exercising these rights.
+            Analytics consent is asked on first visit and can be withdrawn at any time.
           </p>
         </section>
 

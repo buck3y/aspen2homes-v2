@@ -4,6 +4,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import MobileActionBar from "@/components/MobileActionBar";
 import CookieBanner from "@/components/CookieBanner";
+import Analytics from "@/components/Analytics";
 import Footer from "@/components/Footer";
 import { site } from "@/lib/site";
 
@@ -36,6 +37,7 @@ export const metadata: Metadata = {
     locale: "en_US",
   },
   robots: { index: true, follow: true },
+  twitter: { card: "summary_large_image" },
 };
 
 const orgSchema = {
@@ -80,6 +82,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }}
         />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              name: site.name,
+              url: site.url,
+            }),
+          }}
+        />
         <Header />
         <a
           href="#main"
@@ -91,6 +104,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
       <MobileActionBar />
       <CookieBanner />
+      <Analytics />
     </body>
     </html>
   );
