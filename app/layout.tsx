@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Playfair_Display } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import MobileActionBar from "@/components/MobileActionBar";
@@ -9,16 +9,12 @@ import Footer from "@/components/Footer";
 import { site } from "@/lib/site";
 
 // Instrument Serif for display (quiet, high-contrast, editorial),
-// Playfair for display headlines, Geist for UI/body,
-// Geist Mono strictly for data labels.
+// Geist for UI/body, Geist Mono strictly for data labels.
 const body = Geist({
   subsets: ["latin"],
   variable: "--font-geist",
   display: "swap",
 });
-
-// High-contrast editorial serif for headlines.
-const display = Playfair_Display({ subsets: ["latin"], variable: "--font-playfair" });
 
 // Vercel-style mono for data labels only (measurements, spec keys).
 const mono = Geist_Mono({
@@ -74,7 +70,7 @@ const orgSchema = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${body.variable} ${display.variable} ${mono.variable}`}>
+    <html lang="en" className={`${body.variable} ${mono.variable}`}>
       <body className="flex min-h-dvh flex-col overflow-x-clip pb-16 md:pb-0">
         {/* Apply the persisted theme before first paint */}
         <script
