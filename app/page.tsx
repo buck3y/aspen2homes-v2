@@ -98,7 +98,7 @@ export default function HomePage() {
             </span>
           </div>
           <h1 className="mt-5 font-display text-4xl font-semibold leading-[1.02] tracking-tight text-ink">
-            Reserve your home now
+            Reserve your <em>home</em> now
           </h1>
           <p className="mt-4 max-w-md text-base leading-7 text-muted">
             The California Ranch model: 1,715 sq ft, 3 bedrooms with a 4-bedroom option, 2 baths. About{" "}
@@ -110,7 +110,8 @@ export default function HomePage() {
             </Link>
           </div>
           <p className="tnum mt-6 text-sm font-medium text-muted">
-            From {usd(offer.from)} &middot; 1,715 sq ft &middot; 3 bedrooms (4-bed option) &middot; 2 baths
+            <span className="text-base font-semibold text-ink">From {usd(offer.from)}</span> &middot; 1,715 sq
+            ft &middot; 3 bedrooms (4-bed option) &middot; 2 baths
           </p>
         </div>
         <div className="px-4 pb-5 md:px-0 md:pb-0">
@@ -127,7 +128,7 @@ export default function HomePage() {
           <div className="relative mx-auto hidden min-h-[78vh] max-w-7xl flex-col justify-center px-5 py-20 md:flex">
             <div className="max-w-2xl">
               <h1 className="max-w-2xl font-display text-6xl font-semibold leading-[0.98] tracking-tight text-[#f5efe2] md:text-7xl">
-                Reserve your home now
+                Reserve your <em>home</em> now
               </h1>
               <p className="mt-6 max-w-md text-lg leading-8 text-[#f5efe2]/85">
                 The California Ranch model: 1,715 sq ft, 3 bedrooms with a 4-bedroom option, 2 baths. About{" "}
