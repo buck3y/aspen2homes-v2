@@ -59,14 +59,14 @@ export default function ProcessPage() {
         ))}
       </ol>
 
-      <section className="mt-16 grid gap-8 rounded-card bg-ink p-8 text-bone sm:p-10 lg:grid-cols-[1.2fr_1fr] lg:items-center">
+      <section className="mt-16 grid gap-8 rounded-card bg-[#221b10] p-8 text-[#efe7d8] sm:p-10 lg:grid-cols-[1.2fr_1fr] lg:items-center">
         <div>
           <h2 className="font-display text-2xl font-semibold sm:text-3xl">Start with a call</h2>
-          <p className="mt-3 text-sm leading-6 text-on-dark-muted">
+          <p className="mt-3 text-sm leading-6 text-[#a39684]">
             A quick call or the form — that&rsquo;s it. We follow up {site.followUp}.
           </p>
         </div>
-        <div className="[&_input]:!bg-ink [&_input]:!border-ink-2 [&_input]:!text-bone [&_input]:!placeholder:text-on-dark-muted/50">
+        <div className="[&_input]:!bg-ink [&_input]:!border-ink-2 [&_input]:!text-bone [&_input]:!placeholder:text-[#a39684]/50">
           <LeadForm intent="process" compact />
         </div>
       </section>

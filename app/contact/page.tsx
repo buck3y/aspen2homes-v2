@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import LeadForm from "@/components/LeadForm";
 import PageHero from "@/components/PageHero";
-import { kitchenPhoto, site } from "@/lib/site";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact — Talk to a Local Builder",
@@ -56,15 +55,6 @@ export default function ContactPage() {
             </div>
           </div>
 
-          <div className="relative mt-10 aspect-[16/10] overflow-hidden rounded-card">
-            <Image
-              src={kitchenPhoto}
-              alt="Kitchen in a Sunset Retreat home"
-              fill
-              sizes="(min-width: 1024px) 45vw, 100vw"
-              className="object-cover"
-            />
-          </div>
         </div>
 
         <div className="lg:sticky lg:top-24">

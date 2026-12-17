@@ -66,7 +66,7 @@ export default function AvailableHomesPage() {
           </div>
         </div>
         <p className="mx-auto mt-4 max-w-4xl text-xs text-muted">
-          Pricing and availability subject to change. Last confirmed {site.verified}.
+          Pricing and availability subject to change. Last confirmed {site.verified}. Equal Housing Opportunity.
         </p>
       </div>
     </>

@@ -31,6 +31,7 @@ export default function Footer() {
             <br />
             {site.hours}
           </address>
+          <p className="mt-3 text-sm text-muted">Equal Housing Opportunity.</p>
           <p className="mt-5 text-xs text-muted">
             {site.license}, {site.currentEntity}. Building in Tehachapi since {site.since}
           </p>
