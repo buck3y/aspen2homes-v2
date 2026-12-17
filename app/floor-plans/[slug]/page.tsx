@@ -101,6 +101,16 @@ export default async function PlanPage({ params }: Props) {
               </>
             )}
           </p>
+          <div className="relative mt-8 aspect-[16/10] overflow-hidden rounded-card">
+            <Image
+              src={plan.photos[0]}
+              alt={`${plan.name} exterior`}
+              fill
+              sizes="(min-width: 1024px) 45vw, 100vw"
+              className="object-cover"
+              priority
+            />
+          </div>
         </div>
 
         <div className="lg:sticky lg:top-24">
