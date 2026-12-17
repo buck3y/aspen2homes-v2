@@ -51,6 +51,26 @@ export default function TermsPage() {
         </section>
 
         <section>
+          <h2 className="font-display text-xl font-semibold text-ink">California law</h2>
+          <p>
+            These terms are governed by California law, and any dispute goes to the courts of Kern
+            County, California. Nothing here limits rights you have under California law that
+            cannot be waived, including consumer protection statutes, and nothing here limits
+            liability for fraud or willful harm, which California law does not allow us to limit.
+          </p>
+        </section>
+
+        <section>
+          <h2 className="font-display text-xl font-semibold text-ink">Liability</h2>
+          <p>
+            To the maximum extent permitted by law, {site.currentEntity} is not liable for indirect
+            or incidental damages arising from use of this website. This site is a marketing
+            channel: the binding agreement for any home is the written reservation or purchase
+            contract, not anything on this page.
+          </p>
+        </section>
+
+        <section>
           <h2 className="font-display text-xl font-semibold text-ink">Contact</h2>
           <p>
             Questions? Call <a className="font-semibold text-clay" href={site.phoneHref}>{site.phone}</a>{" "}

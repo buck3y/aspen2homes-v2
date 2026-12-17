@@ -34,9 +34,9 @@ export default function PrivacyPage() {
         <section>
           <h2>Who sees it</h2>
           <p>
-            Your information is stored with our website and lead-management providers (including
-            our form service and database provider) solely to run our business. We may share it
-            with a lender you ask us to contact, only with your direction.
+            Your information is stored in our own database, on our own server, solely to run our
+            business. We do not use third-party form services or marketing platforms. We may share
+            it with a lender you ask us to contact, only with your direction.
           </p>
         </section>
 
@@ -54,6 +54,26 @@ export default function PrivacyPage() {
             You can ask us to delete your information, correct it, or stop contacting you at any
             time. We answer data requests within 30 days. To opt out of messages, reply to our
             texts or emails, or contact us directly.
+          </p>
+        </section>
+
+        <section>
+          <h2>Cookies and analytics</h2>
+          <p>
+            This website sets no tracking cookies and runs no analytics or advertising scripts. A
+            brief notice on first visit says the same. If that ever changes, we will update this
+            policy and ask for consent before anything tracks you.
+          </p>
+        </section>
+
+        <section>
+          <h2>California residents</h2>
+          <p>
+            Under the California Consumer Privacy Act (as amended by the CPRA) you can ask us what
+            personal information we collect, have it deleted, or have it corrected. We do not sell
+            or share personal information, and we do not collect or sell sensitive personal
+            information. Call, email or write to us using the details below and we will answer
+            within 30 days. We will never discriminate against you for exercising these rights.
           </p>
         </section>
 

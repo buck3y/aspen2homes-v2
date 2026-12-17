@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import MobileActionBar from "@/components/MobileActionBar";
+import CookieBanner from "@/components/CookieBanner";
 import Footer from "@/components/Footer";
 import { site } from "@/lib/site";
 
@@ -89,6 +90,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main" className="flex-1">{children}</main>
         <Footer />
       <MobileActionBar />
+      <CookieBanner />
     </body>
     </html>
   );
