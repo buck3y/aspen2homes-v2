@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     default: `Tehachapi Home Builder: ${site.name}`,
     template: `%s | ${site.name}`,
   },
-  description: `New & semi-custom homes in Tehachapi, CA. Sunset Retreat first release from $459,000. ${site.license}.`,
+  description: `New & semi-custom homes in Tehachapi, CA. The California Ranch first release from $459,000. ${site.license}.`,
   openGraph: {
     type: "website",
     siteName: site.name,

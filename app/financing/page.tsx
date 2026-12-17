@@ -34,7 +34,7 @@ export default function FinancingPage() {
         <LeadForm
           intent="financing"
           title="Send us a message"
-          blurb="We&rsquo;ll walk you through the programs, current incentives and reservation terms for the Sunset Retreat first release — no obligation, and we put terms in writing."
+          blurb="We&rsquo;ll walk you through the programs, current incentives and reservation terms for the The California Ranch first release — no obligation, and we put terms in writing."
         />
       </div>
 

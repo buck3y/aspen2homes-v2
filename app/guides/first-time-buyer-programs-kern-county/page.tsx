@@ -40,7 +40,7 @@ export default function FirstTimeBuyerGuide() {
             </li>
             <li>
               On top of loans, we offer up to <strong className="text-ink">$15,000</strong> in early-buyer
-              savings at Sunset Retreat. Terms apply.
+              savings at The California Ranch. Terms apply.
             </li>
           </ul>
         </div>
@@ -134,7 +134,7 @@ export default function FirstTimeBuyerGuide() {
               <strong className="text-ink">3. Compare plans</strong> and pick the home that fits.
             </li>
             <li>
-              <strong className="text-ink">4. Reserve early.</strong> At Sunset Retreat, early buyers can
+              <strong className="text-ink">4. Reserve early.</strong> At The California Ranch, early buyers can
               apply up to $15,000 toward their home. Terms apply.
             </li>
           </ol>

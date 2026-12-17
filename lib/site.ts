@@ -28,7 +28,7 @@ export const profiles: [string, string][] = [
 ];
 
 export const offer = {
-  community: "Sunset Retreat",
+  community: "The California Ranch",
   city: "Tehachapi, CA",
   from: 459000,
   sqft: 1715,
@@ -132,7 +132,7 @@ export const plans: Plan[] = [
   {
     slug: "tranquil-oasis",
     folder: "tranquil-oasis",
-    name: "Tranquil Oasis",
+    name: "The Rambler",
     sqft: 1507,
     beds: 3,
     baths: 2,
@@ -156,7 +156,7 @@ export const plans: Plan[] = [
   {
     slug: "sunset-retreat",
     folder: "sunset-retreat",
-    name: "Sunset Retreat",
+    name: "The California Ranch",
     sqft: 1715,
     beds: 3,
     optionalBeds: 4,
@@ -167,7 +167,7 @@ export const plans: Plan[] = [
     tagline: "Everyday comfort",
     garage: "2-car garage",
     dimensions: "52′ × 58′ overall",
-    status: "Now reserving in the Sunset Retreat first release",
+    status: "Now reserving in the The California Ranch first release",
     headline: "Now reserving in Tehachapi.",
     summary:
       "3 bedrooms with a 4-bedroom option. A welcoming open-concept layout connects the great room, dining area and kitchen, with a breakfast nook opening to a covered patio. The primary suite is a quiet retreat with its own bath and wardrobe.",
@@ -196,7 +196,7 @@ export const plans: Plan[] = [
   {
     slug: "the-tranquil-abode",
     folder: "tranquil-abode",
-    name: "The Tranquil Abode",
+    name: "The Two-Story",
     sqft: 1736,
     beds: 4,
     baths: 2.5,
@@ -220,7 +220,7 @@ export const plans: Plan[] = [
   {
     slug: "sunrise-view-residence",
     folder: "sunrise-view",
-    name: "Sunrise View Residence",
+    name: "The Ranchero",
     sqft: 1848,
     beds: 4,
     baths: 2,
@@ -245,7 +245,7 @@ export const plans: Plan[] = [
   {
     slug: "enchanted-haven",
     folder: "enchanted-haven",
-    name: "Enchanted Haven",
+    name: "The Post-and-Beam",
     sqft: 1910,
     beds: 4,
     baths: 2,
@@ -269,7 +269,7 @@ export const plans: Plan[] = [
   {
     slug: "the-grand-haven",
     folder: "grand-haven",
-    name: "The Grand Haven",
+    name: "The Contemporary",
     sqft: 2348,
     beds: 4,
     baths: 2.5,
@@ -302,22 +302,22 @@ export const plansSorted = [...plans].sort(
 export const faq: [string, string, string][] = [
   [
     "Where does Aspen II Homes build?",
-    "Our current release is Sunset Retreat in Tehachapi. We also serve buyers in Golden Hills, Bear Valley Springs, Stallion Springs, Cummings Valley, California City, Mojave and Ridgecrest. Contact us to confirm current lot availability and construction status.",
+    "Our current release is The California Ranch in Tehachapi. We also serve buyers in Golden Hills, Bear Valley Springs, Stallion Springs, Cummings Valley, California City, Mojave and Ridgecrest. Contact us to confirm current lot availability and construction status.",
     "/areas",
   ],
   [
     "How much do the new homes cost?",
-    "The Sunset Retreat first release starts at $459,000. Pricing for other models depends on the home, lot, design, finishes and options. Ask us for a current quote.",
+    "The The California Ranch first release starts at $459,000. Pricing for other models depends on the home, lot, design, finishes and options. Ask us for a current quote.",
     "/available-homes",
   ],
   [
     "Which home models can I choose from?",
-    "Six: Tranquil Oasis, Sunset Retreat, The Tranquil Abode, Sunrise View Residence, Enchanted Haven and The Grand Haven, from 1,507 to 2,348 sq ft. Each model page has photos and a downloadable blueprint.",
+    "Six: The Rambler, The California Ranch, The Two-Story, The Ranchero, The Post-and-Beam and The Contemporary, from 1,507 to 2,348 sq ft. Each model page has photos and a downloadable blueprint.",
     "/floor-plans",
   ],
   [
     "Can I customize my new home?",
-    "Yes. Reserve a Sunset Retreat home and choose your finishes, or pick one of six semi-custom models. Available choices depend on the model and construction stage.",
+    "Yes. Reserve a The California Ranch home and choose your finishes, or pick one of six semi-custom models. Available choices depend on the model and construction stage.",
     "/our-process",
   ],
   [
@@ -332,7 +332,7 @@ export const faq: [string, string, string][] = [
   ],
   [
     "How long until I can move in?",
-    "Sunset Retreat first-release homes are estimated at roughly three months to move-in.",
+    "The California Ranch first-release homes are estimated at roughly three months to move-in.",
     "/available-homes",
   ],
   [

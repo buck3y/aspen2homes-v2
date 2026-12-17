@@ -27,7 +27,7 @@ export default function AccessibilityPage() {
               page.
             </li>
             <li>
-              A written room-by-room description of the Sunset Retreat layout beside its blueprint.
+              A written room-by-room description of the The California Ranch layout beside its blueprint.
             </li>
           </ul>
 
@@ -35,7 +35,7 @@ export default function AccessibilityPage() {
           <ul className="mt-4 space-y-3 text-base leading-7 text-muted">
             <li>
               Floor plan images are scans without embedded text, so screen readers cannot read them. Only
-              the Sunset Retreat plan page has a written layout description so far. For any other plan or
+              the The California Ranch plan page has a written layout description so far. For any other plan or
               room size, tell us which plan and we will give you the information another way.
             </li>
           </ul>

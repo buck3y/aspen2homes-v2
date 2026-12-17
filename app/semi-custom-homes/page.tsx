@@ -46,7 +46,7 @@ export default function SemiCustomPage() {
           <div className="rounded-card border border-sand bg-card p-8 text-center">
             <p className="text-lg font-semibold text-ink">Six plans, made yours</p>
             <p className="mt-2 text-sm leading-6 text-muted">
-              The Sunset Retreat first release is reserving now, from $459,000. The other five models are
+              The The California Ranch first release is reserving now, from $459,000. The other five models are
               available to ask about.
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">

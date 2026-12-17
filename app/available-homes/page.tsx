@@ -6,8 +6,8 @@ import PhotoGallery from "@/components/PhotoGallery";
 import { availability, offer, plans, site, usd } from"@/lib/site";
 
 export const metadata: Metadata = {
-  title:"Reserve a Home — Sunset Retreat First Release",
-  description: `Sunset Retreat first release in Tehachapi: ${availability.reservingNow}. From ${usd(offer.from)}, ${offer.sqft.toLocaleString("en-US")} sq ft, about ${offer.moveIn} to move-in.`,
+  title:"Reserve a Home — The California Ranch First Release",
+  description: `The California Ranch first release in Tehachapi: ${availability.reservingNow}. From ${usd(offer.from)}, ${offer.sqft.toLocaleString("en-US")} sq ft, about ${offer.moveIn} to move-in.`,
 };
 
 const plan = plans.find((p) => p.slug === "sunset-retreat")!;

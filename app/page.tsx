@@ -19,8 +19,8 @@ import {
 } from"@/lib/site";
 
 export const metadata: Metadata = {
-  title: `Tehachapi Home Builder: Sunset Retreat from ${fromShort}`,
-  description: `Sunset Retreat homes in Tehachapi from ${usd(offer.from)}. Six models, ${sqftRange()} sq ft. 0% down options for eligible first-time buyers. Terms apply.`,
+  title: `Tehachapi Home Builder: The California Ranch from ${fromShort}`,
+  description: `The California Ranch homes in Tehachapi from ${usd(offer.from)}. Six models, ${sqftRange()} sq ft. 0% down options for eligible first-time buyers. Terms apply.`,
 };
 
 const advantage: [string, string, string][] = [
@@ -76,7 +76,7 @@ export default function HomePage() {
               Reserving now.
             </h1>
             <p className="mt-6 max-w-md text-lg leading-8 text-[#f5efe2]/85">
-              The Sunset Retreat model: 1,715 sq ft, 3 bedrooms with a 4-bedroom option, 2 baths. About{" "}
+              The The California Ranch model: 1,715 sq ft, 3 bedrooms with a 4-bedroom option, 2 baths. About{" "}
               {offer.moveIn} to move-in.
             </p>
             <div className="mt-10 flex flex-wrap items-center gap-3">

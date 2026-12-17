@@ -47,7 +47,7 @@ export default function AboutPage() {
       <section className="mt-16 rounded-card bg-bone border border-sand p-8">
         <h2 className="font-display text-2xl font-semibold text-ink">Where we build</h2>
         <p className="mt-3 max-w-3xl text-sm leading-6 text-muted">
-          Our current release is Sunset Retreat in Tehachapi. We also take inquiries from buyers in
+          Our current release is The California Ranch in Tehachapi. We also take inquiries from buyers in
           these communities — availability is confirmed case by case:
         </p>
         <ul className="mt-5 flex flex-wrap gap-2.5">

@@ -50,7 +50,7 @@ export default function ReserveBoard() {
             >
               <Image
                 src="/assets/photos/sunset-retreat/01.webp"
-                alt={`${name}: the Sunset Retreat model exterior`}
+                alt={`${name}: the The California Ranch model exterior`}
                 fill
                 sizes="(min-width: 1024px) 55vw, 100vw"
                 className="object-cover"
