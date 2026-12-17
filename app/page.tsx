@@ -58,13 +58,17 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 pb-24 pt-16 md:grid-cols-[1.25fr_auto_0.75fr] md:pb-32 md:pt-24">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 pb-24 pt-16 md:grid-cols-2 md:pb-32 md:pt-24">
           <div>
             <h1 className="font-display text-6xl font-semibold leading-[0.98] tracking-tight text-ink md:text-7xl">
               Two homes.
               <br />
               Reserving now.
             </h1>
+            <p className="mt-6 max-w-md text-lg leading-8 text-muted">
+              The Sunset Retreat model: 1,715 sq ft, 3 bedrooms with a 4-bedroom option, 2 baths. About{" "}
+              {offer.moveIn} to move-in.
+            </p>
             <div className="mt-10 flex flex-wrap items-center gap-3">
               <Link href="/available-homes#reserve" className="btn-primary !rounded-full !px-6 !py-3">
                 Reserve a home
@@ -75,26 +79,29 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="relative flex items-center justify-center">
+          <div className="relative">
             <div
               aria-hidden
-              className="absolute h-[26rem] w-[26rem] rounded-full bg-[radial-gradient(circle,rgba(226,178,72,0.20),transparent_62%)]"
+              className="absolute -inset-8 rounded-full bg-[radial-gradient(circle,rgba(216,164,59,0.16),transparent_65%)]"
             />
-            <Image
-              src="/assets/aspen2-mark-clean.png"
-              alt=""
-              width={512}
-              height={512}
-              className="relative w-52 drop-shadow-[0_0_45px_rgba(226,178,72,0.28)] md:w-64"
-              priority
-            />
+            <div className="relative overflow-hidden rounded-card border border-sand">
+              <Image
+                src="/assets/photos/sunset-retreat/01.webp"
+                alt="Sunset Retreat home in Tehachapi with the mountains behind"
+                width={1536}
+                height={1024}
+                className="aspect-[4/3] w-full object-cover"
+                priority
+              />
+              <div className="absolute left-4 top-4 rounded-full bg-ink px-3 py-1 text-xs font-semibold text-paper">
+                Reserving now
+              </div>
+              <div className="absolute inset-x-4 bottom-4 flex flex-wrap items-center justify-between gap-2 rounded-full bg-ink/85 px-5 py-3 backdrop-blur-sm">
+                <p className="text-sm font-semibold text-paper">Sunset Retreat · Home 1 & Home 2</p>
+                <p className="tnum text-sm font-semibold text-paper">From {usd(offer.from)}</p>
+              </div>
+            </div>
           </div>
-
-          <ul className="space-y-4 text-lg text-ink">
-            <li>Six floor plans, 1,507–2,348 sq ft</li>
-            <li>From {usd(offer.from)}, 0% down eligible</li>
-            <li>Move-in in about {offer.moveIn}</li>
-          </ul>
         </div>
       </section>
 
