@@ -29,14 +29,6 @@ const stats: [string, string][] = [
   [offer.moveIn, "To move-in"],
 ];
 
-const trust = [
-  "Same owners, building in Tehachapi since 1994",
-  "Local Tehachapi builder",
-  "Serving Tehachapi & eastern Kern County",
-  "Equal Housing Opportunity",
-  "CSLB #1004058",
-];
-
 const advantage: [string, string, string][] = [
   [
     "Financing Advantage",
@@ -91,28 +83,13 @@ export default function HomePage() {
               See floor plans
             </Link>
           </div>
-          <p className="mt-5 text-sm font-medium text-muted">
-            From {usd(offer.from)} · {offer.moveIn} to move-in · 0% down eligible · call{" "}
-            <a href={site.phoneHref} className="font-semibold text-ink underline decoration-sand underline-offset-2">
-              {site.phone}
-            </a>
-          </p>
         </div>
       </section>
-
-      {/* Trust strip, like the press-logo row under homelight's hero */}
-      <div className="border-b border-sand bg-paper py-5">
-        <ul className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-10 gap-y-2 px-5 text-xs font-semibold uppercase tracking-[0.14em] text-muted">
-          {trust.map((t) => (
-            <li key={t}>{t}</li>
-          ))}
-        </ul>
-      </div>
 
       {/* Dark banner card, gpt-style: the release in one rounded block */}
       <section className="bg-paper pb-24 md:pb-32">
         <div className="mx-auto max-w-6xl px-5">
-          <div className="relative overflow-hidden rounded-3xl bg-ink">
+          <div className="relative overflow-hidden rounded-3xl bg-blue">
             <div className="absolute inset-y-0 right-0 w-full opacity-45 sm:w-2/3">
               <Image
                 src={cardKitchenPhoto}
@@ -131,11 +108,6 @@ export default function HomePage() {
                 <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-white md:text-4xl">
                   Home 1 and Home 2 are reserving now.
                 </h2>
-                <p className="mt-3 leading-7 text-white/75">
-                  The {offer.sqft.toLocaleString("en-US")} sq ft {offer.community} model from{" "}
-                  {usd(offer.from)}. Phase 2 hasn&apos;t broken ground — the waitlist opens when it
-                  does.
-                </p>
                 <div className="mt-6 flex flex-wrap gap-2">
                   {offer.release.map(([home, status]) => (
                     <span
@@ -163,7 +135,7 @@ export default function HomePage() {
       </section>
 
       {/* Stats */}
-      <div className="bg-bone">
+      <div className="bg-taupe">
         <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-8 px-5 py-12 sm:grid-cols-3 lg:grid-cols-6">
           {stats.map(([n, l]) => (
             <div key={l} className="text-center">

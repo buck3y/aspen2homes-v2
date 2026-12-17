@@ -28,7 +28,7 @@ export default function AvailableHomesPage() {
             First release: <span className="text-clay">two homes.</span>
           </>
         }
-        blurb={`The first two homes at ${offer.community} are reserving now, from ${usd(offer.from)}. Each is the ${offer.sqft.toLocaleString("en-US")} sq ft ${offer.community} model, and reserving early lets you choose your finishes before it's built.`}
+        blurb={`Two homes, from ${usd(offer.from)}, move-in in about ${offer.moveIn}. Reserve one and pick your finishes before it's built.`}
       />
 
       <div className="mx-auto max-w-6xl px-5 py-16">
@@ -46,33 +46,20 @@ export default function AvailableHomesPage() {
           ))}
         </dl>
 
-        <div className="mt-10 grid gap-6 lg:grid-cols-[1.4fr_1fr] lg:items-center">
-          <div className="overflow-hidden rounded-card shadow-soft">
-            <div className="relative aspect-[16/10]">
-              <Image
-                src={cardKitchenPhoto}
-                alt="Kitchen with island in the Sunset Retreat model"
-                fill
-                sizes="(min-width: 1024px) 55vw, 100vw"
-                className="object-cover"
-              />
-            </div>
-          </div>
-          <div className="text-sm leading-7 text-muted">
-            <p className="font-display text-xl font-semibold tracking-tight text-ink">
-              The {offer.community} model, in one line
-            </p>
-            <p className="mt-2">
-              Single-story, open-concept great room flowing to the dining area and kitchen, a
-              breakfast nook opening to a covered rear patio, a primary suite tucked at one end
-              with its own bath and wardrobe, and a two-car garage. Fire-sprinklered.
-            </p>
-            <p className="mt-4 text-xs">
-              *Estimate, subject to construction conditions. Pricing and availability change —
-              last confirmed {site.verified}. Ask what the starting price includes.
-            </p>
+        <div className="mx-auto mt-10 max-w-4xl overflow-hidden rounded-card shadow-soft">
+          <div className="relative aspect-[16/9]">
+            <Image
+              src={cardKitchenPhoto}
+              alt="Kitchen with island in the Sunset Retreat model"
+              fill
+              sizes="(min-width: 1024px) 55vw, 100vw"
+              className="object-cover"
+            />
           </div>
         </div>
+        <p className="mx-auto mt-4 max-w-4xl text-xs text-muted">
+          Pricing and availability subject to change. Last confirmed {site.verified}.
+        </p>
       </div>
     </>
   );

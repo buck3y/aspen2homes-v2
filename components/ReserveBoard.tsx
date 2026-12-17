@@ -32,14 +32,8 @@ export default function ReserveBoard() {
                 {status}
               </span>
             </div>
-            <p className="mt-1 text-sm text-muted">
-              {offer.community} model · {offer.sqft.toLocaleString("en-US")} sq ft · 3 bed / 2 bath
-            </p>
             <p className="mt-4 text-2xl font-semibold tracking-tight text-ink">
               From {usd(offer.from)}
-            </p>
-            <p className="mt-1 text-xs text-muted">
-              {offer.moveIn} to move-in · pick finishes before it&apos;s built
             </p>
             <button
               type="button"
@@ -59,13 +53,7 @@ export default function ReserveBoard() {
                 {status}
               </span>
             </div>
-            <p className="mt-1 text-sm text-muted">
-              Not broken ground yet. On the list, you hear first.
-            </p>
             <p className="mt-4 text-2xl font-semibold tracking-tight text-ink">Pricing TBA</p>
-            <p className="mt-1 text-xs text-muted">
-              Early credit applies when this phase opens.
-            </p>
             <button
               type="button"
               onClick={() => pick(name)}
@@ -77,41 +65,14 @@ export default function ReserveBoard() {
         ))}
       </div>
 
-      <div id="reserve-form" ref={formRef} className="mt-10 scroll-mt-24">
-        <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr] lg:items-start">
-          <LeadForm
-            key={home || "any"}
-            intent="reserve"
-            defaultHome={home}
-            title="Reserve or ask"
-            blurb={`Reserve a home, ask what's included, or schedule a call. We reply ${site.followUp}.`}
-          />
-          <div className="rounded-card bg-card p-6 shadow-soft">
-            <p className="font-semibold text-ink">How reserving works</p>
-            <ol className="mt-4 space-y-3 text-sm leading-6 text-muted">
-              <li className="flex gap-3">
-                <span className="font-bold text-clay">1</span>
-                Tell us which home. No deposit, no commitment.
-              </li>
-              <li className="flex gap-3">
-                <span className="font-bold text-clay">2</span>
-                We walk you through the reservation steps and what comes next.
-              </li>
-              <li className="flex gap-3">
-                <span className="font-bold text-clay">3</span>
-                Reserve early and apply up to {usd(offer.earlyCredit)} toward selections or a rate
-                buydown.
-              </li>
-            </ol>
-            <p className="mt-5 border-t border-sand pt-4 text-sm text-muted">
-              Prefer to talk? Call{" "}
-              <a className="font-semibold text-clay" href={site.phoneHref}>
-                {site.phone}
-              </a>{" "}
-              · {site.hours}
-            </p>
-          </div>
-        </div>
+      <div id="reserve-form" ref={formRef} className="mx-auto mt-10 max-w-2xl scroll-mt-24">
+        <LeadForm
+          key={home || "any"}
+          intent="reserve"
+          defaultHome={home}
+          title="Reserve or ask"
+          blurb={`We reply ${site.followUp}.`}
+        />
       </div>
     </div>
   );

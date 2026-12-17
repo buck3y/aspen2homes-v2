@@ -88,11 +88,11 @@ body {
   cursor: pointer;
 }
 .btn-primary {
-  background-color: var(--color-clay);
+  background-color: var(--color-blue);
   color: #ffffff;
 }
 .btn-primary:hover {
-  background-color: var(--color-clay-hover);
+  background-color: #023a6b;
 }
 .btn-quiet {
   background-color: var(--color-sand-2);
