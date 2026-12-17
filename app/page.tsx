@@ -6,8 +6,8 @@ import PlanCard from "@/components/PlanCard";
 import Faq from "@/components/Faq";
 import {
   buyingSteps,
+  cardKitchenPhoto,
   fromShort,
-  heroPhoto,
   offer,
   plans,
   sqftRange,
@@ -29,7 +29,7 @@ const stats: [string, string][] = [
 ];
 
 const trust = [
-  `Same owners, building in Tehachapi since 1994`,
+  "Same owners, building in Tehachapi since 1994",
   "Local Tehachapi builder",
   "Serving Tehachapi & eastern Kern County",
   "Equal Housing Opportunity",
@@ -59,211 +59,230 @@ const advantage: [string, string, string][] = [
   ],
 ];
 
+// Faint blueprint grid behind dark sections — a nod to the plans, at 4% opacity.
+const gridBg: React.CSSProperties = {
+  backgroundImage:
+    "linear-gradient(rgba(248,243,231,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(248,243,231,0.05) 1px, transparent 1px)",
+  backgroundSize: "56px 56px",
+};
+
 export default function HomePage() {
   const firstRelease = plans.filter((p) => p.firstRelease);
 
   return (
     <>
-      {/* Hero */}
-      <section className="relative -mt-[68px] flex min-h-[92svh] items-end pb-16 pt-32">
-        <Image
-          src={heroPhoto}
-          alt="Sunset Retreat model exterior with the Tehachapi mountains behind it"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover"
+      {/* Hero: type-led on ink, photo earns its place in the release card */}
+      <section className="relative overflow-hidden bg-ink text-bone" style={gridBg}>
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -top-40 right-[-10%] h-[560px] w-[560px] rounded-full opacity-25 blur-3xl"
+          style={{ background: "radial-gradient(circle, #c98a00 0%, transparent 65%)" }}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink/95 via-ink/55 to-ink/25" />
-        <div className="absolute inset-0 bg-gradient-to-r from-ink/60 via-transparent to-transparent" />
-        <div className="relative mx-auto grid w-full max-w-6xl gap-10 px-5 lg:grid-cols-[1.5fr_1fr] lg:items-end">
+        <div className="relative mx-auto grid max-w-6xl gap-12 px-5 pb-20 pt-28 lg:grid-cols-[1.25fr_0.75fr] lg:items-center lg:pb-24 lg:pt-36">
           <div>
-            <p className="inline-flex items-center gap-2 rounded-full border border-bone/30 bg-ink/40 px-4 py-1.5 text-xs font-semibold tracking-wide text-bone backdrop-blur-sm">
+            <p className="inline-flex items-center gap-2 rounded-full border border-bone/25 bg-bone/5 px-4 py-1.5 text-xs font-semibold tracking-wide text-bone">
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold opacity-75" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-gold" />
               </span>
               Now reserving phase 1 · {offer.community}, {offer.city}
             </p>
-            <h1 className="mt-5 max-w-2xl font-display text-4xl font-semibold leading-[1.05] text-bone sm:text-5xl lg:text-6xl">
-              {offer.community} homes in Tehachapi{" "}
-              <em className="text-gold not-italic">from {usd(offer.from)}.</em>
+            <h1 className="mt-6 font-display text-5xl font-semibold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
+              New homes in
+              <br />
+              Tehachapi, <span className="text-gold">from {usd(offer.from)}.</span>
             </h1>
-            <p className="mt-5 max-w-xl text-base leading-7 text-bone/85 sm:text-lg">
-              Reserve an upcoming new home at {offer.community}, or choose from our six
-              semi-custom floor plans for Tehachapi mountain living.
+            <p className="mt-6 max-w-xl text-base leading-7 text-on-dark-muted sm:text-lg">
+              Reserve a {offer.community} home before it&apos;s built, or choose from six
+              semi-custom floor plans for Tehachapi mountain living. You pick the finishes —
+              we build the home.
             </p>
-            <div className="mt-6 flex flex-wrap gap-x-3 gap-y-2 text-xs font-medium tracking-wide text-bone/75">
-              <span>Building in Tehachapi since 1994</span>
-              <span aria-hidden>·</span>
-              <span>CSLB #1004058</span>
-              <span aria-hidden>·</span>
-              <span>0% Down Eligible</span>
-            </div>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/available-homes" className="btn-gold">
-                See Sunset Retreat availability
+                See availability
               </Link>
               <Link href="/floor-plans" className="btn-ghost !text-bone hover:!bg-bone/10">
                 Compare floor plans
               </Link>
             </div>
-          </div>
-
-          {/* Release card */}
-          <Link
-            href="/available-homes"
-            className="hidden rounded-card border border-bone/20 bg-ink/55 p-5 backdrop-blur-md transition-colors hover:bg-ink/70 lg:block"
-            aria-label={`First release, two homes: ${offer.community}, from ${usd(offer.from)}`}
-          >
-            <p className="label text-gold">First release · two homes</p>
-            <p className="mt-2 font-display text-3xl font-semibold text-bone">{offer.community}</p>
-            <p className="mt-1 text-bone/80">
-              From <strong className="text-bone">{usd(offer.from)}</strong>
-            </p>
-            <ul className="mt-4 space-y-2 border-t border-bone/15 pt-4 text-sm">
-              {offer.release.map(([home, status]) => (
-                <li key={home} className="flex justify-between text-bone/80">
-                  <span>{home}</span>
-                  <span className={status === "Reserving" ? "font-semibold text-gold" : ""}>{status}</span>
+            <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-2 border-t border-bone/10 pt-6 text-xs font-medium tracking-wide text-on-dark-muted">
+              {trust.map((t) => (
+                <li key={t} className="flex items-center gap-2">
+                  <span className="h-1 w-1 rounded-full bg-gold" aria-hidden />
+                  {t}
                 </li>
               ))}
             </ul>
+          </div>
+
+          {/* Release card: the kitchen photo carries the visual weight */}
+          <Link
+            href="/available-homes"
+            className="group overflow-hidden rounded-card border border-bone/15 bg-ink-2/60 backdrop-blur-sm transition-colors hover:border-gold/40"
+            aria-label={`First release, two homes: ${offer.community}, from ${usd(offer.from)}`}
+          >
+            <div className="relative aspect-[16/10]">
+              <Image
+                src={cardKitchenPhoto}
+                alt="Kitchen with island in the Sunset Retreat model"
+                fill
+                sizes="(min-width: 1024px) 420px, 90vw"
+                className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-ink/70 to-transparent" />
+              <p className="absolute bottom-3 left-4 label text-gold">
+                First release · two homes
+              </p>
+            </div>
+            <div className="p-6">
+              <div className="flex items-baseline justify-between gap-3">
+                <p className="font-display text-2xl font-semibold">{offer.community}</p>
+                <p className="text-sm text-on-dark-muted">
+                  From <strong className="text-bone">{usd(offer.from)}</strong>
+                </p>
+              </div>
+              <ul className="mt-4 space-y-2 border-t border-bone/10 pt-4 text-sm">
+                {offer.release.map(([home, status]) => (
+                  <li key={home} className="flex justify-between text-on-dark-muted">
+                    <span>{home}</span>
+                    <span className={status === "Reserving" ? "font-semibold text-gold" : ""}>
+                      {status}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </Link>
         </div>
-      </section>
 
-      {/* Trust bar */}
-      <section aria-label="About Aspen II Homes" className="border-b border-sand bg-bone">
-        <ul className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-8 gap-y-2 px-5 py-4 text-xs font-medium tracking-wide text-muted">
-          {trust.map((t) => (
-            <li key={t} className="flex items-center gap-2">
-              <span className="h-1 w-1 rounded-full bg-gold" aria-hidden />
-              {t}
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {/* Stats */}
-      <section aria-label="At a glance" className="mx-auto max-w-6xl px-5 py-16">
-        <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-6">
-          {stats.map(([n, l]) => (
-            <div key={l} className="reveal">
-              <p className="font-display text-3xl font-semibold text-clay sm:text-4xl">{n}</p>
-              <p className="mt-1 text-xs font-medium tracking-wide text-muted uppercase">{l}</p>
-            </div>
-          ))}
+        {/* Stats band */}
+        <div className="relative border-t border-bone/10">
+          <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-8 px-5 py-10 sm:grid-cols-3 lg:grid-cols-6">
+            {stats.map(([n, l]) => (
+              <div key={l}>
+                <dt className="sr-only">{l}</dt>
+                <dd>
+                  <p className="font-display text-3xl font-semibold text-gold">{n}</p>
+                  <p className="mt-1 text-[11px] font-medium tracking-wide text-on-dark-muted uppercase">
+                    {l}
+                  </p>
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
-      {/* Advantage */}
-      <section className="bg-bone py-20">
+      {/* Advantage: dark editorial band */}
+      <section className="bg-ink-2 py-20 text-bone" style={gridBg}>
         <div className="mx-auto max-w-6xl px-5">
-          <p className="eyebrow text-gold reveal">The Aspen Advantage</p>
-          <h2 className="mt-3 max-w-2xl font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl reveal">
+          <p className="eyebrow text-gold">The Aspen Advantage</p>
+          <h2 className="mt-3 max-w-2xl font-display text-3xl font-semibold leading-tight sm:text-4xl">
             Why buyers choose Aspen II Homes
           </h2>
-          <div className="mt-10 grid gap-5 sm:grid-cols-2">
-            {advantage.map(([kicker, big, text]) => (
-              <div key={kicker} className="reveal rounded-card border border-sand bg-paper p-7">
-                <p className="label text-muted">{kicker}</p>
-                <p className="mt-2 font-display text-3xl font-semibold text-clay">{big}</p>
-                <p className="mt-3 text-sm leading-6 text-muted">{text}</p>
+          <div className="mt-12 grid gap-px overflow-hidden rounded-card border border-bone/10 bg-bone/10 sm:grid-cols-2">
+            {advantage.map(([kicker, big, text], i) => (
+              <div key={kicker} className="bg-ink-2 p-8">
+                <p className="font-display text-4xl font-semibold text-bone/15">
+                  {String(i + 1).padStart(2, "0")}
+                </p>
+                <p className="mt-4 label text-gold">{kicker}</p>
+                <p className="mt-2 font-display text-3xl font-semibold">{big}</p>
+                <p className="mt-3 text-sm leading-6 text-on-dark-muted">{text}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* First release */}
-      <section className="mx-auto max-w-6xl px-5 py-20">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="eyebrow text-gold reveal">Phase 1 · Two homes reserving</p>
-            <h2 className="mt-3 font-display text-3xl font-semibold text-ink sm:text-4xl reveal">
-              The Sunset Retreat release
-            </h2>
-          </div>
-          <Link href="/available-homes" className="text-sm font-semibold text-clay hover:text-clay-hover reveal">
-            Full availability →
-          </Link>
-        </div>
-        <div className="mt-8 grid gap-6 md:grid-cols-2">
-          {firstRelease.map((p) => (
-            <div key={p.slug} className="reveal">
-              <PlanCard plan={p} />
+      {/* First release: light */}
+      <section className="bg-paper py-20">
+        <div className="mx-auto max-w-6xl px-5">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="eyebrow text-clay">Phase 1 · two homes reserving</p>
+              <h2 className="mt-3 font-display text-3xl font-semibold text-ink sm:text-4xl">
+                The Sunset Retreat release
+              </h2>
             </div>
-          ))}
-          <div className="reveal flex flex-col justify-center rounded-card border border-dashed border-sand bg-bone p-8 md:col-span-1">
-            <p className="font-display text-2xl font-semibold text-ink">Phase 2 · Waitlist</p>
-            <p className="mt-3 text-sm leading-6 text-muted">
-              More Sunset Retreat homes are planned. Join the list to hear about phase 2
-              pricing and release dates first.
-            </p>
-            <Link href="/contact" className="btn-primary mt-6 self-start">
-              Join the waitlist
+            <Link href="/available-homes" className="text-sm font-semibold text-clay hover:text-clay-hover">
+              Full availability →
             </Link>
+          </div>
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
+            {firstRelease.map((p) => (
+              <PlanCard key={p.slug} plan={p} />
+            ))}
+            <div className="flex flex-col justify-center rounded-card bg-ink p-8 text-bone md:col-span-2">
+              <p className="label text-gold">Phase 2 · waitlist</p>
+              <p className="mt-3 max-w-xl font-display text-2xl font-semibold">
+                More homes are coming. Hear about phase 2 first.
+              </p>
+              <p className="mt-2 max-w-xl text-sm leading-6 text-on-dark-muted">
+                Reserve your spot and get phase 2 pricing and release dates before anyone else.
+              </p>
+              <Link href="/contact" className="btn-gold mt-6 self-start">
+                Join the waitlist
+              </Link>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Model collection */}
+      {/* Model collection: light */}
       <section className="bg-bone py-20">
         <div className="mx-auto max-w-6xl px-5">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="eyebrow text-gold reveal">The model collection</p>
-              <h2 className="mt-3 font-display text-3xl font-semibold text-ink sm:text-4xl reveal">
+              <p className="eyebrow text-clay">The model collection</p>
+              <h2 className="mt-3 font-display text-3xl font-semibold text-ink sm:text-4xl">
                 Six plans, {sqftRange()} sq ft
               </h2>
             </div>
-            <Link href="/floor-plans" className="text-sm font-semibold text-clay hover:text-clay-hover reveal">
+            <Link href="/floor-plans" className="text-sm font-semibold text-clay hover:text-clay-hover">
               Compare all floor plans →
             </Link>
           </div>
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {plans.slice(0, 3).map((p) => (
-              <div key={p.slug} className="reveal">
-                <PlanCard plan={p} />
-              </div>
+              <PlanCard key={p.slug} plan={p} />
             ))}
           </div>
         </div>
       </section>
 
-      {/* Steps */}
-      <section className="mx-auto max-w-6xl px-5 py-20">
-        <p className="eyebrow text-gold reveal">Simple steps</p>
-        <h2 className="mt-3 font-display text-3xl font-semibold text-ink sm:text-4xl reveal">
-          How buying works
-        </h2>
-        <ol className="mt-10 grid gap-5 md:grid-cols-3">
-          {buyingSteps.map(([title, text], i) => (
-            <li key={title} className="reveal rounded-card border border-sand bg-paper p-7">
-              <p className="font-display text-4xl font-semibold text-sand">
-                {String(i + 1).padStart(2, "0")}
-              </p>
-              <p className="mt-3 font-display text-xl font-semibold text-ink">{title}</p>
-              <p className="mt-2 text-sm leading-6 text-muted">{text}</p>
-            </li>
-          ))}
-        </ol>
+      {/* Steps: dark */}
+      <section className="bg-ink py-20 text-bone">
+        <div className="mx-auto max-w-6xl px-5">
+          <p className="eyebrow text-gold">Simple steps</p>
+          <h2 className="mt-3 font-display text-3xl font-semibold sm:text-4xl">How buying works</h2>
+          <ol className="mt-12 grid gap-px overflow-hidden rounded-card border border-bone/10 bg-bone/10 md:grid-cols-3">
+            {buyingSteps.map(([title, text], i) => (
+              <li key={title} className="bg-ink p-8">
+                <p className="font-display text-5xl font-semibold text-gold/25">
+                  {String(i + 1).padStart(2, "0")}
+                </p>
+                <p className="mt-4 font-display text-xl font-semibold">{title}</p>
+                <p className="mt-2 text-sm leading-6 text-on-dark-muted">{text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
       </section>
 
-      {/* FAQ + contact */}
-      <section className="bg-bone py-20">
+      {/* FAQ + contact: light */}
+      <section className="bg-paper py-20">
         <div className="mx-auto grid max-w-6xl gap-12 px-5 lg:grid-cols-[1.3fr_1fr]">
           <div>
-            <p className="eyebrow text-gold reveal">Questions</p>
-            <h2 className="mt-3 font-display text-3xl font-semibold text-ink sm:text-4xl reveal">
+            <p className="eyebrow text-clay">Questions</p>
+            <h2 className="mt-3 font-display text-3xl font-semibold text-ink sm:text-4xl">
               Common questions
             </h2>
             <div className="mt-8">
               <Faq />
             </div>
           </div>
-          <div className="reveal">
+          <div>
             <LeadForm
               intent="home"
               title="Ready when you are"

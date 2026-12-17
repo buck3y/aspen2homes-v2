@@ -17,7 +17,7 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
-  // Light text while sitting on the homepage hero photo; dark once scrolled or off-home.
+  // The homepage hero is dark ink: header sits on it with light text until scrolled.
   const light = pathname === "/" && !scrolled;
 
   useEffect(() => {
@@ -37,7 +37,11 @@ export default function Header() {
   return (
     <header
       className={`sticky top-0 z-50 transition-colors ${
-        scrolled ? "bg-paper/90 shadow-[0_1px_0_0_var(--color-sand)] backdrop-blur-md" : "bg-transparent"
+        light
+          ? "bg-ink"
+          : scrolled
+            ? "bg-paper/90 shadow-[0_1px_0_0_var(--color-sand)] backdrop-blur-md"
+            : "bg-transparent"
       }`}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4">

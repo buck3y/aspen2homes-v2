@@ -1,10 +1,10 @@
 import Link from "next/link";
 import Image from "next/image";
 import type { Plan } from "@/lib/site";
-import { bedroomLabel, planUrl, usd } from "@/lib/site";
+import { bedroomLabel, coverFor, planUrl, usd } from "@/lib/site";
 
 export default function PlanCard({ plan }: { plan: Plan }) {
-  const cover = plan.photos[0];
+  const cover = coverFor(plan);
   return (
     <Link
       href={planUrl(plan)}

@@ -370,6 +370,22 @@ export const sqftRange = () => {
 
 export const planUrl = (p: { slug: string }) => `/floor-plans/${p.slug}`;
 
+// Card covers lead with interiors: the exterior photos are construction-site
+// snaps, the kitchens and living rooms are finished and sell the home.
+import captions from "@/data/captions.json";
+const caps = captions as Record<string, string>;
+const COVER_PRIORITY = ["Kitchen", "Great room", "Living room", "Primary suite", "Exterior"];
+export const coverFor = (plan: Plan): string | undefined => {
+  const owned = new Set(plan.photos);
+  for (const want of COVER_PRIORITY) {
+    const hit = Object.keys(caps).find(
+      (k) => k.startsWith(`${plan.folder}/`) && caps[k] === want && owned.has(`/assets/photos/${k}`)
+    );
+    if (hit) return `/assets/photos/${hit}`;
+  }
+  return plan.photos[0];
+};
+
 // Hero + key photos, derived the same way the old site did (by caption would need captions.json;
 // we use known-good slots instead so the build doesn't depend on file order).
 export const heroPhoto = "/assets/photos/sunset-retreat/01.webp";
