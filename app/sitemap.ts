@@ -11,6 +11,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/our-process",
     "/contact",
     "/areas",
+    "/areas/tehachapi",
+    "/semi-custom-homes",
     "/guides",
     "/guides/first-time-buyer-programs-kern-county",
     "/guides/new-home-costs-tehachapi",
