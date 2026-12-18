@@ -104,8 +104,7 @@ export default function HomePage() {
                 Reserve your home now
               </h1>
               <p className="rise rise-2 mt-5 max-w-md text-base leading-7 text-[#f5efe2]/85 md:mt-6 md:text-lg md:leading-8">
-                Sunset Retreat model: 1,715 sq ft, 3 bedrooms with a 4-bedroom option, 2 baths. About{" "}
-                {offer.moveIn} to move-in.
+                Sunset Retreat model: 1,715 sq ft, 3 bedrooms with a 4-bedroom option, 2 baths. <span className="whitespace-nowrap">About {offer.moveIn} to move-in.</span>
               </p>
               <div className="rise rise-3 mt-8 flex flex-wrap items-center gap-3 md:mt-10">
                 <Link href="/floor-plans/sunset-retreat#reserve" className="btn-on-photo !rounded-full !px-6 !py-3">
