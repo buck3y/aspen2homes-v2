@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import LeadForm from "@/components/LeadForm";
 import PaymentEstimator from "@/components/PaymentEstimator";
 import PageHero from "@/components/PageHero";
 import { earlyShort, financing, offer, site } from "@/lib/site";
@@ -29,14 +28,6 @@ export default function FinancingPage() {
       </p>
 
       <PaymentEstimator />
-
-      <div className="mx-auto mt-16 max-w-4xl">
-        <LeadForm
-          intent="financing"
-          title="Send us a message"
-          blurb="We&rsquo;ll walk you through the programs, current incentives and reservation terms for The California Ranch first release, no obligation, and we put terms in writing."
-        />
-      </div>
 
       <p className="mt-8 max-w-3xl text-xs leading-5 text-muted">{financing.disclaimer}</p>
       <p className="mt-4 text-sm">

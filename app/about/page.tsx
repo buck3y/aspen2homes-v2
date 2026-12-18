@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import LeadForm from "@/components/LeadForm";
 import PageHero from "@/components/PageHero";
 import { serviceAreaNames, site } from "@/lib/site";
 
@@ -93,7 +92,6 @@ export default function AboutPage() {
             </a>
           </address>
         </div>
-        <LeadForm intent="about" compact />
       </section>
       </div>
     </>

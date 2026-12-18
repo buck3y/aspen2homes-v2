@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import LeadForm from "@/components/LeadForm";
 import PageHero from "@/components/PageHero";
 import { buyingSteps, site } from "@/lib/site";
 
@@ -43,13 +42,6 @@ export default function ProcessPage() {
       </div>
 
 
-      <div className="mx-auto mt-16 max-w-4xl">
-        <LeadForm
-          intent="process"
-          title="Send us a message"
-          blurb={`A quick call or the form. That's it. We follow up ${site.followUp}.`}
-        />
-      </div>
       </div>
     </>
   );
