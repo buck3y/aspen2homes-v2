@@ -348,6 +348,49 @@ export const buyingSteps: [string, string][] = [
   ["Reserve & customize", "Reserve your home, choose your model and personalize your finishes before it is built. Pricing terms are in your reservation agreement."],
 ];
 
+export const googleReviewsUrl =
+  "https://www.google.com/maps/search/?api=1&query=Aspen%20II%20Homes%2C%2030330%20Horsethief%20Dr%2C%20Tehachapi%2C%20CA%2093561";
+
+// Verbatim from the owner's Google Business Profile reviews (all 5-star),
+// trimmed at sentence boundaries only.
+export const testimonials: { quote: string; name: string; source: string; href: string }[] = [
+  {
+    quote:
+      "I purchased a new Aspen II home in September of 2025. Mark and his company did an amazing job with our beautiful home. We absolutely love our home. It is full of upgrades and everything is high quality.",
+    name: "Brad",
+    source: "Google review",
+    href: googleReviewsUrl,
+  },
+  {
+    quote:
+      "We highly recommend Aspen II Homes. Especially if you are a first time homebuyer. The team is super knowledgeable, and they will make sure to give you all the information you need to make the right decision.",
+    name: "IJB Quality Painting",
+    source: "Google review",
+    href: googleReviewsUrl,
+  },
+  {
+    quote:
+      "Nathaniel with Aspen II Homes is one of the best people I have had the pleasure of working with. Down to earth and honest. Truly cares about everyone he works with.",
+    name: "James LaFon",
+    source: "Google review",
+    href: googleReviewsUrl,
+  },
+  {
+    quote:
+      "I've had the pleasure of working with Aspen 2 Homes for the past six years, and their quality of workmanship, attention to detail, and commitment to excellence are unmatched in the areas they serve.",
+    name: "Tattoo Billy Von",
+    source: "Google review",
+    href: googleReviewsUrl,
+  },
+  {
+    quote:
+      "My husband and I own Omega stucco and we have been doing business with Mark and Greg Sheehan for years. They are always professional and genuinely a joy to work with.",
+    name: "Marianna Gutierrez",
+    source: "Google review",
+    href: googleReviewsUrl,
+  },
+];
+
 export const disclaimer =
   "Renderings are artist concepts and may differ from completed construction. Photos may show optional upgrades, furnishings or finishes that are not standard; features and finishes vary by home. Pricing, availability, incentives, floor plans, and square footage are estimates subject to change and buyer verification.";
 

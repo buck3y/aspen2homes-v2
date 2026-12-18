@@ -49,7 +49,7 @@ export default function ProcessPage() {
         blurb="Two ways in, one team. Your exact steps depend on the path you choose; we&rsquo;ll walk you through each one, and we put the terms in writing at every step."
       />
       <div className="mx-auto max-w-6xl px-5 py-16">
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div data-reveal className="grid gap-5 sm:grid-cols-2">
           <div className="rounded-card border-2 border-clay bg-paper p-7">
             <p className="label text-clay">Path 01 · Reserve &amp; customize</p>
             <h2 className="mt-2 font-display text-2xl font-semibold text-ink">
@@ -95,7 +95,7 @@ export default function ProcessPage() {
         <h2 className="mt-16 font-display text-2xl font-semibold tracking-tight text-ink">
           Step by step, from first call to keys.
         </h2>
-        <ol className="mt-8 space-y-6">
+        <ol data-reveal className="mt-8 space-y-6">
           {stages.map(([title, text, note], i) => (
             <li key={title} className="grid gap-2 sm:grid-cols-[3.5rem_1fr] sm:gap-6">
               <span className="tnum font-mono text-sm font-semibold text-clay">

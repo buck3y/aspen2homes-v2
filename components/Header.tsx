@@ -24,7 +24,15 @@ const resourcePrefixes = resourceLinks.map(([, href]) => href);
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -39,7 +47,11 @@ export default function Header() {
 
   return (
     <>
-    <header className="sticky top-0 z-50 border-b border-sand bg-paper/80 backdrop-blur-md">
+    <header
+        className={`sticky top-0 z-50 border-b border-sand bg-paper/80 backdrop-blur-md transition-shadow ${
+          scrolled ? "shadow-[0_10px_30px_-18px_rgba(20,16,10,0.45)]" : ""
+        }`}
+      >
       <div className="mx-auto flex max-w-7xl items-center gap-8 px-5 py-3">
         <Link href="/" className="shrink-0" aria-label="Aspen II Homes — home">
           <Image
@@ -88,7 +100,7 @@ export default function Header() {
                 <path d="M6 9l6 6 6-6" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </button>
-            <div className="invisible absolute left-0 top-full pt-3 opacity-0 transition-opacity duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+            <div className="invisible absolute left-0 top-full translate-y-1 pt-3 opacity-0 transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
               <ul className="min-w-48 rounded-card border border-sand bg-card py-2 shadow-[0_12px_40px_-12px_rgba(16,40,11,0.25)]">
                 {resourceLinks.map(([label, href]) => (
                   <li key={href}>

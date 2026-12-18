@@ -4,6 +4,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import MobileActionBar from "@/components/MobileActionBar";
 import CookieBanner from "@/components/CookieBanner";
+import RevealObserver from "@/components/RevealObserver";
 import Analytics from "@/components/Analytics";
 import Footer from "@/components/Footer";
 import { site } from "@/lib/site";
@@ -104,6 +105,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
       <MobileActionBar />
       <CookieBanner />
+      <RevealObserver />
       <Analytics />
     </body>
     </html>

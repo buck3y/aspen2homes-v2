@@ -19,7 +19,7 @@ export default function PhotoGallery({ photos, captions }: Props) {
   if (photos.length === 0) return null;
 
   return (
-    <div className="mx-auto max-w-2xl">
+    <div className="dark-grade mx-auto max-w-2xl">
       <div className="relative overflow-hidden rounded-card border border-sand">
         <div className="relative aspect-[16/10]">
           {photos.map((src, i) => (

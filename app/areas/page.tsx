@@ -46,7 +46,7 @@ export default function AreasPage() {
           Every dot is a place we build or serve. Click a dot for its name, then open it in Google
           Maps.
         </p>
-        <div className="mt-6 overflow-hidden rounded-card border border-sand">
+        <div data-reveal className="mt-6 overflow-hidden rounded-card border border-sand">
           <ServiceMap />
         </div>
       </section>

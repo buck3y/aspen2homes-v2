@@ -334,3 +334,35 @@ h3 {
 :root:not([data-theme="light"]) .plan-inv {
   filter: invert(1);
 }
+
+/* Dark mode: lift cards off the canvas and warm the hairlines so the layering
+   reads instead of collapsing into one black slab. */
+:root:not([data-theme="light"]) {
+  --color-card: #241d15;
+  --color-sand: #3a3226;
+  --color-sand-2: #2b241b;
+}
+
+/* Daytime photography sits a touch dimmer and desaturated in dark mode so it
+   belongs to the night UI instead of glowing against it. */
+[data-theme="dark"] .dark-grade img {
+  filter: brightness(0.92) saturate(0.94);
+}
+
+/* Hero legibility gradient; moodier and warmer in dark mode. */
+.hero-overlay {
+  background: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.75),
+    rgba(0, 0, 0, 0.45) 50%,
+    rgba(0, 0, 0, 0.1)
+  );
+}
+[data-theme="dark"] .hero-overlay {
+  background: linear-gradient(
+    to right,
+    rgba(8, 6, 4, 0.88),
+    rgba(8, 6, 4, 0.6) 55%,
+    rgba(8, 6, 4, 0.18)
+  );
+}

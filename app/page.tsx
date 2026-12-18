@@ -4,6 +4,7 @@ import type { Metadata } from"next";
 import HeroSlideshow from "@/components/HeroSlideshow";
 import PlanCard from"@/components/PlanCard";
 import Faq from"@/components/Faq";
+import TestimonialRotator from "@/components/TestimonialRotator";
 import {
   cardKitchenPhoto,
   faq,
@@ -86,8 +87,8 @@ export default function HomePage() {
       {/* Hero — vercel.com: black canvas, headline left, glowing mark center, facts right */}
       <section className="relative overflow-hidden">
         <HeroSlideshow photos={photos}>
-          <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-black/10" />
-          <div className="absolute inset-x-0 top-5 z-10 flex justify-center px-4 md:top-6 md:px-5">
+          <div aria-hidden className="hero-overlay absolute inset-0" />
+          <div className="rise absolute inset-x-0 top-5 z-10 flex justify-center px-4 md:top-6 md:px-5">
             <div className="flex flex-wrap items-center justify-center gap-2.5 rounded-full bg-black/45 px-4 py-1.5 backdrop-blur-md md:gap-3 md:px-5 md:py-2">
               <span className="text-[11px] font-semibold tracking-wide text-[#f5efe2] md:text-xs">Now reserving</span>
               <span className="text-xs text-[#f5efe2]/85 md:text-base">
@@ -97,19 +98,19 @@ export default function HomePage() {
           </div>
           <div className="relative mx-auto flex min-h-[64vh] max-w-7xl flex-col justify-center px-5 pb-12 pt-24 md:min-h-[78vh] md:pb-20 md:pt-20">
             <div className="max-w-2xl">
-              <h1 className="max-w-2xl font-display text-5xl font-semibold leading-[0.98] tracking-tight text-[#f5efe2] md:text-7xl">
+              <h1 className="rise rise-1 max-w-2xl font-display text-5xl font-semibold leading-[0.98] tracking-tight text-[#f5efe2] md:text-7xl">
                 Reserve your home now
               </h1>
-              <p className="mt-5 max-w-md text-base leading-7 text-[#f5efe2]/85 md:mt-6 md:text-lg md:leading-8">
+              <p className="rise rise-2 mt-5 max-w-md text-base leading-7 text-[#f5efe2]/85 md:mt-6 md:text-lg md:leading-8">
                 The California Ranch model: 1,715 sq ft, 3 bedrooms with a 4-bedroom option, 2 baths. About{" "}
                 {offer.moveIn} to move-in.
               </p>
-              <div className="mt-8 flex flex-wrap items-center gap-3 md:mt-10">
+              <div className="rise rise-3 mt-8 flex flex-wrap items-center gap-3 md:mt-10">
                 <Link href="/floor-plans/sunset-retreat#reserve" className="btn-on-photo !rounded-full !px-6 !py-3">
                   Reserve a home
                 </Link>
               </div>
-              <p className="tnum mt-8 text-sm font-medium text-[#f5efe2]/80 md:mt-10 md:text-base">
+              <p className="rise rise-3 tnum mt-8 text-sm font-medium text-[#f5efe2]/80 md:mt-10 md:text-base">
                 <span className="font-semibold text-[#f5efe2]">From {usd(offer.from)}</span>{" "}
                 &middot; 1,715 sq ft &middot; 3 bedrooms (4-bed option) &middot; 2 baths
               </p>
@@ -148,7 +149,7 @@ export default function HomePage() {
           <h2 className="text-center text-3xl font-display font-semibold tracking-tight text-ink sm:text-4xl">
             Floor plans we&rsquo;ve done in the past
           </h2>
-          <div className="mt-12 flex flex-wrap justify-center gap-6">
+          <div data-reveal className="mt-12 flex flex-wrap justify-center gap-6">
             {plansSorted
               // The Ranchero's only images are artist renderings (disclosed on its
               // plan page); it rejoins this strip when real photos exist.
@@ -157,7 +158,7 @@ export default function HomePage() {
                 <Link
                   key={p.slug}
                   href={`/floor-plans/${p.slug}`}
-                  className="group block w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]"
+                  className="dark-grade group block w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]"
                 >
                   <Image
                     src={p.photos[0]}
@@ -185,33 +186,7 @@ export default function HomePage() {
         <h2 className="text-center text-3xl font-display font-semibold tracking-tight text-ink sm:text-4xl">
           What our clients have said
         </h2>
-        <figure className="mx-auto mt-8 max-w-3xl rounded-2xl border border-sand bg-bone px-8 py-10 text-center sm:px-12">
-          <span
-            className="text-lg tracking-widest text-[#e8a020]"
-            role="img"
-            aria-label="Rated 5 out of 5 stars"
-          >
-            &#9733;&#9733;&#9733;&#9733;&#9733;
-          </span>
-          <blockquote className="mt-4 text-lg leading-8 text-ink">
-            &ldquo;Awesome experience with our home. They were extremely detailed and very
-            communicative and up-front. We had a few requests, including making alterations to the
-            cabinets and fencing, and they were more than happy to oblige. If you want a high
-            quality, brand new house in Ridgecrest, they are definitely the only way to go.&rdquo;
-          </blockquote>
-          <figcaption className="mt-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm text-muted">
-            <span className="font-semibold text-ink">Joe D.</span>
-            <span>Ridgecrest home, August 2021</span>
-            <a
-              href="https://www.buildzoom.com/contractor/aspen-ii-homes-ca#!#reviews"
-              target="_blank"
-              rel="noreferrer"
-              className="link-sweep text-ink"
-            >
-              Read all reviews on BuildZoom &#8599;
-            </a>
-          </figcaption>
-        </figure>
+        <TestimonialRotator />
       </section>
       <section className="pb-24 pt-2">
         <div className="mx-auto max-w-6xl px-5">
