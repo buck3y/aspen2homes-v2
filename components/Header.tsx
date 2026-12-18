@@ -9,10 +9,17 @@ import { site } from "@/lib/site";
 const links: [string, string][] = [
   ["For sale", "/floor-plans/sunset-retreat"],
   ["Floor plans", "/floor-plans"],
-  ["Financing", "/financing"],
   ["How It Works", "/our-process"],
   ["About", "/about"],
 ];
+
+// Hover menu on desktop, flat list in the mobile drawer.
+const resourceLinks: [string, string][] = [
+  ["Financing", "/financing"],
+  ["Buyer guides", "/guides"],
+  ["Gallery", "/gallery"],
+];
+const resourcePrefixes = resourceLinks.map(([, href]) => href);
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -30,6 +37,7 @@ export default function Header() {
   }, [pathname]);
 
   return (
+    <>
     <header className="sticky top-0 z-50 border-b border-sand bg-paper/80 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center gap-8 px-5 py-3">
         <Link href="/" className="shrink-0" aria-label="Aspen II Homes — home">
@@ -64,6 +72,38 @@ export default function Header() {
               {label}
             </Link>
           ))}
+          <div className="group relative">
+            <button
+              type="button"
+              aria-haspopup="true"
+              className={`inline-flex items-center gap-1.5 text-base transition-colors ${
+                resourcePrefixes.some((p) => pathname.startsWith(p))
+                  ? "font-semibold text-clay"
+                  : "font-medium text-muted group-hover:text-ink group-focus-within:text-ink"
+              }`}
+            >
+              Resources
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden className="mt-0.5">
+                <path d="M6 9l6 6 6-6" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
+            <div className="invisible absolute left-0 top-full pt-3 opacity-0 transition-opacity duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+              <ul className="min-w-48 rounded-card border border-sand bg-card py-2 shadow-[0_12px_40px_-12px_rgba(16,40,11,0.25)]">
+                {resourceLinks.map(([label, href]) => (
+                  <li key={href}>
+                    <Link
+                      href={href}
+                      className={`block px-4 py-2.5 text-base ${
+                        pathname.startsWith(href) ? "font-semibold text-clay" : "text-muted hover:bg-sand-2 hover:text-ink"
+                      }`}
+                    >
+                      {label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </nav>
 
         <div className="ml-auto hidden items-center gap-2 sm:flex">
@@ -116,6 +156,8 @@ export default function Header() {
         </button>
       </div>
 
+    </header>
+
       {open && (
         <nav
           id="mobile-nav"
@@ -136,6 +178,16 @@ export default function Header() {
               {label}
             </Link>
           ))}
+          <p className="mb-1 mt-3 px-3 text-xs font-semibold uppercase tracking-wide text-muted">Resources</p>
+          {resourceLinks.map(([label, href]) => (
+            <Link
+              key={href}
+              href={href}
+              className="rounded-md px-3 py-3 text-lg font-medium text-ink hover:bg-sand-2"
+            >
+              {label}
+            </Link>
+          ))}
           <Link href="/floor-plans/sunset-retreat#reserve" className="mt-4 inline-flex w-full items-center justify-center rounded-full border-2 border-ink px-5 py-2.5 text-base font-semibold text-ink">
             Reserve a home
           </Link>
@@ -144,6 +196,6 @@ export default function Header() {
           </p>
         </nav>
       )}
-    </header>
+    </>
   );
 }
