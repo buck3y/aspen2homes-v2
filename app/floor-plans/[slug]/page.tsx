@@ -134,7 +134,7 @@ export default async function PlanPage({ params }: Props) {
         </div>
       </div>
 
-      {/* Blueprint, on the same two-column grid as the top of the page */}
+      {/* Blueprint, in the same column width as the gallery above */}
       {plan.blueprint && (
         <section className="mt-16" aria-labelledby="floor-plan-heading">
           <h2 id="floor-plan-heading" className="font-display text-2xl font-semibold text-ink">
@@ -148,22 +148,6 @@ export default async function PlanPage({ params }: Props) {
                 pdfHref={`/plans/${plan.slug}.pdf`}
                 planName={plan.name}
               />
-            </div>
-            <div className="min-w-0">
-              <h3 className="text-xs font-medium tracking-wide text-muted">Highlights</h3>
-              <ul className="mt-3 space-y-2.5">
-                {plan.highlights.map((h) => (
-                  <li key={h} className="flex gap-3 text-base text-ink">
-                    <span aria-hidden className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-clay" />
-                    {h}
-                  </li>
-                ))}
-              </ul>
-              {plan.dimensions && (
-                <p className="mt-6 text-sm text-muted">
-                  Footprint: <span className="font-semibold text-ink">{plan.dimensions}</span>
-                </p>
-              )}
             </div>
           </div>
         </section>

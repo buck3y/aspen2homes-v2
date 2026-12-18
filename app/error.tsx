@@ -7,8 +7,7 @@ import { site } from "@/lib/site";
 export default function Error({ retry }: { error: unknown; retry: () => void }) {
   return (
     <section className="mx-auto max-w-6xl px-5 pb-12 pt-16 sm:pb-20 sm:pt-24" role="alert">
-      <p className="eyebrow text-clay">Something went wrong</p>
-      <h1 className="mt-3 max-w-2xl text-3xl font-semibold leading-tight tracking-tight text-ink sm:text-5xl">
+      <h1 className="max-w-2xl text-3xl font-semibold leading-tight tracking-tight text-ink sm:text-5xl">
         This page didn&rsquo;t load
       </h1>
       <p className="mt-4 max-w-xl text-base leading-7 text-muted">

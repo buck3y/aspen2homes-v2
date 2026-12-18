@@ -32,6 +32,13 @@ export default function AboutPage() {
               That local knowledge is why we can give you realistic timelines, and why we answer
               the phone ourselves.
             </p>
+            <p className="mt-8 text-base font-medium text-ink">
+              Building in Tehachapi since {site.since} &middot; {site.license} &middot; 29 new-construction
+              projects on record at{" "}
+              <a href={BUILDZOOM} target="_blank" rel="noreferrer" className="link-sweep text-ink">
+                BuildZoom<span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </p>
           </div>
           <figure>
             <div className="relative aspect-[4/3] overflow-hidden rounded-card dark-grade">
@@ -50,31 +57,6 @@ export default function AboutPage() {
             </figcaption>
           </figure>
         </div>
-
-        <dl className="mt-12 grid divide-y divide-sand rounded-card border border-sand bg-card sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-          <div className="px-6 py-5">
-            <dt className="text-sm text-muted">Building in Tehachapi since</dt>
-            <dd className="tnum mt-1 text-2xl font-semibold tracking-tight text-ink">{site.since}</dd>
-          </div>
-          <div className="px-6 py-5">
-            <dt className="text-sm text-muted">California licensed contractor</dt>
-            <dd className="tnum mt-1 text-2xl font-semibold tracking-tight text-ink">{site.license}</dd>
-          </div>
-          <div className="px-6 py-5">
-            <dt className="text-sm text-muted">New-construction projects on record</dt>
-            <dd className="mt-1 text-2xl font-semibold tracking-tight text-ink">
-              <span className="tnum">29</span>{" "}
-              <a
-                href={BUILDZOOM}
-                target="_blank"
-                rel="noreferrer"
-                className="link-sweep text-base text-clay hover:text-clay-hover"
-              >
-                at BuildZoom<span className="sr-only"> (opens in a new tab)</span>
-              </a>
-            </dd>
-          </div>
-        </dl>
 
         <section className="mt-12 rounded-card border border-sand bg-bone p-6 sm:p-8">
           <h2 className="font-display text-2xl font-semibold text-ink">Where we build</h2>
