@@ -16,7 +16,7 @@ const columns: { heading: string; links: [string, string][] }[] = [
   {
     heading: "Homes",
     links: [
-      ["Reserve now", "/floor-plans/sunset-retreat#reserve"],
+      ["Reserve a home", "/floor-plans/sunset-retreat#reserve"],
       ["Floor plans", "/floor-plans"],
       ["Semi-custom homes", "/semi-custom-homes"],
       ["Gallery", "/gallery"],

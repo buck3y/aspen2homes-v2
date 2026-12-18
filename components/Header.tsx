@@ -213,11 +213,6 @@ export default function Header() {
           aria-label="Mobile"
           className="fixed inset-0 z-[45] flex flex-col gap-1 overflow-y-auto bg-paper px-5 pb-8 pt-24 lg:hidden"
         >
-          <div className="mb-3 flex items-center justify-between px-3 sm:hidden">
-            <a href={site.phoneHref} className="text-sm font-semibold text-ink">
-              {site.phone}
-            </a>
-          </div>
           {links.map(([label, href]) => {
             const state = currentState(pathname, href);
             return (
@@ -233,12 +228,21 @@ export default function Header() {
               </Link>
             );
           })}
-          <Link
-            href="/floor-plans/sunset-retreat#reserve"
-            className="mt-4 inline-flex w-full items-center justify-center rounded-full border-2 border-ink px-5 py-2.5 text-base font-semibold text-ink"
-          >
-            Reserve a home
-          </Link>
+          {/* Two clear actions. The Call button only shows where the header phone pill is hidden. */}
+          <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-1">
+            <Link
+              href="/floor-plans/sunset-retreat#reserve"
+              className="inline-flex items-center justify-center rounded-full border-2 border-ink bg-ink px-4 py-2.5 text-base font-semibold text-paper"
+            >
+              Reserve a home
+            </Link>
+            <a
+              href={site.phoneHref}
+              className="inline-flex items-center justify-center rounded-full border-2 border-ink px-4 py-2.5 text-base font-semibold text-ink sm:hidden"
+            >
+              Call us
+            </a>
+          </div>
           <ul className="mt-5 grid grid-cols-2 gap-x-2 border-t border-sand pt-4">
             {moreLinks.map(([label, href]) => {
               const state = currentState(pathname, href);
