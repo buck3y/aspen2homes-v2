@@ -32,7 +32,9 @@ const isVisible = (el: HTMLElement) => el.getClientRects().length > 0;
  */
 function currentState(pathname: string, href: string): "page" | "true" | undefined {
   if (pathname === href) return "page";
-  if (href === "/floor-plans" && pathname.startsWith("/floor-plans/")) return "true";
+  // A plan page keeps Floor plans lit, unless that page is already its own tab (For sale).
+  const ownTab = links.some(([, h]) => h === pathname);
+  if (href === "/floor-plans" && pathname.startsWith("/floor-plans/") && !ownTab) return "true";
   return undefined;
 }
 
@@ -183,7 +185,7 @@ export default function Header() {
           scrolled ? "shadow-[0_10px_30px_-18px_rgba(20,16,10,0.45)]" : ""
         }`}
       >
-        <div className="mx-auto flex max-w-7xl items-center gap-8 px-5 py-3">
+        <div className="mx-auto flex max-w-6xl items-center gap-8 px-5 py-3">
           <Link href="/" className="shrink-0" aria-label="Aspen II Homes, home">
             {/* Only the logo for the active theme is fetched: the hidden one stays lazy. */}
             <Image

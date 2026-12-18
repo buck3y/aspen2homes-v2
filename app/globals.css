@@ -240,6 +240,12 @@ textarea:focus-visible {
   font-size: 0.875rem;
   color: var(--color-ink);
 }
+/* 16px on phones so iOS Safari doesn't zoom the page when a field is focused */
+@media (max-width: 639px) {
+  .field {
+    font-size: 1rem;
+  }
+}
 .field::placeholder {
   color: #88888899;
 }
