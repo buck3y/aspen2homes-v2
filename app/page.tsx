@@ -87,7 +87,7 @@ export default function HomePage() {
           <div aria-hidden className="hero-overlay absolute inset-0" />
           <div
             aria-hidden
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-paper to-transparent"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-paper to-transparent"
           />
           <div className="rise absolute inset-x-0 top-5 z-10 mx-auto flex max-w-6xl justify-start px-5 md:top-6">
             <div className="flex items-center gap-2 rounded-full bg-black/45 px-3.5 py-1.5 backdrop-blur-md min-[380px]:gap-2.5 md:gap-3 md:px-5 md:py-2">
