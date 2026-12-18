@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import { site } from "@/lib/site";
@@ -9,21 +10,13 @@ export const metadata: Metadata = {
 };
 
 const stages: [string, string, string | null][] = [
-  [
-    "Explore",
-    "Look at the current release and the six semi-custom floor plans.",
-    null,
-  ],
+  ["Explore", "Look at the current release and the six semi-custom floor plans.", null],
   [
     "Talk it through",
     "Share your goals, budget, financing situation and timeline. We tell you which path and programs fit.",
     null,
   ],
-  [
-    "Choose",
-    "Pick a first-release home or one of the six semi-custom models.",
-    null,
-  ],
+  ["Choose", "Pick a first-release home or one of the six semi-custom models.", null],
   [
     "Review the details",
     "Go over selections, specifications, pricing and contract terms before you commit.",
@@ -32,13 +25,38 @@ const stages: [string, string, string | null][] = [
   [
     "Build",
     "Construction with milestone updates along the way. Timing depends on the homesite, permits and conditions.",
-    "The California Ranch est. ~3 months; other builds vary",
+    "The California Ranch: about 3 months. Other builds vary.",
   ],
-  [
-    "Move in",
-    "Final walkthrough, closing and warranty handoff.",
-    null,
-  ],
+  ["Move in", "Final walkthrough, closing and warranty handoff.", null],
+];
+
+// Same chip treatment as the hero reel: says what the photo shows.
+const chip =
+  "absolute bottom-3 left-3 rounded-full bg-black/45 px-3 py-1 text-xs font-medium text-[#f5efe2] backdrop-blur-sm";
+
+const paths = [
+  {
+    name: "The California Ranch",
+    meta: "1,715 sq ft · Single-story · Tehachapi",
+    body: "The first homes of the first release. Reserve early and customize your finishes before they are built. Ask about pricing terms.",
+    price: "From $459,000",
+    photo: "/assets/photos/sunset-retreat/01.webp",
+    alt: "The California Ranch, exterior",
+    pictured: null,
+    status: "Now reserving",
+    cta: { href: "/floor-plans/sunset-retreat#reserve", label: "See availability", primary: true },
+  },
+  {
+    name: "Semi-custom: choose your model",
+    meta: "Six layouts · Curated finishes",
+    body: "Pick from our proven model layouts and personalize the details that matter most. A guided path to a brand-new home.",
+    price: "Priced by homesite, finishes and options",
+    photo: "/assets/photos/enchanted-haven/03.webp",
+    alt: "Kitchen in The Post-and-Beam, a home we built",
+    pictured: "Pictured: The Post-and-Beam kitchen",
+    status: null,
+    cta: { href: "/floor-plans", label: "Compare floor plans", primary: false },
+  },
 ];
 
 export default function ProcessPage() {
@@ -46,74 +64,122 @@ export default function ProcessPage() {
     <>
       <PageHero
         title="How it works"
-        blurb="Two ways in, one team. Your exact steps depend on the path you choose; we&rsquo;ll walk you through each one, and we put the terms in writing at every step."
+        blurb="Two ways in, one team. We walk you through every step and put the terms in writing before you commit."
       />
+
       <div className="mx-auto max-w-6xl px-5 py-12 sm:py-16">
-        <div data-reveal className="grid gap-5 sm:grid-cols-2">
-          <div className="flex flex-col rounded-card border border-clay bg-card p-7 ring-1 ring-clay">
-            <p className="label text-clay">Path 01 · Reserve &amp; customize</p>
-            <h2 className="mt-2 font-display text-2xl font-semibold text-ink">
-              The California Ranch
-            </h2>
-            <p className="mt-1 text-sm text-muted">1,715 sq ft · Single-story · Tehachapi</p>
-            <p className="mt-3 text-base leading-7 text-muted">
-              The first homes of the first release. Reserve early and customize your finishes
-              before they are built. Ask about pricing terms.
-            </p>
-            <p className="mt-4 text-lg font-semibold text-ink">From $459,000</p>
-            <div className="mt-auto pt-6">
-              <Link
-                href="/floor-plans/sunset-retreat#reserve"
-                className="btn-primary !rounded-full !px-6 !py-3"
-              >
-                See availability
-              </Link>
-            </div>
-          </div>
-          <div className="flex flex-col rounded-card border border-sand bg-bone p-7">
-            <p className="label text-muted">Path 02 · Semi-custom</p>
-            <h2 className="mt-2 font-display text-2xl font-semibold text-ink">
-              Choose your model
-            </h2>
-            <p className="mt-1 text-sm text-muted">Six layouts · Curated finishes</p>
-            <p className="mt-3 text-base leading-7 text-muted">
-              Pick from our proven model layouts and personalize the details that matter most. A
-              guided path to a brand-new home.
-            </p>
-            <p className="mt-4 text-sm leading-6 text-muted">
-              Pricing for the other models depends on the homesite, finishes and options.
-            </p>
-            <div className="mt-auto pt-6">
-              <Link href="/floor-plans" className="btn-quiet !rounded-full !px-6 !py-3">
-                Compare floor plans
-              </Link>
-            </div>
-          </div>
+        {/* Two ways in: equal cards, so it reads as a choice */}
+        <h2 className="sr-only">Two ways in</h2>
+        <div data-reveal className="grid gap-6 md:grid-cols-2">
+          {paths.map((p) => (
+            <article
+              key={p.name}
+              className="flex flex-col overflow-hidden rounded-card border border-sand bg-card shadow-soft"
+            >
+              <div className="dark-grade relative aspect-[16/10]">
+                <Image
+                  src={p.photo}
+                  alt={p.alt}
+                  fill
+                  sizes="(min-width: 1152px) 560px, (min-width: 768px) 50vw, 100vw"
+                  quality={90}
+                  className="object-cover"
+                />
+                {p.pictured && <span className={chip}>{p.pictured}</span>}
+                {p.status && (
+                  // Same status tag as the plan cards
+                  <span className="absolute left-3 top-3 rounded-full bg-gold px-3 py-1 text-xs font-semibold text-paper">
+                    {p.status}
+                  </span>
+                )}
+              </div>
+              <div className="flex flex-1 flex-col p-6 sm:p-7">
+                <h3 className="font-display text-2xl font-semibold tracking-tight text-ink">{p.name}</h3>
+                <p className="mt-1 text-sm text-muted">{p.meta}</p>
+                <p className="mt-3 text-base leading-7 text-ink/80">{p.body}</p>
+                <div className="mt-auto flex flex-wrap items-center justify-between gap-4 pt-6">
+                  <p className={p.cta.primary ? "text-lg font-semibold text-ink" : "text-sm text-muted"}>
+                    {p.price}
+                  </p>
+                  <Link
+                    href={p.cta.href}
+                    className={`${p.cta.primary ? "btn-primary" : "btn-quiet"} !rounded-full !px-6 !py-3`}
+                  >
+                    {p.cta.label}
+                  </Link>
+                </div>
+              </div>
+            </article>
+          ))}
         </div>
 
-        <div className="mt-14 grid gap-8 border-t border-sand pt-12 lg:grid-cols-[18rem_1fr] lg:gap-12">
-          <h2 className="font-display text-2xl font-semibold tracking-tight text-ink lg:sticky lg:top-24 lg:self-start">
-            Step by step, from first call to keys.
-          </h2>
+        {/* From first call to keys: a timeline beside a finished interior */}
+        <section
+          aria-labelledby="steps-heading"
+          className="mt-16 grid gap-10 border-t border-sand pt-14 lg:grid-cols-[1fr_24rem] lg:gap-16"
+        >
           <div>
-            <ol data-reveal className="divide-y divide-sand border-y border-sand">
+            <h2
+              id="steps-heading"
+              className="font-display text-3xl font-semibold tracking-tight text-ink"
+            >
+              From first call to keys
+            </h2>
+            <ol data-reveal className="mt-8">
               {stages.map(([title, text, note], i) => (
-                <li
-                  key={title}
-                  className="grid gap-1 py-5 sm:grid-cols-[3.5rem_1fr] sm:items-baseline sm:gap-6"
-                >
-                  <span className="tnum font-mono text-sm font-semibold text-clay">
-                    {String(i + 1).padStart(2, "0")}
+                <li key={title} className="relative grid grid-cols-[2.5rem_1fr] gap-x-5 pb-8 last:pb-0">
+                  {/* connector line runs from this marker to the next */}
+                  {i < stages.length - 1 && (
+                    <span aria-hidden className="absolute bottom-0 left-5 top-10 w-px -translate-x-1/2 bg-sand" />
+                  )}
+                  <span
+                    aria-hidden
+                    className="tnum relative flex h-10 w-10 items-center justify-center rounded-full border border-sand bg-card text-sm font-semibold text-clay"
+                  >
+                    {i + 1}
                   </span>
-                  <div>
-                    <h3 className="text-lg font-semibold text-ink">{title}</h3>
-                    <p className="mt-1 max-w-2xl text-base leading-7 text-muted">{text}</p>
-                    {note && <p className="mt-1 text-sm text-muted">{note}</p>}
+                  <div className="pt-1.5">
+                    <h3 className="text-lg font-semibold text-ink">
+                      <span className="sr-only">Step {i + 1}: </span>
+                      {title}
+                    </h3>
+                    <p className="mt-1 max-w-xl text-base leading-7 text-muted">{text}</p>
+                    {note && <p className="mt-2 text-sm font-medium text-ink">{note}</p>}
                   </div>
                 </li>
               ))}
             </ol>
-            <div className="mt-8 flex flex-wrap gap-3">
+          </div>
+
+          <figure className="lg:sticky lg:top-24 lg:self-start">
+            <div className="dark-grade relative aspect-[4/3] overflow-hidden rounded-card lg:aspect-[4/5]">
+              <Image
+                src="/assets/photos/sunset-retreat/04.webp"
+                alt="Kitchen in The California Ranch"
+                fill
+                sizes="(min-width: 1024px) 384px, 100vw"
+                quality={90}
+                className="object-cover"
+              />
+            </div>
+            <figcaption className="mt-2 text-xs leading-5 text-muted">
+              The California Ranch, kitchen.
+            </figcaption>
+          </figure>
+        </section>
+
+        {/* One closing ask, same card as the About page */}
+        <section className="mt-16 rounded-card border border-sand bg-card p-6 sm:p-8">
+          <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+            <div>
+              <h2 className="font-display text-2xl font-semibold tracking-tight text-ink">
+                Start with a conversation
+              </h2>
+              <p className="mt-2 max-w-xl text-base leading-7 text-muted">
+                Questions about lots, models, financing or timelines? We follow up {site.followUp}.
+              </p>
+            </div>
+            <div className="flex shrink-0 flex-wrap gap-3">
               <Link
                 href="/floor-plans/sunset-retreat#reserve"
                 className="btn-primary !rounded-full !px-6 !py-3"
@@ -125,7 +191,7 @@ export default function ProcessPage() {
               </a>
             </div>
           </div>
-        </div>
+        </section>
       </div>
     </>
   );
