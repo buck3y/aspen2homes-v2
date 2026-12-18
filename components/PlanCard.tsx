@@ -42,6 +42,12 @@ export default function PlanCard({ plan }: { plan: Plan }) {
             Now reserving
           </span>
         )}
+        {/* This model's only images so far are artist renderings; say so on the card. */}
+        {plan.slug === "sunrise-view-residence" && (
+          <span className="absolute right-3 top-3 rounded-full bg-ink/70 px-3 py-1 text-xs font-semibold text-paper">
+            Artist rendering
+          </span>
+        )}
       </div>
       <div className="flex flex-1 flex-col p-5">
         <h3 className="whitespace-nowrap font-display text-xl font-semibold text-ink">{plan.name}</h3>

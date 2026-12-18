@@ -152,7 +152,9 @@ export default function HomePage() {
           </h2>
           <div className="mt-12 flex flex-wrap justify-center gap-6">
             {plansSorted
-              .filter((p) => p.photos.length > 0)
+              // The Ranchero's only images are artist renderings (disclosed on its
+              // plan page); it rejoins this strip when real photos exist.
+              .filter((p) => p.photos.length > 0 && p.slug !== "sunrise-view-residence")
               .map((p) => (
                 <Link
                   key={p.slug}

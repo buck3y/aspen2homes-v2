@@ -30,13 +30,22 @@ export default function AboutPage() {
             the phone ourselves.
           </p>
           <p className="mt-8 text-base font-medium text-ink">
-            Building in Tehachapi since {site.since} &middot; {site.license}
+            Building in Tehachapi since {site.since} &middot; {site.license} &middot; 29 new-construction
+            projects on record at{" "}
+            <a
+              href="https://www.buildzoom.com/contractor/aspen-ii-homes-ca"
+              target="_blank"
+              rel="noreferrer"
+              className="link-sweep text-ink"
+            >
+              BuildZoom
+            </a>
           </p>
         </div>
         <div className="relative aspect-[4/3] overflow-hidden rounded-card">
           <Image
-            src="/assets/photos/sunrise-view/01.webp"
-            alt="A finished Aspen II Homes home in Tehachapi"
+            src="/assets/photos/tranquil-oasis/01.webp"
+            alt="A finished Aspen II Homes home"
             fill
             sizes="(min-width: 1024px) 50vw, 100vw"
             className="object-cover"
