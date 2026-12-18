@@ -16,7 +16,7 @@ export default function PlanCard({ plan }: { plan: Plan }) {
   return (
     <Link
       href={planUrl(plan)}
-      className="group overflow-hidden rounded-card bg-card border border-sand transition-shadow hover:shadow-[0_12px_40px_-12px_rgba(16,40,11,0.25)]"
+      className="group flex h-full flex-col overflow-hidden rounded-card bg-card border border-sand transition-shadow hover:shadow-[0_12px_40px_-12px_rgba(16,40,11,0.25)]"
     >
       <div className="relative aspect-[4/3] overflow-hidden bg-sand-2">
         {cover ? (
@@ -43,7 +43,7 @@ export default function PlanCard({ plan }: { plan: Plan }) {
           </span>
         )}
       </div>
-      <div className="p-5">
+      <div className="flex flex-1 flex-col p-5">
         <h3 className="whitespace-nowrap font-display text-xl font-semibold text-ink">{plan.name}</h3>
         {plan.price ? (
           <p className="mt-1 text-sm font-semibold text-clay">From {usd(plan.price)}</p>
@@ -54,7 +54,7 @@ export default function PlanCard({ plan }: { plan: Plan }) {
           {bedroomLabel(plan)}, {plan.baths} baths, {plan.stories === 1 ?"Single-story" :"Two-story"}
         </p>
         <p className="mt-3 text-base leading-7 text-muted">{teaser(plan)}</p>
-        <p className="mt-4 text-base font-semibold text-clay group-hover:text-clay-hover">
+        <p className="mt-auto pt-4 text-base font-semibold text-clay group-hover:text-clay-hover">
           View plan & photos
         </p>
       </div>

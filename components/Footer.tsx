@@ -42,10 +42,7 @@ export default function Footer() {
             <a href={`mailto:${site.email}`} className="hover:text-ink">
               {site.email}
             </a>
-            <br />
-            {site.hours}
           </address>
-          <p className="mt-3 text-sm text-muted">Equal Housing Opportunity.</p>
           <p className="mt-5 text-xs text-muted">
             {site.license}, {site.currentEntity}. Building in Tehachapi since {site.since}
           </p>
@@ -63,10 +60,6 @@ export default function Footer() {
                 ["About", "/about"],
                 ["Our Process", "/our-process"],
                 ["Contact", "/contact"],
-                ["Semi-custom homes", "/semi-custom-homes"],
-                ["Buyer guides", "/guides"],
-                ["Areas", "/areas"],
-                ["Gallery", "/gallery"],
               ] as [string, string][]
             ).map(([label, href]) => (
               <li key={href}>
