@@ -10,6 +10,7 @@ import {
   fromShort,
   offer,
   plansSorted,
+  site,
   sqftRange,
   usd,
 } from"@/lib/site";
@@ -37,6 +38,18 @@ const photoLabels = [
   "Pictured: Sunset Retreat · now reserving",
   "Pictured: The Tranquil Abode · we can build it",
 ];
+
+// The past-homes tiles: real photography only (Sunrise View's images are renderings),
+// led by the two strongest exteriors.
+const BUILT_ORDER = ["the-grand-haven", "tranquil-oasis", "sunset-retreat", "enchanted-haven", "the-tranquil-abode"];
+const builtHomes = plansSorted
+  .filter((p) => p.photos.length > 0 && p.slug !== "sunrise-view-residence")
+  .sort((a, b) => BUILT_ORDER.indexOf(a.slug) - BUILT_ORDER.indexOf(b.slug));
+const BUILT_COVER: Record<string, string> = {
+  "sunset-retreat": "/assets/photos/sunset-retreat/17.webp",
+  "the-tranquil-abode": "/assets/photos/tranquil-abode/01.webp",
+};
+const builtCover = (p: (typeof plansSorted)[number]) => BUILT_COVER[p.slug] ?? p.photos[0];
 
 export default function HomePage() {
   const faqSchema = {
@@ -163,43 +176,40 @@ export default function HomePage() {
       <section className="pb-16">
         <div className="mx-auto max-w-6xl px-5">
           <div className="section-head text-ink">
-              <h2 className="text-3xl font-display font-semibold tracking-tight sm:text-4xl">
-                Homes we&rsquo;ve built
-              </h2>
-            </div>
-          <div data-reveal suppressHydrationWarning className="mt-12 grid grid-cols-2 gap-x-4 gap-y-6 sm:gap-x-6 sm:gap-y-8 lg:grid-cols-5">
-            {plansSorted
-              // Sunrise View Residence's only images are artist renderings (disclosed on its
-              // plan page); it rejoins this strip when real photos exist.
-              .filter((p) => p.photos.length > 0 && p.slug !== "sunrise-view-residence")
-              // Lead the strip with the brightest, most finished lot in the set.
-              .sort((a, b) => Number(b.slug === "tranquil-oasis") - Number(a.slug === "tranquil-oasis"))
-              .map((p) => (
-                <Link
-                  key={p.slug}
-                  href={`/floor-plans/${p.slug}`}
-                  // Five homes: below lg the odd one out sits centered at card width.
-                  className="dark-grade group block max-lg:last:odd:col-span-2 max-lg:last:odd:mx-auto max-lg:last:odd:w-[calc(50%-0.5rem)] sm:max-lg:last:odd:w-[calc(50%-0.75rem)]"
-                >
-                  <Image
-                    src={
-                      p.slug === "sunset-retreat"
-                        ? "/assets/photos/sunset-retreat/17.webp"
-                        : p.folder === "tranquil-abode"
-                          ? "/assets/photos/tranquil-abode/02.webp"
-                          : p.photos[0]
-                    }
-                    alt={p.name}
-                    width={800}
-                    height={600}
-                    sizes="(min-width: 1024px) 216px, 50vw"
-                    className="aspect-[4/3] w-full rounded-card object-cover"
-                  />
-                  <p className="mt-2 text-sm font-medium text-ink group-hover:text-clay">
-                    {p.name}
-                  </p>
-                </Link>
-              ))}
+            <h2 className="text-3xl font-display font-semibold tracking-tight sm:text-4xl">
+              Homes we&rsquo;ve built
+            </h2>
+          </div>
+          {/* Big photo tiles, the name set on the photo: two wide on top, three below */}
+          <div data-reveal suppressHydrationWarning className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-6">
+            {builtHomes.map((p, i) => (
+              <Link
+                key={p.slug}
+                href={`/floor-plans/${p.slug}`}
+                className={`dark-grade group relative block overflow-hidden rounded-card ${
+                  i < 2
+                    ? "col-span-2 aspect-[3/2] lg:col-span-3"
+                    : i === 4
+                      ? "col-span-2 aspect-[3/2] lg:aspect-[4/3]"
+                      : "aspect-[4/3] lg:col-span-2"
+                }`}
+              >
+                <Image
+                  src={builtCover(p)}
+                  alt={p.name}
+                  fill
+                  sizes={i < 2 ? "(min-width: 1152px) 560px, 100vw" : "(min-width: 1152px) 370px, 50vw"}
+                  quality={90}
+                  className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                />
+                <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent" />
+                <span className={`absolute inset-x-0 bottom-0 p-4 font-display font-semibold tracking-tight text-[#f5efe2] sm:p-5 sm:text-2xl ${
+                    i === 2 || i === 3 ? "text-base" : "text-xl"
+                  }`}>
+                  {p.name}
+                </span>
+              </Link>
+            ))}
           </div>
           <p className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-center">
             <Link href="/gallery" className="link-sweep text-sm text-ink">
@@ -226,7 +236,37 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-      {/* Model collection */}
+      {/* Closing: one full-bleed photo and the one ask */}
+      <section className="dark-grade relative isolate overflow-hidden">
+        <Image
+          src="/assets/photos/grand-haven/01.webp"
+          alt=""
+          fill
+          sizes="100vw"
+          quality={90}
+          className="-z-10 object-cover"
+        />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-black/50" />
+        <div className="mx-auto flex max-w-6xl flex-col items-center px-5 py-24 text-center md:py-36">
+          <h2 className="max-w-2xl font-display text-4xl font-semibold tracking-tight text-[#f5efe2] md:text-6xl">
+            Sunset Retreat is now reserving
+          </h2>
+          <p className="mt-4 text-base text-[#f5efe2]/85 md:text-lg">
+            From {usd(offer.from)} in {offer.city}.
+          </p>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <Link href="/floor-plans/sunset-retreat#reserve" className="btn-on-photo !rounded-full !px-6 !py-3">
+              Reserve a home
+            </Link>
+            <a href={site.phoneHref} className="rounded-full border border-[#f5efe2]/50 px-6 py-3 text-sm font-semibold text-[#f5efe2] transition-colors hover:border-[#f5efe2]">
+              Call {site.phone}
+            </a>
+          </div>
+        </div>
+        <span className="absolute bottom-4 right-5 rounded-full bg-black/45 px-3.5 py-1.5 text-xs font-medium text-[#f5efe2] backdrop-blur-sm">
+          Pictured: The Grand Haven &middot; we can build it
+        </span>
+      </section>
     </>
   );
 }
