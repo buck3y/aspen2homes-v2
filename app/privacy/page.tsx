@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import PageHero from "@/components/PageHero";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -8,11 +9,10 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <div className="mx-auto max-w-3xl px-5 py-16">
-      <h1 className="font-display text-4xl font-semibold text-ink">Privacy Policy</h1>
-      <p className="mt-3 text-sm text-muted">Last updated: December 2026</p>
-
-      <div className="prose-sm mt-8 space-y-6 text-sm leading-7 text-muted [&_h2]:font-display [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-ink">
+    <>
+      <PageHero title="Privacy Policy" blurb="Last updated: December 2026" />
+      <div className="mx-auto max-w-6xl px-5 py-12 sm:py-16">
+        <div className="max-w-[42rem] space-y-10 text-base leading-7 text-ink/80 [&_h2]:mb-3 [&_h2]:font-display [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-ink [&_a]:text-clay [&_a:hover]:text-clay-hover">
         <section>
           <h2>What we collect</h2>
           <p>
@@ -98,7 +98,8 @@ export default function PrivacyPage() {
             or write to {site.address}.
           </p>
         </section>
+        </div>
       </div>
-    </div>
+    </>
   );
 }
