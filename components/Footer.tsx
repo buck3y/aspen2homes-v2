@@ -44,7 +44,7 @@ export default function Footer() {
             </a>
           </address>
           <p className="mt-5 text-xs text-muted">
-            {site.license}, {site.currentEntity}. Building in Tehachapi since {site.since}
+            {site.license} &middot; {site.currentEntity} &middot; Building in Tehachapi since {site.since}
           </p>
         </div>
 
@@ -103,7 +103,7 @@ export default function Footer() {
           <p>{disclaimer}</p>
           <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1">
             <span>
-              © <Year /> {site.currentEntity}. All rights reserved.
+              © <Year /> {site.currentEntity} All rights reserved.
             </span>
             <Link href="/privacy" className="underline hover:text-ink">
               Privacy

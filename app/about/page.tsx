@@ -17,13 +17,13 @@ export default function AboutPage() {
       <div className="mx-auto max-w-6xl px-5 py-16">
       <div className="grid gap-10 lg:grid-cols-2 lg:items-start">
         <div>
-          <p className="mt-5 text-base leading-7 text-muted">
+          <p className="mt-5 text-base leading-7 text-ink/80">
             Aspen II Homes is a local new home builder based in Tehachapi. The same owners have
             been building homes there since {site.since}, first as {site.originalEntity} and,
-            since {site.incorporated}, as {site.currentEntity}. California licensed contractor,{" "}
-            {site.license}.
+            since {site.incorporated}, as {site.currentEntity}, a California licensed
+            contractor, {site.license}.
           </p>
-          <p className="mt-4 text-base leading-7 text-muted">
+          <p className="mt-4 text-base leading-7 text-ink/80">
             We know the building regulations, suppliers and subcontractors in the areas we serve.
             That local knowledge is why we can give you realistic timelines, and why we answer
             the phone ourselves.
