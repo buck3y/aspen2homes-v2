@@ -1,18 +1,25 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { googleReviewsUrl, testimonials } from "@/lib/site";
+
+const REDUCED = "(prefers-reduced-motion: reduce)";
+const subscribeReduced = (cb: () => void) => {
+  const mq = window.matchMedia(REDUCED);
+  mq.addEventListener("change", cb);
+  return () => mq.removeEventListener("change", cb);
+};
 
 /** Fading testimonial carousel. Auto-advances unless the visitor is hovering,
  *  focused inside, or asks for reduced motion; dots always work manually. */
 export default function TestimonialRotator() {
   const [idx, setIdx] = useState(0);
   const [paused, setPaused] = useState(false);
-  const [reduced, setReduced] = useState(false);
-
-  useEffect(() => {
-    setReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  }, []);
+  const reduced = useSyncExternalStore(
+    subscribeReduced,
+    () => window.matchMedia(REDUCED).matches,
+    () => false,
+  );
 
   // Dwell scales with the quote: a brisk read plus a beat, so short ones
   // move on fast and the long BuildZoom one gets an extra moment.
@@ -25,20 +32,25 @@ export default function TestimonialRotator() {
 
   return (
     <div
-      className="mx-auto mt-8 max-w-3xl"
+      role="group"
+      aria-roledescription="carousel"
+      aria-label="Customer reviews"
+      className="mx-auto mt-8 max-w-4xl px-5"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
-      <figure className="rounded-2xl border border-sand bg-bone px-8 py-10 text-center sm:px-12">
-        <div className="grid">
+      <figure className="rounded-card border border-sand bg-card px-6 pb-4 pt-8 text-center sm:px-12 sm:pt-10">
+        {/* All quotes share one grid cell, so the card is as tall as the
+            longest quote and never jumps; shorter ones center in that space. */}
+        <div className="grid" aria-live={paused || reduced ? "polite" : "off"}>
           {testimonials.map((s, i) => (
             <div
               key={s.name}
-              aria-hidden={i !== idx}
-              className={`col-start-1 row-start-1 transition-opacity duration-700 ${
-                i === idx ? "opacity-100" : "pointer-events-none opacity-0"
+              inert={i !== idx}
+              className={`col-start-1 row-start-1 self-center transition-opacity duration-700 ${
+                i === idx ? "opacity-100" : "opacity-0"
               }`}
             >
               <span
@@ -48,8 +60,8 @@ export default function TestimonialRotator() {
               >
                 &#9733;&#9733;&#9733;&#9733;&#9733;
               </span>
-              <blockquote className="mt-4 text-lg leading-8 text-ink">&ldquo;{s.quote}&rdquo;</blockquote>
-              <figcaption className="mt-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm text-muted">
+              <blockquote className="mt-3 text-base leading-7 text-ink sm:mt-4 sm:text-lg sm:leading-8">&ldquo;{s.quote}&rdquo;</blockquote>
+              <figcaption className="mt-5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm text-muted">
                 <span className="font-semibold text-ink">{s.name}</span>
                 <a href={s.href} target="_blank" rel="noreferrer" className="link-sweep text-ink">
                   {s.source} &#8599;
@@ -58,24 +70,28 @@ export default function TestimonialRotator() {
             </div>
           ))}
         </div>
+
+        <div className="mt-4 flex items-center justify-center">
+          {testimonials.map((s, i) => (
+            <button
+              key={s.name}
+              type="button"
+              aria-label={`Show review from ${s.name}`}
+              aria-current={i === idx ? "true" : undefined}
+              onClick={() => setIdx(i)}
+              className="group/dot flex h-8 items-center px-1 rounded-full"
+            >
+              <span
+                className={`block h-2 rounded-full transition-all ${
+                  i === idx ? "w-6 bg-clay" : "w-2 bg-sand group-hover/dot:bg-muted"
+                }`}
+              />
+            </button>
+          ))}
+        </div>
       </figure>
 
-      <div className="mt-4 flex items-center justify-center gap-2">
-        {testimonials.map((s, i) => (
-          <button
-            key={s.name}
-            type="button"
-            aria-label={`Show review from ${s.name}`}
-            aria-current={i === idx}
-            onClick={() => setIdx(i)}
-            className={`h-2 rounded-full transition-all ${
-              i === idx ? "w-6 bg-clay" : "w-2 bg-sand hover:bg-muted"
-            }`}
-          />
-        ))}
-      </div>
-
-      <p className="mt-3 text-center text-xs text-muted">
+      <p className="mt-4 text-center text-xs text-muted">
         5.0 on Google from 7 reviews &middot;{" "}
         <a href={googleReviewsUrl} target="_blank" rel="noreferrer" className="link-sweep text-ink">
           Read them all on Google
