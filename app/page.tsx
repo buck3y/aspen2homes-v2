@@ -40,8 +40,8 @@ const heroPlan = plans.find((p) => p.slug === "sunset-retreat")!;
 // The hero shows only the strongest shots: rear with the hills, the side
 // elevation under open sky, the kitchen. All 17 stay on the plan page.
 const photos = [
-  "/assets/photos/sunset-retreat/17.webp",
   "/assets/photos/sunset-retreat/02.webp",
+  "/assets/photos/sunset-retreat/17.webp",
   "/assets/photos/sunset-retreat/04.webp",
 ];
 
@@ -170,6 +170,8 @@ export default function HomePage() {
               // The Ranchero's only images are artist renderings (disclosed on its
               // plan page); it rejoins this strip when real photos exist.
               .filter((p) => p.photos.length > 0 && p.slug !== "sunrise-view-residence")
+              // Lead the strip with the brightest, most finished lot in the set.
+              .sort((a, b) => Number(b.slug === "tranquil-oasis") - Number(a.slug === "tranquil-oasis"))
               .map((p) => (
                 <Link
                   key={p.slug}
