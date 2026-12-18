@@ -45,7 +45,7 @@ export default function HeroSlideshow({ photos, labels, children, wrapperClassNa
           // Photo chip: sits in the bottom-right corner of the picture, above
           // the cream fade and apart from the offer copy, so it reads as
           // describing the photo only.
-          <span className="absolute bottom-24 right-5 z-20 rounded-full bg-black/45 px-3.5 py-1.5 text-xs font-medium text-[#f5efe2] backdrop-blur-sm md:right-[max(1.25rem,calc((100%-80rem)/2+1.25rem))]">
+          <span className="absolute bottom-24 right-5 z-20 rounded-full bg-black/45 px-3.5 py-1.5 text-xs font-medium text-[#f5efe2] backdrop-blur-sm md:right-[max(1.25rem,calc((100%-72rem)/2+1.25rem))]">
             {labels[idx]}
           </span>
         ) : null}
