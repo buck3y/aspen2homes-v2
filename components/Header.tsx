@@ -355,7 +355,7 @@ export default function Header() {
           aria-label="Mobile"
           className="fixed inset-0 z-[45] flex flex-col gap-1 overflow-y-auto bg-paper px-5 pb-8 pt-24 lg:hidden"
         >
-          <div className="mb-3 flex items-center justify-between px-3">
+          <div className="mb-3 flex items-center justify-between px-3 sm:hidden">
             <a href={site.phoneHref} className="text-sm font-semibold text-ink">
               {site.phone}
             </a>
