@@ -167,7 +167,7 @@ export default function HomePage() {
                 Homes we&rsquo;ve built
               </h2>
             </div>
-          <div data-reveal suppressHydrationWarning className="mt-12 grid grid-cols-2 gap-x-4 gap-y-6 sm:gap-x-6 sm:gap-y-8 lg:grid-cols-4">
+          <div data-reveal suppressHydrationWarning className="mt-12 grid grid-cols-2 gap-x-4 gap-y-6 sm:gap-x-6 sm:gap-y-8 lg:grid-cols-5">
             {plansSorted
               // Sunrise View Residence's only images are artist renderings (disclosed on its
               // plan page); it rejoins this strip when real photos exist.
@@ -178,7 +178,8 @@ export default function HomePage() {
                 <Link
                   key={p.slug}
                   href={`/floor-plans/${p.slug}`}
-                  className="dark-grade group block"
+                  // Five homes: below lg the odd one out sits centered at card width.
+                  className="dark-grade group block max-lg:last:odd:col-span-2 max-lg:last:odd:mx-auto max-lg:last:odd:w-[calc(50%-0.5rem)] sm:max-lg:last:odd:w-[calc(50%-0.75rem)]"
                 >
                   <Image
                     src={
@@ -191,7 +192,7 @@ export default function HomePage() {
                     alt={p.name}
                     width={800}
                     height={600}
-                    sizes="(min-width: 1024px) 270px, 50vw"
+                    sizes="(min-width: 1024px) 216px, 50vw"
                     className="aspect-[4/3] w-full rounded-card object-cover"
                   />
                   <p className="mt-2 text-sm font-medium text-ink group-hover:text-clay">

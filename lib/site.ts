@@ -288,8 +288,7 @@ export const plans: Plan[] = [
       "4 bedrooms",
       "Covered patio",
     ],
-    // No photography supplied yet; blueprint only.
-    photos: [],
+    photos: shots("grand-haven", 18),
     blueprint: "/assets/blueprints/grand-haven.webp",
   },
 ];
