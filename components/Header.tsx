@@ -155,7 +155,7 @@ export default function Header() {
             <a
               href={site.phoneHref}
               aria-label={`Call us at ${site.phone}`}
-              className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border-2 border-ink px-5 py-2.5 text-base font-semibold text-ink transition-colors hover:bg-ink hover:text-paper"
+              className="inline-flex items-center gap-2 whitespace-nowrap rounded-full px-4 py-2.5 text-base font-semibold text-ink transition-colors hover:text-clay"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden className="shrink-0">
                 <path
@@ -170,7 +170,7 @@ export default function Header() {
             </a>
             <Link
               href="/floor-plans/sunset-retreat#reserve"
-              className="hidden items-center whitespace-nowrap rounded-full border-2 border-ink px-5 py-2.5 text-base font-semibold text-ink transition-colors hover:bg-ink hover:text-paper lg:inline-flex"
+              className="hidden items-center whitespace-nowrap rounded-full border-2 border-ink bg-ink px-5 py-2.5 text-base font-semibold text-paper transition-opacity hover:opacity-85 lg:inline-flex"
             >
               Reserve a home
             </Link>
