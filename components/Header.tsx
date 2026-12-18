@@ -2,56 +2,45 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import type { KeyboardEvent as ReactKeyboardEvent } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { site } from "@/lib/site";
 
 const links: [string, string][] = [
-  ["For sale", "/floor-plans/sunset-retreat"],
   ["Floor plans", "/floor-plans"],
-  ["About", "/about"],
-  ["Areas we serve", "/areas"],
-];
-
-// Click/keyboard/hover menu on desktop, flat list in the mobile drawer.
-const resourceLinks: [string, string][] = [
   ["How it works", "/our-process"],
   ["Financing", "/financing"],
-  ["Buyer guides", "/guides"],
-  ["Gallery", "/gallery"],
+  ["About", "/about"],
 ];
-const resourcePrefixes = resourceLinks.map(([, href]) => href);
+
+// Quieter second tier, in the mobile drawer only.
+const moreLinks: [string, string][] = [
+  ["Gallery", "/gallery"],
+  ["Buyer guides", "/guides"],
+  ["Areas we serve", "/areas"],
+  ["Contact", "/contact"],
+];
 
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 const isVisible = (el: HTMLElement) => el.getClientRects().length > 0;
 
 /**
  * "page" on the exact route, "true" when the visitor is somewhere inside it
- * (a plan page keeps Floor plans lit; the for-sale home is its own tab).
+ * (every plan page keeps Floor plans lit).
  */
 function currentState(pathname: string, href: string): "page" | "true" | undefined {
   if (pathname === href) return "page";
-  // A plan page keeps Floor plans lit, unless that page is already its own tab (For sale).
-  const ownTab = links.some(([, h]) => h === pathname);
-  if (href === "/floor-plans" && pathname.startsWith("/floor-plans/") && !ownTab) return "true";
-  return undefined;
+  return pathname.startsWith(`${href}/`) ? "true" : undefined;
 }
 
 export default function Header() {
   const [open, setOpen] = useState(false);
-  const [resOpen, setResOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
 
   const headerRef = useRef<HTMLElement>(null);
   const drawerRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
-  const resRef = useRef<HTMLDivElement>(null);
-  const resButtonRef = useRef<HTMLButtonElement>(null);
-  const resListRef = useRef<HTMLUListElement>(null);
-  const hoverTimer = useRef<number | undefined>(undefined);
-  const focusFirst = useRef(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -105,77 +94,12 @@ export default function Header() {
     };
   }, [open]);
 
-  // Close both menus when the route changes (state adjusted during render).
+  // Close the drawer when the route changes (state adjusted during render).
   const [seenPath, setSeenPath] = useState(pathname);
   if (seenPath !== pathname) {
     setSeenPath(pathname);
     setOpen(false);
-    setResOpen(false);
   }
-
-  // Resources menu: click outside closes; ArrowDown from the button lands on
-  // the first link once the menu is visible.
-  useEffect(() => {
-    if (!resOpen) return;
-    if (focusFirst.current) {
-      focusFirst.current = false;
-      resListRef.current?.querySelector<HTMLElement>("a")?.focus();
-    }
-    const onDown = (e: PointerEvent) => {
-      if (!resRef.current?.contains(e.target as Node)) setResOpen(false);
-    };
-    document.addEventListener("pointerdown", onDown);
-    return () => document.removeEventListener("pointerdown", onDown);
-  }, [resOpen]);
-
-  useEffect(() => () => window.clearTimeout(hoverTimer.current), []);
-
-  // Hover intent: a short delay in, a longer one out, so crossing the gap
-  // between the button and the panel never flickers it. Mouse only; touch
-  // and pen go through the click toggle.
-  const hover = (next: boolean) => (e: React.PointerEvent) => {
-    if (e.pointerType !== "mouse") return;
-    window.clearTimeout(hoverTimer.current);
-    hoverTimer.current = window.setTimeout(() => setResOpen(next), next ? 80 : 220);
-  };
-
-  const onResKeyDown = (e: ReactKeyboardEvent<HTMLDivElement>) => {
-    if (e.key === "Escape" && resOpen) {
-      e.stopPropagation();
-      setResOpen(false);
-      resButtonRef.current?.focus();
-    }
-  };
-
-  const onButtonKeyDown = (e: ReactKeyboardEvent<HTMLButtonElement>) => {
-    if (e.key === "ArrowDown") {
-      e.preventDefault();
-      if (resOpen) resListRef.current?.querySelector<HTMLElement>("a")?.focus();
-      else {
-        focusFirst.current = true;
-        setResOpen(true);
-      }
-    }
-  };
-
-  const onListKeyDown = (e: ReactKeyboardEvent<HTMLUListElement>) => {
-    const items = Array.from(e.currentTarget.querySelectorAll<HTMLElement>("a"));
-    const i = items.indexOf(document.activeElement as HTMLElement);
-    const move = (to: number) => {
-      e.preventDefault();
-      items[(to + items.length) % items.length]?.focus();
-    };
-    if (e.key === "ArrowDown") move(i + 1);
-    else if (e.key === "ArrowUp") move(i - 1);
-    else if (e.key === "Home") move(0);
-    else if (e.key === "End") move(items.length - 1);
-  };
-
-  const onResBlur = (e: React.FocusEvent) => {
-    if (!resRef.current?.contains(e.relatedTarget as Node | null)) setResOpen(false);
-  };
-
-  const resourcesActive = resourcePrefixes.some((p) => pathname.startsWith(p));
 
   return (
     <>
@@ -225,74 +149,6 @@ export default function Header() {
                 </Link>
               );
             })}
-            <div
-              ref={resRef}
-              className="relative"
-              onPointerEnter={hover(true)}
-              onPointerLeave={hover(false)}
-              onKeyDown={onResKeyDown}
-              onBlur={onResBlur}
-            >
-              <button
-                ref={resButtonRef}
-                type="button"
-                aria-expanded={resOpen}
-                aria-controls="resources-menu"
-                onClick={() => {
-                  window.clearTimeout(hoverTimer.current);
-                  setResOpen((v) => !v);
-                }}
-                onKeyDown={onButtonKeyDown}
-                className={`inline-flex items-center gap-1.5 text-base transition-colors ${
-                  resourcesActive
-                    ? "font-semibold text-clay"
-                    : resOpen
-                      ? "font-medium text-ink"
-                      : "font-medium text-muted hover:text-ink"
-                }`}
-              >
-                Resources
-                <svg
-                  width="12"
-                  height="12"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  aria-hidden
-                  className={`mt-0.5 transition-transform duration-200 ${resOpen ? "rotate-180" : ""}`}
-                >
-                  <path d="M6 9l6 6 6-6" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </button>
-              <div
-                id="resources-menu"
-                className={`absolute left-0 top-full pt-3 transition-[opacity,transform] duration-200 ${
-                  resOpen ? "visible translate-y-0 opacity-100" : "invisible translate-y-1 opacity-0"
-                }`}
-              >
-                <ul
-                  ref={resListRef}
-                  onKeyDown={onListKeyDown}
-                  className="min-w-48 rounded-card border border-sand bg-card py-2 shadow-[0_12px_40px_-12px_rgba(16,40,11,0.25)]"
-                >
-                  {resourceLinks.map(([label, href]) => {
-                    const state = currentState(pathname, href) ?? (pathname.startsWith(`${href}/`) ? "true" : undefined);
-                    return (
-                      <li key={href}>
-                        <Link
-                          href={href}
-                          aria-current={state}
-                          className={`block px-4 py-2.5 text-base ${
-                            state ? "font-semibold text-clay" : "text-muted hover:bg-sand-2 hover:text-ink"
-                          }`}
-                        >
-                          {label}
-                        </Link>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-            </div>
           </nav>
 
           <div className="ml-auto hidden items-center gap-2 sm:flex">
@@ -314,7 +170,7 @@ export default function Header() {
             </a>
             <Link
               href="/floor-plans/sunset-retreat#reserve"
-              className="hidden items-center whitespace-nowrap rounded-full border-2 border-ink px-5 py-2.5 text-base font-semibold text-ink transition-colors hover:bg-ink hover:text-paper xl:inline-flex"
+              className="hidden items-center whitespace-nowrap rounded-full border-2 border-ink px-5 py-2.5 text-base font-semibold text-ink transition-colors hover:bg-ink hover:text-paper lg:inline-flex"
             >
               Reserve a home
             </Link>
@@ -377,28 +233,30 @@ export default function Header() {
               </Link>
             );
           })}
-          <p className="mb-1 mt-3 px-3 text-xs font-semibold uppercase tracking-wide text-muted">Resources</p>
-          {resourceLinks.map(([label, href]) => {
-            const state = currentState(pathname, href) ?? (pathname.startsWith(`${href}/`) ? "true" : undefined);
-            return (
-              <Link
-                key={href}
-                href={href}
-                aria-current={state}
-                className={`rounded-md px-3 py-3 text-lg hover:bg-sand-2 ${
-                  state ? "font-semibold text-clay" : "font-medium text-ink"
-                }`}
-              >
-                {label}
-              </Link>
-            );
-          })}
           <Link
             href="/floor-plans/sunset-retreat#reserve"
             className="mt-4 inline-flex w-full items-center justify-center rounded-full border-2 border-ink px-5 py-2.5 text-base font-semibold text-ink"
           >
             Reserve a home
           </Link>
+          <ul className="mt-5 grid grid-cols-2 gap-x-2 border-t border-sand pt-4">
+            {moreLinks.map(([label, href]) => {
+              const state = currentState(pathname, href);
+              return (
+                <li key={href}>
+                  <Link
+                    href={href}
+                    aria-current={state}
+                    className={`block rounded-md px-3 py-2.5 text-base hover:bg-sand-2 ${
+                      state ? "font-semibold text-clay" : "font-medium text-muted hover:text-ink"
+                    }`}
+                  >
+                    {label}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
           <p className="mt-4 px-3 text-xs text-muted">
             {site.address}. {site.hours}
           </p>

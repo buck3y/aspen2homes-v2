@@ -12,11 +12,39 @@ const FIND_ICONS: Record<string, string> = {
 // Hover: ink color plus an underline, so the change is not color alone.
 const linkHover = "transition-colors hover:text-ink hover:underline hover:underline-offset-4";
 
+const columns: { heading: string; links: [string, string][] }[] = [
+  {
+    heading: "Homes",
+    links: [
+      ["Reserve now", "/floor-plans/sunset-retreat#reserve"],
+      ["Floor plans", "/floor-plans"],
+      ["Semi-custom homes", "/semi-custom-homes"],
+      ["Gallery", "/gallery"],
+    ],
+  },
+  {
+    heading: "Buying",
+    links: [
+      ["How it works", "/our-process"],
+      ["Financing", "/financing"],
+      ["Buyer guides", "/guides"],
+    ],
+  },
+  {
+    heading: "Company",
+    links: [
+      ["About", "/about"],
+      ["Areas we serve", "/areas"],
+      ["Contact", "/contact"],
+    ],
+  },
+];
+
 export default function Footer() {
   return (
     <footer className="mt-24 border-t border-sand bg-bone">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
-        <div>
+      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-10 px-5 py-14 md:grid-cols-4 lg:grid-cols-[1.6fr_1fr_1fr_1fr_1fr]">
+        <div className="col-span-2 md:col-span-4 lg:col-span-1">
           <Image
             src="/assets/logo-full-clean.png"
             alt="Aspen II Homes"
@@ -48,39 +76,31 @@ export default function Footer() {
               {site.email}
             </a>
           </address>
+          <p className="label mt-6 text-ink">Service area</p>
+          <p className="mt-3 text-sm leading-6 text-muted">{serviceAreaNames.join(", ")}</p>
           <p className="mt-5 text-xs text-muted">
             {site.license} &middot; {site.currentEntity} &middot; Building in Tehachapi since {site.since}
           </p>
         </div>
 
-        <nav aria-label="Footer">
-          <p className="label text-ink">Explore</p>
-          <ul className="mt-4 space-y-2.5 text-base">
-            {(
-              [
-                ["Home", "/"],
-                ["Floor plans", "/floor-plans"],
-                ["For sale", "/floor-plans/sunset-retreat"],
-                ["Financing", "/financing"],
-                ["About", "/about"],
-                ["How it works", "/our-process"],
-                ["Contact", "/contact"],
-              ] as [string, string][]
-            ).map(([label, href]) => (
-              <li key={href}>
-                <Link href={href} className={`text-muted ${linkHover}`}>
-                  {label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        {columns.map(({ heading, links }) => (
+          <nav key={heading} aria-label={`Footer, ${heading}`}>
+            <p className="label text-ink">{heading}</p>
+            <ul className="mt-4 space-y-2.5 text-base">
+              {links.map(([label, href]) => (
+                <li key={href}>
+                  <Link href={href} className={`text-muted ${linkHover}`}>
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))}
 
         <div>
-          <p className="label text-ink">Service area</p>
-          <p className="mt-4 text-sm leading-6 text-muted">{serviceAreaNames.join(", ")}</p>
-          <p className="label mt-6 text-ink">Find us on</p>
-          <ul className="mt-3 space-y-2.5 text-sm">
+          <p className="label text-ink">Find us on</p>
+          <ul className="mt-4 space-y-2.5 text-sm">
             {profiles.map(([name, url]) => (
               <li key={name}>
                 <a
