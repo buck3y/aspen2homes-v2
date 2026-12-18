@@ -32,7 +32,7 @@ export const offer = {
   city: "Tehachapi, CA",
   from: 459000,
   sqft: 1715,
-  moveIn: "~3 months",
+  moveIn: "3 months",
   downPayment: "0%",
   earlyCredit: 15000,
   release: [

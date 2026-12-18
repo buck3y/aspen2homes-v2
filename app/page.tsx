@@ -6,13 +6,10 @@ import PlanCard from"@/components/PlanCard";
 import Faq from"@/components/Faq";
 import TestimonialRotator from "@/components/TestimonialRotator";
 import {
-  cardKitchenPhoto,
   faq,
   fromShort,
   offer,
-  plans,
   plansSorted,
-  site,
   sqftRange,
   usd,
 } from"@/lib/site";
@@ -22,21 +19,6 @@ export const metadata: Metadata = {
   description: `The California Ranch homes in Tehachapi from ${usd(offer.from)}. Six models, ${sqftRange()} sq ft. 0% down options for eligible first-time buyers. Terms apply.`,
 };
 
-const advantage: [string, string, string][] = [
-  ["Financing Advantage","0% Down","Own your brand-new home with zero down payment through qualifying financing programs. We also partner with FHA, VA, and conventional lenders.",
-  ],
-  ["Limited Phase Incentive",
-    `Up to ${usd(offer.earlyCredit)}`,
-    `Reserve early in the phase and apply up to ${usd(offer.earlyCredit)} directly toward floor plan personalization, interior selections, or financing rate buydowns.`,
-  ],
-  ["Architectural Freedom","6 Models",
-    `${sqftRange()} sq ft single- and two-story plans. Every model has a floor plan blueprint, and you choose your finishes.`,
-  ],
-  ["Local Tehachapi Heritage","Since 1994","Building homes in Tehachapi since 1994, first as Aspen Homes, Inc. and, since 2015, as Aspen II Homes, Inc. California licensed contractor, CSLB #1004058.",
-  ],
-];
-
-const heroPlan = plans.find((p) => p.slug === "sunset-retreat")!;
 // The hero shows only the strongest shots: rear with the hills, the side
 // elevation under open sky, the kitchen. All 17 stay on the plan page.
 const photos = [
@@ -49,16 +31,14 @@ const photos = [
 // Every slide names the home it shows and its status, so a portfolio reel
 // under one offer never implies a photo is the one being reserved.
 const photoLabels = [
-  "The Rambler · we can build it",
-  "The California Ranch · now reserving",
-  "The Post-and-Beam · built in the past",
-  "The California Ranch · now reserving",
-  "The Two-Story · we can build it",
+  "Pictured: The Rambler · we can build it",
+  "Pictured: The California Ranch · now reserving",
+  "Pictured: The Post-and-Beam · built in the past",
+  "Pictured: The California Ranch · now reserving",
+  "Pictured: The Two-Story · we can build it",
 ];
 
 export default function HomePage() {
-  const firstRelease = plans.filter((p) => p.firstRelease);
-
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -117,8 +97,8 @@ export default function HomePage() {
               </span>
             </div>
           </div>
-          <div className="relative mx-auto flex min-h-[64vh] max-w-7xl flex-col justify-center px-5 pb-12 pt-24 md:min-h-[78vh] md:pb-20 md:pt-20">
-            <div className="max-w-2xl">
+          <div className="relative mx-auto flex min-h-[64vh] max-w-7xl flex-col px-5 pb-14 pt-24 md:min-h-[78vh] md:pb-16 md:pt-20">
+            <div className="my-auto max-w-2xl">
               <h1 className="rise rise-1 max-w-2xl font-display text-5xl xl:text-8xl xl:tracking-[-0.03em] font-semibold leading-[0.98] tracking-tight text-[#f5efe2] md:text-7xl">
                 Reserve your home now
               </h1>
@@ -132,11 +112,16 @@ export default function HomePage() {
                 </Link>
               </div>
               <p className="rise rise-3 tnum mt-8 text-sm font-medium text-[#f5efe2]/80 md:mt-10 md:text-base">
-                <span className="font-semibold text-[#f5efe2]">From {usd(offer.from)}</span>{" "}
-                &middot; 1,715 sq ft &middot; 3 bedrooms (4-bed option) &middot; 2 baths
+                <span className="block font-semibold text-[#f5efe2] sm:inline">From {usd(offer.from)}</span>
+                <span className="hidden sm:inline"> &middot; </span>
+                <span className="whitespace-nowrap">1,715 sq ft</span> &middot;{" "}
+                <span className="whitespace-nowrap">3 bedrooms (4-bed option)</span> &middot;{" "}
+                <span className="whitespace-nowrap">2 baths</span>
               </p>
+            </div>
+            <div className="rise rise-3 mt-8">
               {bzBadge(
-                "mt-6 inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1 rounded-full bg-black/45 px-4 py-2 backdrop-blur-md md:absolute md:bottom-10 md:left-1/2 md:mt-0 md:-translate-x-1/2 md:gap-x-4 md:gap-y-2 md:px-5 md:py-2.5",
+                "inline-flex flex-wrap items-center gap-x-3 gap-y-1 rounded-full bg-black/45 px-4 py-2 backdrop-blur-md md:gap-x-4 md:px-5 md:py-2.5",
               )}
             </div>
           </div>
@@ -157,7 +142,7 @@ export default function HomePage() {
               <PlanCard key={p.slug} plan={p} />
             ))}
           </div>
-          <p className="mt-4 flex flex-wrap items-center justify-center gap-x-6 text-center">
+          <p className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-center">
             <Link href="/floor-plans" className="link-sweep text-sm text-ink">
               See all six plans
             </Link>
@@ -168,7 +153,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="pb-4">
+      <section className="pb-16">
         <div className="mx-auto max-w-6xl px-5">
           <div className="section-head text-ink">
               <span className="text-sm font-semibold text-clay">02</span>
@@ -176,7 +161,7 @@ export default function HomePage() {
                 Floor plans we&rsquo;ve done in the past
               </h2>
             </div>
-          <div data-reveal className="mt-12 flex flex-wrap justify-center gap-6">
+          <div data-reveal suppressHydrationWarning className="mt-12 grid grid-cols-2 gap-x-4 gap-y-6 sm:gap-x-6 sm:gap-y-8 lg:grid-cols-4">
             {plansSorted
               // The Ranchero's only images are artist renderings (disclosed on its
               // plan page); it rejoins this strip when real photos exist.
@@ -187,7 +172,7 @@ export default function HomePage() {
                 <Link
                   key={p.slug}
                   href={`/floor-plans/${p.slug}`}
-                  className="dark-grade group block w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]"
+                  className="dark-grade group block"
                 >
                   <Image
                     src={
@@ -208,7 +193,7 @@ export default function HomePage() {
                 </Link>
               ))}
           </div>
-          <p className="mt-6 text-center">
+          <p className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-center">
             <Link href="/gallery" className="link-sweep text-sm text-ink">
               Full photo gallery
             </Link>
@@ -225,7 +210,7 @@ export default function HomePage() {
       </section>
       <section className="pb-24 pt-16">
         <div className="mx-auto max-w-6xl px-5">
-          <h2 className="mx-auto mt-3 text-center text-3xl font-display font-semibold tracking-tight text-ink sm:text-4xl">
+          <h2 className="text-center text-3xl font-display font-semibold tracking-tight text-ink sm:text-4xl">
             Common questions
           </h2>
           <div className="mx-auto mt-10 max-w-5xl">

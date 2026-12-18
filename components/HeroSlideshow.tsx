@@ -19,28 +19,32 @@ type Props = {
  * Under prefers-reduced-motion it stays on the first photo, still.
  */
 export default function HeroSlideshow({ photos, labels, children, wrapperClassName }: Props) {
-  const [idx, setIdx] = useState(0);
   // Photos keep their zoom once shown, so a fading-out photo freezes
   // mid-zoom instead of snapping back to scale(1) and looking like a zoom-out.
-  const [shown, setShown] = useState<ReadonlySet<number>>(() => new Set([0]));
-
-  useEffect(() => {
-    setShown((s) => (s.has(idx) ? s : new Set(s).add(idx)));
-  }, [idx]);
+  // The reel runs in order, so "shown" is just how many slides have appeared.
+  const [{ idx, shown }, setReel] = useState({ idx: 0, shown: 1 });
 
   useEffect(() => {
     if (photos.length < 2) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t = setInterval(() => setIdx((i) => (i + 1) % photos.length), 6000);
+    const t = setInterval(
+      () =>
+        setReel((r) => {
+          const next = (r.idx + 1) % photos.length;
+          return { idx: next, shown: Math.max(r.shown, next + 1) };
+        }),
+      6000,
+    );
     return () => clearInterval(t);
   }, [photos.length]);
-
 
   return (
     <div>
       <div className={`relative isolate ${wrapperClassName ?? ""}`}>
         {labels?.[idx] ? (
-          <span className="absolute bottom-28 left-5 z-20 rounded-full bg-black/45 px-3.5 py-1.5 text-xs font-medium text-[#f5efe2] backdrop-blur-sm md:left-8">
+          // Photo caption: sits in the bottom corner of the image, apart from
+          // the offer copy, so it reads as describing the picture only.
+          <span className="absolute bottom-3 right-5 z-20 text-xs font-medium text-ink/75 md:right-[max(1.25rem,calc((100%-80rem)/2+1.25rem))]">
             {labels[idx]}
           </span>
         ) : null}
@@ -56,7 +60,7 @@ export default function HeroSlideshow({ photos, labels, children, wrapperClassNa
               priority={i === 0}
               className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-[1500ms] ease-in-out ${
                 i === idx ? "opacity-100" : "opacity-0"
-              } ${shown.has(i) ? "kenburns" : ""}`}
+              } ${i < shown ? "kenburns" : ""}`}
             />
           ))}
         </div>
