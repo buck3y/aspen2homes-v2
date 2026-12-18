@@ -433,16 +433,13 @@ export const sqftRange = () => {
 
 export const planUrl = (p: { slug: string }) => `/floor-plans/${p.slug}`;
 
-// Card covers lead with interiors: the exterior photos are construction-site
-// snaps, the kitchens and living rooms are finished and sell the home.
+// Card covers lead with the front of the house, so every card shows the home
+// itself; interiors are the fallback for a set without an exterior.
 import captions from "@/data/captions.json";
 const caps = captions as Record<string, string>;
-const COVER_PRIORITY = ["Kitchen", "Great room", "Living room", "Primary suite", "Exterior"];
-// Per-model cover overrides: where the caption-priority pick is the dullest
-// frame in the folder, feature the bright one instead.
-const COVER_OVERRIDE: Record<string, string> = {
-  "the-tranquil-abode": "/assets/photos/tranquil-abode/02.webp",
-};
+const COVER_PRIORITY = ["Exterior", "Exterior rendering", "Kitchen", "Great room", "Living room", "Primary suite"];
+// Per-model cover overrides, for when the caption pick is not the best frame.
+const COVER_OVERRIDE: Record<string, string> = {};
 export const coverFor = (plan: Plan): string | undefined => {
   if (COVER_OVERRIDE[plan.slug] && plan.photos.includes(COVER_OVERRIDE[plan.slug])) {
     return COVER_OVERRIDE[plan.slug];
