@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     default: `Tehachapi Home Builder: ${site.name}`,
     template: `%s | ${site.name}`,
   },
-  description: `New & semi-custom homes in Tehachapi, CA. The California Ranch first release from $459,000. ${site.license}.`,
+  description: `New & semi-custom homes in Tehachapi, CA. Reserve The California Ranch from $459,000. ${site.license}.`,
   // "./" resolves against each page's own URL, so every route is its own canonical.
   alternates: { canonical: "./" },
   openGraph: {

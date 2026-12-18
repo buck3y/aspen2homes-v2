@@ -133,9 +133,8 @@ export default function HomePage() {
       <section className="pt-16 pb-24">
         <div className="mx-auto max-w-6xl px-5">
           <div className="section-head text-ink">
-            <span className="text-sm font-semibold text-clay">01</span>
             <h2 className="text-3xl font-display font-semibold tracking-tight sm:text-4xl">
-              Homes we can build
+              Floor plans you can build
             </h2>
           </div>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -157,9 +156,8 @@ export default function HomePage() {
       <section className="pb-16">
         <div className="mx-auto max-w-6xl px-5">
           <div className="section-head text-ink">
-              <span className="text-sm font-semibold text-clay">02</span>
               <h2 className="text-3xl font-display font-semibold tracking-tight sm:text-4xl">
-                Floor plans we&rsquo;ve done in the past
+                Homes we&rsquo;ve built
               </h2>
             </div>
           <div data-reveal suppressHydrationWarning className="mt-12 grid grid-cols-2 gap-x-4 gap-y-6 sm:gap-x-6 sm:gap-y-8 lg:grid-cols-4">

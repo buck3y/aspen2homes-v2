@@ -90,7 +90,7 @@ export const financing = {
     ["New-Home Warranty", "Every new home comes with warranty coverage. Ask us for the current warranty document and what it covers."],
     [
       "Early Reservation Pricing",
-      "Reserve during the first release and the pricing in your reservation agreement applies, ahead of the next phase. Ask us for the terms in writing.",
+      "Reserve now and the pricing in your reservation agreement applies, ahead of the next phase. Ask us for the terms in writing.",
     ],
   ] as [string, string][],
   disclaimer:
@@ -167,7 +167,7 @@ export const plans: Plan[] = [
     tagline: "Everyday comfort",
     garage: "2-car garage",
     dimensions: "52′ × 58′ overall",
-    status: "Now reserving in The California Ranch first release",
+    status: "Now reserving",
     headline: "Now reserving in Tehachapi.",
     summary:
       "3 bedrooms with a 4-bedroom option. A welcoming open-concept layout connects the great room, dining area and kitchen, with a breakfast nook opening to a covered patio. The primary suite is a quiet retreat with its own bath and wardrobe.",
@@ -302,12 +302,12 @@ export const plansSorted = [...plans].sort(
 export const faq: [string, string, string][] = [
   [
     "Where does Aspen II Homes build?",
-    "Our current release is The California Ranch in Tehachapi. We also serve buyers in Golden Hills, Bear Valley Springs, Stallion Springs, Cummings Valley, California City, Mojave and Ridgecrest. Contact us to confirm current lot availability and construction status.",
+    "The California Ranch is reserving now in Tehachapi. We also serve buyers in Golden Hills, Bear Valley Springs, Stallion Springs, Cummings Valley, California City, Mojave and Ridgecrest. Contact us to confirm current lot availability and construction status.",
     "/areas",
   ],
   [
     "How much do the new homes cost?",
-    "The California Ranch first release starts at $459,000. Pricing for other models depends on the home, lot, design, finishes and options. Ask us for a current quote.",
+    "The California Ranch starts at $459,000. Pricing for other models depends on the home, lot, design, finishes and options. Ask us for a current quote.",
     "/floor-plans/sunset-retreat",
   ],
   [
@@ -332,7 +332,7 @@ export const faq: [string, string, string][] = [
   ],
   [
     "How long until I can move in?",
-    "The California Ranch first-release homes are estimated at roughly three months to move-in.",
+    "The California Ranch is estimated at roughly three months to move-in.",
     "/floor-plans/sunset-retreat",
   ],
   [

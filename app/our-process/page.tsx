@@ -10,13 +10,13 @@ export const metadata: Metadata = {
 };
 
 const stages: [string, string, string | null][] = [
-  ["Explore", "Look at the current release and the six semi-custom floor plans.", null],
+  ["Explore", "Look at The California Ranch and the six semi-custom floor plans.", null],
   [
     "Talk it through",
     "Share your goals, budget, financing situation and timeline. We tell you which path and programs fit.",
     null,
   ],
-  ["Choose", "Pick a first-release home or one of the six semi-custom models.", null],
+  ["Choose", "Reserve The California Ranch or pick one of the six semi-custom models.", null],
   [
     "Review the details",
     "Go over selections, specifications, pricing and contract terms before you commit.",
@@ -38,13 +38,13 @@ const paths = [
   {
     name: "The California Ranch",
     meta: "1,715 sq ft · Single-story · Tehachapi",
-    body: "The first homes of the first release. Reserve early and customize your finishes before they are built. Ask about pricing terms.",
+    body: "Reserve early and customize your finishes before it is built. Ask about pricing terms.",
     price: "From $459,000",
     photo: "/assets/photos/sunset-retreat/01.webp",
     alt: "The California Ranch, exterior",
     pictured: null,
     status: "Now reserving",
-    cta: { href: "/floor-plans/sunset-retreat#reserve", label: "See availability", primary: true },
+    cta: { href: "/floor-plans/sunset-retreat#reserve", label: "Reserve a home", primary: true },
   },
   {
     name: "Semi-custom: choose your model",

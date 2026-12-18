@@ -8,7 +8,7 @@ type LeadBody = {
   message?: string;
   intent?: string;
   topic?: string; // "What can we help with?" chip on the contact form
-  home?: string; // which release home they want to reserve
+  home?: string; // which home they want to reserve
   website?: string; // honeypot
 };
 

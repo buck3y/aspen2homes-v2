@@ -6,7 +6,7 @@ import { offer, serviceAreaNames, site, usd } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Where We Build: Tehachapi & Eastern Kern County",
-  description: `Aspen II Homes builds in ${serviceAreaNames.join(", ")}. Current release: ${offer.community} in Tehachapi, from ${usd(offer.from)}.`,
+  description: `Aspen II Homes builds in ${serviceAreaNames.join(", ")}. Now reserving: ${offer.community} in Tehachapi, from ${usd(offer.from)}.`,
 };
 
 export default function AreasPage() {
@@ -20,7 +20,7 @@ export default function AreasPage() {
         <div className="grid gap-8 lg:grid-cols-[19rem_1fr] lg:gap-10">
           <section>
             <h2 className="font-display text-2xl font-semibold tracking-tight text-ink">
-              We build and serve
+              Communities
             </h2>
             <ul className="mt-4 divide-y divide-sand border-y border-sand text-base text-ink">
               {serviceAreaNames.map((n) => (
@@ -37,7 +37,7 @@ export default function AreasPage() {
                 href="/floor-plans/sunset-retreat#reserve"
                 className="link-sweep text-sm font-semibold text-ink"
               >
-                See the home reserving now in Tehachapi
+                Reserve {offer.community}
               </Link>
             </p>
           </section>

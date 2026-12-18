@@ -19,7 +19,7 @@ export default function NotFound() {
       </p>
       <div className="mt-8 flex flex-wrap gap-3">
         <Link href="/floor-plans/sunset-retreat" className="btn-primary">
-          For sale
+          Reserve a home
         </Link>
         <Link href="/floor-plans" className="btn-quiet">
           Floor plans

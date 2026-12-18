@@ -127,7 +127,7 @@ export default async function PlanPage({ params }: Props) {
             title={plan.firstRelease ? `Reserve ${plan.name}` : `Ask about ${plan.name}`}
             blurb={
               plan.firstRelease
-                ? "First-release homes are reserving now. Send this form and we'll follow up within 30 minutes during business hours."
+                ? "Now reserving. Send this form and we'll follow up within 30 minutes during business hours."
                 : "We'll send current pricing, availability and what's customizable on this model."
             }
           />

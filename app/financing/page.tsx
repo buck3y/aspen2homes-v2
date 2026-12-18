@@ -34,8 +34,8 @@ export default function FinancingPage() {
             <GuideCard
               href="/floor-plans/sunset-retreat"
               title={offer.community}
-              blurb={`The current release in Tehachapi, from ${usd(offer.from)}.`}
-              cta="See current release details"
+              blurb={`Now reserving in Tehachapi, from ${usd(offer.from)}.`}
+              cta="Reserve a home"
             />
           </div>
         </section>
