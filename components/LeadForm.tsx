@@ -88,6 +88,7 @@ export default function LeadForm({
   const [topic, setTopic] = useState<LeadTopic | null>(null);
   const [errors, setErrors] = useState<Errors>({});
   const sending = useRef(false);
+  const topicsRef = useRef(topics);
   const okRef = useRef<HTMLDivElement>(null);
   const errorRef = useRef<HTMLDivElement>(null);
 
@@ -96,10 +97,17 @@ export default function LeadForm({
   // Read after mount (the URL is not known to the server render), then
   // applied from a callback so the form hydrates identically first.
   useEffect(() => {
+    topicsRef.current = topics;
+  });
+  useEffect(() => {
     const id = requestAnimationFrame(() => {
       const q = new URLSearchParams(window.location.search);
       const homeParam = q.get("home");
       if (homeParam && HOME_VALUES.has(homeParam)) setHome(homeParam);
+      if (q.get("interest") === "financing") {
+        const financingTopic = topicsRef.current?.find((t) => t.label === "Ask about financing");
+        if (financingTopic) setTopic(financingTopic);
+      }
       const est = q.get("est");
       if (est) {
         setMsg(est);
