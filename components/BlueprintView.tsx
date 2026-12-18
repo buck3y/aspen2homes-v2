@@ -1,7 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
+import Lightbox from "@/components/Lightbox";
 
 type Props = {
   src: string;
@@ -11,79 +12,62 @@ type Props = {
 };
 
 /**
- * The blueprint, presented: click the plan and it opens big over a black
- * scrim; Esc or a click closes it. A download link sits underneath.
+ * The blueprint on a framed sheet (white in light mode, black with light
+ * lines in dark mode). Click the sheet and it opens large; the PDF, which is
+ * vector and sharper than the image, is one link away.
  */
 export default function BlueprintView({ src, alt, pdfHref, planName }: Props) {
   const [open, setOpen] = useState(false);
-
-  const close = useCallback(() => setOpen(false), []);
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
-    document.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
-    };
-  }, [open, close]);
 
   return (
     <>
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="group relative mx-auto block w-full max-w-3xl overflow-hidden rounded-card border border-sand bg-card"
-        aria-label={`Open the ${planName} floor plan full screen`}
+        aria-label={`Enlarge the floor plan for ${planName}`}
+        className="group relative block aspect-square w-full max-w-xl lg:max-w-none cursor-zoom-in overflow-hidden rounded-card border border-sand bg-white dark:bg-black"
       >
         <Image
           src={src}
           alt={alt}
-          width={1600}
-          height={1000}
-          className="plan-inv mx-auto max-h-[50vh] w-full max-w-3xl object-contain transition-transform duration-300 group-hover:scale-[1.02]"
-          sizes="(min-width: 1152px) 1100px, 100vw"
+          fill
+          className="plan-inv object-contain p-4 sm:p-6 dark:opacity-90"
+          sizes="(min-width: 1152px) 650px, (min-width: 1024px) 55vw, 100vw"
+          quality={90}
         />
-        <span className="absolute bottom-3 right-3 rounded-full bg-ink/85 px-3 py-1 text-xs font-semibold text-paper opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
-          Click to enlarge
+        <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-ink/85 px-3 py-1 text-xs font-semibold text-paper">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden>
+            <path
+              d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+          Enlarge
         </span>
       </button>
 
-      <p className="mt-3 text-center text-sm">
+      <p className="mt-3 text-sm">
         <a href={pdfHref} target="_blank" rel="noopener" className="font-semibold text-clay hover:underline">
-          Download the {planName} floor plan (PDF)
+          Download {planName} floor plan (PDF)
         </a>
       </p>
 
       {open && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={`${planName} floor plan, full screen`}
-          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black/95 p-4"
-          onClick={close}
-        >
-          <Image
-            src={src}
-            alt={`${planName} floor plan, enlarged`}
-            width={1600}
-            height={1000}
-            className="plan-inv max-h-[88vh] w-auto max-w-full object-contain"
-          />
-          <div className="mt-4 flex items-center gap-4 text-sm text-paper/80">
-            <span>Esc or click to close</span>
-            <a
-              href={pdfHref}
-              target="_blank"
-              rel="noopener"
-              className="font-semibold text-paper underline"
-              onClick={(e) => e.stopPropagation()}
-            >
+        <Lightbox
+          label={`${planName} floor plan, full screen`}
+          index={0}
+          onIndex={() => {}}
+          onClose={() => setOpen(false)}
+          items={[{ src, alt: `${planName} floor plan, enlarged`, drawing: true }]}
+          actions={
+            <a href={pdfHref} target="_blank" rel="noopener" className="font-semibold text-bone underline">
               Open PDF
             </a>
-          </div>
-        </div>
+          }
+        />
       )}
     </>
   );
