@@ -1,24 +1,43 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import PageHero from "@/components/PageHero";
-import { buyingSteps, site } from "@/lib/site";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Our Process — From First Call to Keys",
-  description: `How buying a new Aspen II Homes home works: share your goals, review financing options, reserve and customize your finishes before construction.`,
+  description: `How buying or building with Aspen II Homes works: two paths, reserve and customize or semi-custom, then six stages from first call to keys.`,
 };
 
-const detailSteps: [string, string][] = [
+const stages: [string, string, string | null][] = [
   [
-    "Tell us your goals",
-    "Share what you're looking for: budget range, timeline, financing questions. A quick call or form is all it takes.",
+    "Explore",
+    "Look at the current release and the six semi-custom floor plans.",
+    null,
   ],
   [
-    "We explain your options",
-    "We introduce you to lenders and explain what may apply to you: 0% down eligibility, early-buyer credit, rate buydowns, FHA, VA and conventional.",
+    "Talk it through",
+    "Share your goals, budget, financing situation and timeline. We tell you which path and programs fit.",
+    null,
   ],
   [
-    "Reserve & customize",
-    "Reserve the home, choose your model and select finishes. Pricing terms go in your reservation agreement, and you get construction updates along the way.",
+    "Choose",
+    "Pick a first-release home or one of the six semi-custom models.",
+    null,
+  ],
+  [
+    "Review the details",
+    "Go over selections, specifications, pricing and contract terms before you commit.",
+    null,
+  ],
+  [
+    "Build",
+    "Construction with milestone updates along the way. Timing depends on the homesite, permits and conditions.",
+    "The California Ranch est. ~3 months; other builds vary",
+  ],
+  [
+    "Move in",
+    "Final walkthrough, closing and warranty handoff.",
+    null,
   ],
 ];
 
@@ -27,21 +46,84 @@ export default function ProcessPage() {
     <>
       <PageHero
         title="How it works"
-        blurb="Buying a new home shouldn't feel like a black box. Here's exactly how it works with Aspen II Homes, and we put the terms in writing at every step."
+        blurb="Two ways in, one team. Your exact steps depend on the path you choose; we&rsquo;ll walk you through each one, and we put the terms in writing at every step."
       />
       <div className="mx-auto max-w-6xl px-5 py-16">
-      <div className="grid gap-10 sm:grid-cols-3">
-        {detailSteps.map(([title, text], i) => (
-          <div key={title}>
-            <h2 className="font-display text-xl font-semibold text-ink">
-              {i + 1}. {title}
+        <div className="grid gap-5 sm:grid-cols-2">
+          <div className="rounded-card border-2 border-clay bg-paper p-7">
+            <p className="label text-clay">Path 01 · Reserve &amp; customize</p>
+            <h2 className="mt-2 font-display text-2xl font-semibold text-ink">
+              The California Ranch
             </h2>
-            <p className="mt-2 text-sm leading-6 text-muted">{text}</p>
+            <p className="mt-1 text-sm text-muted">1,715 sq ft · Single-story · Tehachapi</p>
+            <p className="mt-3 text-base leading-7 text-muted">
+              The first homes of the first release. Reserve early and customize your finishes
+              before they are built. Ask about pricing terms.
+            </p>
+            <p className="mt-4 text-lg font-semibold text-ink">From $459,000</p>
+            <Link
+              href="/floor-plans/sunset-retreat#reserve"
+              className="btn-primary mt-4 inline-flex !rounded-full !px-6 !py-3"
+            >
+              See availability
+            </Link>
           </div>
-        ))}
-      </div>
+          <div className="rounded-card bg-bone border border-sand p-7">
+            <p className="label text-muted">Path 02 · Semi-custom</p>
+            <h2 className="mt-2 font-display text-2xl font-semibold text-ink">
+              Choose your model
+            </h2>
+            <p className="mt-1 text-sm text-muted">Six layouts · Curated finishes</p>
+            <p className="mt-3 text-base leading-7 text-muted">
+              Pick from our proven model layouts and personalize the details that matter most. A
+              guided path to a brand-new home.
+            </p>
+            <Link
+              href="/floor-plans"
+              className="btn-quiet mt-4 inline-flex !rounded-full !px-6 !py-3"
+            >
+              Compare floor plans
+            </Link>
+          </div>
+        </div>
 
+        <p className="mt-6 max-w-3xl text-sm leading-6 text-muted">
+          The California Ranch first release from $459,000. Pricing for the other models depends on
+          the homesite, finishes and options.
+        </p>
 
+        <h2 className="mt-16 font-display text-2xl font-semibold tracking-tight text-ink">
+          Step by step, from first call to keys.
+        </h2>
+        <ol className="mt-8 space-y-6">
+          {stages.map(([title, text, note], i) => (
+            <li key={title} className="grid gap-2 sm:grid-cols-[3.5rem_1fr] sm:gap-6">
+              <span className="tnum font-mono text-sm font-semibold text-clay">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <div>
+                <h3 className="text-lg font-semibold text-ink">{title}</h3>
+                <p className="mt-1 max-w-3xl text-base leading-7 text-muted">{text}</p>
+                {note && <p className="mt-1 text-sm text-muted">{note}</p>}
+              </div>
+            </li>
+          ))}
+        </ol>
+
+        <div className="mt-16 flex flex-wrap items-center justify-center gap-3 border-t border-sand pt-10">
+          <Link
+            href="/floor-plans/sunset-retreat#reserve"
+            className="btn-primary !rounded-full !px-6 !py-3"
+          >
+            Reserve a home
+          </Link>
+          <a
+            href={site.phoneHref}
+            className="btn-quiet !rounded-full !px-6 !py-3"
+          >
+            Call {site.phone}
+          </a>
+        </div>
       </div>
     </>
   );
