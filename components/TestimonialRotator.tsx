@@ -14,11 +14,14 @@ export default function TestimonialRotator() {
     setReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   }, []);
 
+  // Dwell scales with the quote: a brisk read plus a beat, so short ones
+  // move on fast and the long BuildZoom one gets an extra moment.
   useEffect(() => {
     if (paused || reduced) return;
-    const t = setInterval(() => setIdx((i) => (i + 1) % testimonials.length), 7000);
-    return () => clearInterval(t);
-  }, [paused, reduced]);
+    const ms = Math.min(7000, Math.max(4000, 1200 + testimonials[idx].quote.length * 12));
+    const t = setTimeout(() => setIdx((i) => (i + 1) % testimonials.length), ms);
+    return () => clearTimeout(t);
+  }, [idx, paused, reduced]);
 
   return (
     <div
