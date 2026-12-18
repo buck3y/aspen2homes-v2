@@ -79,7 +79,7 @@ export default function TestimonialRotator() {
               aria-label={`Show review from ${s.name}`}
               aria-current={i === idx ? "true" : undefined}
               onClick={() => setIdx(i)}
-              className="group/dot flex h-8 items-center px-1 rounded-full"
+              className="group/dot flex h-8 min-w-8 items-center justify-center rounded-full"
             >
               <span
                 className={`block h-2 rounded-full transition-all ${

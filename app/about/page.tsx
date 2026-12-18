@@ -46,7 +46,8 @@ export default function AboutPage() {
                 src="/assets/photos/tranquil-oasis/01.webp"
                 alt="Exterior of The Rambler, a finished Aspen II Homes home"
                 fill
-                priority
+                preload
+                fetchPriority="high"
                 sizes="(min-width: 1024px) 560px, 100vw"
                 quality={90}
                 className="object-cover"

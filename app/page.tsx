@@ -186,6 +186,7 @@ export default function HomePage() {
                     alt={p.name}
                     width={800}
                     height={600}
+                    sizes="(min-width: 1024px) 270px, 50vw"
                     className="aspect-[4/3] w-full rounded-card object-cover"
                   />
                   <p className="mt-2 text-sm font-medium text-ink group-hover:text-clay">

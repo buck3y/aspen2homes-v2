@@ -50,20 +50,26 @@ export default function HeroSlideshow({ photos, labels, children, wrapperClassNa
           </span>
         ) : null}
         <div className="absolute inset-0 overflow-hidden" aria-hidden>
-          {photos.map((src, i) => (
-            <Image
-              key={src}
-              src={src}
-              alt=""
-              fill
-              sizes="100vw"
-              quality={90}
-              priority={i === 0}
-              className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-[1500ms] ease-in-out ${
-                i === idx ? "opacity-100" : "opacity-0"
-              } ${i < shown ? "kenburns" : ""}`}
-            />
-          ))}
+          {photos.map((src, i) =>
+            // Only slides already shown, plus the next one, are mounted. The
+            // first photo is the LCP image and gets the bandwidth to itself;
+            // each later photo loads during the 6s before its crossfade.
+            i <= shown ? (
+              <Image
+                key={src}
+                src={src}
+                alt=""
+                fill
+                sizes="100vw"
+                quality={90}
+                preload={i === 0}
+                fetchPriority={i === 0 ? "high" : "low"}
+                className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-[1500ms] ease-in-out ${
+                  i === idx ? "opacity-100" : "opacity-0"
+                } ${i < shown ? "kenburns" : ""}`}
+              />
+            ) : null,
+          )}
         </div>
 
         {children}
