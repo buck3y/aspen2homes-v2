@@ -119,6 +119,14 @@ export default function HomePage() {
                 <span className="whitespace-nowrap">3 bedrooms (4-bed option)</span> &middot;{" "}
                 <span className="whitespace-nowrap">2 baths</span>
               </p>
+              <p className="rise rise-3 mt-2 max-w-md text-sm leading-6 text-[#f5efe2]/80 md:text-base md:leading-7">
+                {offer.downPayment} down for eligible first-time buyers, and up to {usd(offer.earlyCredit)} in early-buyer
+                savings.{" "}
+                <Link href="/financing" className="underline decoration-[#f5efe2]/50 underline-offset-4 hover:decoration-[#f5efe2]">
+                  Terms apply
+                </Link>
+                .
+              </p>
             </div>
             <div className="rise rise-3 mt-8">
               {bzBadge(
@@ -138,13 +146,13 @@ export default function HomePage() {
             </h2>
           </div>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {plansSorted.slice(0, 3).map((p) => (
+            {plansSorted.map((p) => (
               <PlanCard key={p.slug} plan={p} />
             ))}
           </div>
           <p className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-center">
             <Link href="/floor-plans" className="link-sweep text-sm text-ink">
-              See all six plans
+              Compare all six plans
             </Link>
             <Link href="/semi-custom-homes" className="link-sweep text-sm text-ink">
               Semi-custom homes we can build

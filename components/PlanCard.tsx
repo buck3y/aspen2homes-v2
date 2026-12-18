@@ -91,8 +91,10 @@ export default function PlanCard({ plan, compact = false }: { plan: Plan; compac
           <span className="text-base font-semibold text-clay group-hover:text-clay-hover">
             View plan &amp; photos
           </span>
-          {plan.price && (
+          {plan.price ? (
             <span className="tnum text-sm font-semibold text-ink">From {usd(plan.price)}</span>
+          ) : (
+            <span className="text-sm text-muted">Priced by homesite</span>
           )}
         </div>
       </div>
