@@ -11,6 +11,7 @@ const links: [string, string][] = [
   ["Floor plans", "/floor-plans"],
   ["How It Works", "/our-process"],
   ["About", "/about"],
+  ["Areas we serve", "/areas"],
 ];
 
 // Hover menu on desktop, flat list in the mobile drawer.
@@ -65,7 +66,7 @@ export default function Header() {
             <Link
               key={href}
               href={href}
-              className={`text-base transition-colors ${
+              className={`whitespace-nowrap text-base transition-colors ${
                 pathname === href ? "font-semibold text-clay" : "font-medium text-muted hover:text-ink"
               }`}
             >
@@ -110,7 +111,7 @@ export default function Header() {
             <a
               href={site.phoneHref}
               aria-label={`Call us at ${site.phone}`}
-              className="hidden items-center gap-2 rounded-full border-2 border-ink px-5 py-2.5 text-base font-semibold text-ink transition-colors hover:bg-ink hover:text-paper sm:inline-flex"
+              className="hidden items-center gap-2 whitespace-nowrap rounded-full border-2 border-ink px-5 py-2.5 text-base font-semibold text-ink transition-colors hover:bg-ink hover:text-paper sm:inline-flex"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden className="shrink-0">
                 <path
@@ -123,7 +124,7 @@ export default function Header() {
               </svg>
               {site.phone}
             </a>
-          <Link href="/floor-plans/sunset-retreat#reserve" className="hidden items-center rounded-full border-2 border-ink px-5 py-2.5 text-base font-semibold text-ink transition-colors hover:bg-ink hover:text-paper sm:inline-flex">
+          <Link href="/floor-plans/sunset-retreat#reserve" className="hidden items-center whitespace-nowrap rounded-full border-2 border-ink px-5 py-2.5 text-base font-semibold text-ink transition-colors hover:bg-ink hover:text-paper xl:inline-flex">
             Reserve a home
           </Link>
         </div>

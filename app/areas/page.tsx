@@ -35,6 +35,7 @@ export default function AreasPage() {
           <h2 className="mt-2 font-display text-2xl font-semibold text-ink">
             Communities near Tehachapi
           </h2>
+          <p className="mt-1 text-sm text-muted">Every community listed is in Kern County, California.</p>
           <ul className="mt-4 flex flex-wrap gap-2.5">
             {serviceAreaNames.filter((n) => n !== "Tehachapi").map((n) => (
               <li
