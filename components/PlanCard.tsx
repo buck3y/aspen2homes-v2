@@ -94,7 +94,7 @@ export default function PlanCard({ plan, compact = false }: { plan: Plan; compac
           {plan.price ? (
             <span className="tnum text-sm font-semibold text-ink">From {usd(plan.price)}</span>
           ) : (
-            <span className="text-sm text-muted">Priced by homesite</span>
+            <span className="text-sm text-muted">Ask for pricing</span>
           )}
         </div>
       </div>
