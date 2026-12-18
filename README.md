@@ -4,7 +4,7 @@ Reservation-funnel website for Aspen II Homes, a new-construction homebuilder in
 
 ## Description
 
-The whole site exists to get one buyer to reserve one home: **The California Ranch**,
+The whole site exists to get one buyer to reserve one home: **Sunset Retreat**,
 first release, reserving now. Everything else on the site is trust and objection
 handling behind that goal. The homepage states the business in three buckets — the
 home for sale, the homes they can build, and floor plans done in the past — then a

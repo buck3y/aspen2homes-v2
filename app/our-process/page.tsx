@@ -10,13 +10,13 @@ export const metadata: Metadata = {
 };
 
 const stages: [string, string, string | null][] = [
-  ["Explore", "Look at The California Ranch and the six semi-custom floor plans.", null],
+  ["Explore", "Look at Sunset Retreat and the six semi-custom floor plans.", null],
   [
     "Talk it through",
     "Share your goals, budget, financing situation and timeline. We tell you which path and programs fit.",
     null,
   ],
-  ["Choose", "Reserve The California Ranch or pick one of the six semi-custom models.", null],
+  ["Choose", "Reserve Sunset Retreat or pick one of the six semi-custom models.", null],
   [
     "Review the details",
     "Go over selections, specifications, pricing and contract terms before you commit.",
@@ -25,7 +25,7 @@ const stages: [string, string, string | null][] = [
   [
     "Build",
     "Construction with milestone updates along the way. Timing depends on the homesite, permits and conditions.",
-    "The California Ranch: about 3 months. Other builds vary.",
+    "Sunset Retreat: about 3 months. Other builds vary.",
   ],
   ["Move in", "Final walkthrough, closing and warranty handoff.", null],
 ];
@@ -36,12 +36,12 @@ const chip =
 
 const paths = [
   {
-    name: "The California Ranch",
+    name: "Sunset Retreat",
     meta: "1,715 sq ft · Single-story · Tehachapi",
     body: "Reserve early and customize your finishes before it is built. Ask about pricing terms.",
     price: "From $459,000",
     photo: "/assets/photos/sunset-retreat/01.webp",
-    alt: "The California Ranch, exterior",
+    alt: "Sunset Retreat, exterior",
     pictured: null,
     status: "Now reserving",
     cta: { href: "/floor-plans/sunset-retreat#reserve", label: "Reserve a home", primary: true },
@@ -52,8 +52,8 @@ const paths = [
     body: "Pick from our proven model layouts and personalize the details that matter most. A guided path to a brand-new home.",
     price: "Priced by homesite, finishes and options",
     photo: "/assets/photos/enchanted-haven/03.webp",
-    alt: "Kitchen in The Post-and-Beam, a home we built",
-    pictured: "Pictured: The Post-and-Beam kitchen",
+    alt: "Kitchen in Enchanted Haven, a home we built",
+    pictured: "Pictured: Enchanted Haven kitchen",
     status: null,
     cta: { href: "/floor-plans", label: "Compare floor plans", primary: false },
   },
@@ -155,7 +155,7 @@ export default function ProcessPage() {
             <div className="dark-grade relative aspect-[4/3] overflow-hidden rounded-card lg:aspect-[4/5]">
               <Image
                 src="/assets/photos/sunset-retreat/04.webp"
-                alt="Kitchen in The California Ranch"
+                alt="Kitchen in Sunset Retreat"
                 fill
                 sizes="(min-width: 1024px) 384px, 100vw"
                 quality={90}
@@ -163,7 +163,7 @@ export default function ProcessPage() {
               />
             </div>
             <figcaption className="mt-2 text-xs leading-5 text-muted">
-              The California Ranch, kitchen.
+              Sunset Retreat, kitchen.
             </figcaption>
           </figure>
         </section>

@@ -6,7 +6,7 @@ import { plansSorted } from "@/lib/site";
 import captions from "@/data/captions.json";
 
 export const metadata: Metadata = {
-  title: "Photo gallery: The California Ranch homes and models",
+  title: "Photo gallery: Sunset Retreat homes and models",
   description:
     "Photography and artist renderings of Aspen II Homes models in Tehachapi, CA, labeled by model. Photos may show optional upgrades; features and finishes vary by home.",
 };

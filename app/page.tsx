@@ -15,8 +15,8 @@ import {
 } from"@/lib/site";
 
 export const metadata: Metadata = {
-  title: `Tehachapi Home Builder: The California Ranch from ${fromShort}`,
-  description: `The California Ranch homes in Tehachapi from ${usd(offer.from)}. Six models, ${sqftRange()} sq ft. 0% down options for eligible first-time buyers. Terms apply.`,
+  title: `Tehachapi Home Builder: Sunset Retreat from ${fromShort}`,
+  description: `Sunset Retreat homes in Tehachapi from ${usd(offer.from)}. Six models, ${sqftRange()} sq ft. 0% down options for eligible first-time buyers. Terms apply.`,
 };
 
 // The hero shows only the strongest shots: rear with the hills, the side
@@ -31,11 +31,11 @@ const photos = [
 // Every slide names the home it shows and its status, so a portfolio reel
 // under one offer never implies a photo is the one being reserved.
 const photoLabels = [
-  "Pictured: The Rambler · we can build it",
-  "Pictured: The California Ranch · now reserving",
-  "Pictured: The Post-and-Beam · built in the past",
-  "Pictured: The California Ranch · now reserving",
-  "Pictured: The Two-Story · we can build it",
+  "Pictured: Tranquil Oasis · we can build it",
+  "Pictured: Sunset Retreat · now reserving",
+  "Pictured: Enchanted Haven · built in the past",
+  "Pictured: Sunset Retreat · now reserving",
+  "Pictured: The Tranquil Abode · we can build it",
 ];
 
 export default function HomePage() {
@@ -104,7 +104,7 @@ export default function HomePage() {
                 Reserve your home now
               </h1>
               <p className="rise rise-2 mt-5 max-w-md text-base leading-7 text-[#f5efe2]/85 md:mt-6 md:text-lg md:leading-8">
-                The California Ranch model: 1,715 sq ft, 3 bedrooms with a 4-bedroom option, 2 baths. About{" "}
+                Sunset Retreat model: 1,715 sq ft, 3 bedrooms with a 4-bedroom option, 2 baths. About{" "}
                 {offer.moveIn} to move-in.
               </p>
               <div className="rise rise-3 mt-8 flex flex-wrap items-center gap-3 md:mt-10">
@@ -162,7 +162,7 @@ export default function HomePage() {
             </div>
           <div data-reveal suppressHydrationWarning className="mt-12 grid grid-cols-2 gap-x-4 gap-y-6 sm:gap-x-6 sm:gap-y-8 lg:grid-cols-4">
             {plansSorted
-              // The Ranchero's only images are artist renderings (disclosed on its
+              // Sunrise View Residence's only images are artist renderings (disclosed on its
               // plan page); it rejoins this strip when real photos exist.
               .filter((p) => p.photos.length > 0 && p.slug !== "sunrise-view-residence")
               // Lead the strip with the brightest, most finished lot in the set.

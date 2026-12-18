@@ -67,7 +67,7 @@ export default function ContactPage() {
     <>
       <PageHero
         title="Contact us"
-        blurb="Reserve The California Ranch home, or ask about our other floor plans. Sending a question commits you to nothing. We explain any reservation terms before you commit."
+        blurb="Reserve Sunset Retreat home, or ask about our other floor plans. Sending a question commits you to nothing. We explain any reservation terms before you commit."
       />
       <div className="mx-auto max-w-6xl px-5 py-16">
       <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-start">

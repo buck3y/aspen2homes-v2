@@ -44,7 +44,7 @@ export default function AboutPage() {
             <div className="relative aspect-[4/3] overflow-hidden rounded-card dark-grade">
               <Image
                 src="/assets/photos/tranquil-oasis/01.webp"
-                alt="Exterior of The Rambler, a finished Aspen II Homes home"
+                alt="Exterior of Tranquil Oasis, a finished Aspen II Homes home"
                 fill
                 preload
                 fetchPriority="high"
@@ -54,7 +54,7 @@ export default function AboutPage() {
               />
             </div>
             <figcaption className="mt-2 text-xs leading-5 text-muted">
-              The Rambler, exterior.
+              Tranquil Oasis, exterior.
             </figcaption>
           </figure>
         </div>
@@ -62,7 +62,7 @@ export default function AboutPage() {
         <section className="mt-12 rounded-card border border-sand bg-bone p-6 sm:p-8">
           <h2 className="font-display text-2xl font-semibold text-ink">Where we build</h2>
           <p className="mt-3 max-w-3xl text-base leading-7 text-muted">
-            The California Ranch is reserving now in Tehachapi. We also take inquiries from
+            Sunset Retreat is reserving now in Tehachapi. We also take inquiries from
             buyers in these communities. Availability is confirmed case by case.
           </p>
           <ul className="mt-5 flex flex-wrap gap-2.5">

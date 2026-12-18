@@ -79,7 +79,7 @@ export default function WeatherGuide() {
           <div className="rounded-card border border-sand bg-card p-6 sm:p-8">
             <p className="text-lg font-semibold text-ink">See how we build, in person</p>
             <p className="mt-2 text-sm leading-6 text-muted">
-              Ask for the spec sheet for the plan you like, and tour The California Ranch.
+              Ask for the spec sheet for the plan you like, and tour Sunset Retreat.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link href="/floor-plans/sunset-retreat#reserve" className="btn-primary !rounded-full !px-6 !py-3">

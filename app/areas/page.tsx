@@ -14,7 +14,7 @@ export default function AreasPage() {
     <>
       <PageHero
         title="Where we build"
-        blurb="The California Ranch is reserving now in Tehachapi. Everywhere else we serve, availability is confirmed case by case. Call us and we'll tell you what's currently possible."
+        blurb="Sunset Retreat is reserving now in Tehachapi. Everywhere else we serve, availability is confirmed case by case. Call us and we'll tell you what's currently possible."
       />
       <div className="mx-auto max-w-6xl px-5 py-12 sm:py-16">
         <div className="grid gap-8 lg:grid-cols-[19rem_1fr] lg:gap-10">

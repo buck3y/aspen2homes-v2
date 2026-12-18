@@ -15,14 +15,14 @@ export default function BudgetGuide() {
     <>
       <PageHero
         title="What to budget for a new home in Tehachapi"
-        blurb="Reviewed October 2026. Examples use The California Ranch starting price; your figures depend on your loan and address."
+        blurb="Reviewed October 2026. Examples use Sunset Retreat starting price; your figures depend on your loan and address."
       />
       <ArticleShell current="/guides/new-home-costs-tehachapi">
       <section className="mt-12 first:mt-0">
           <h2 className="font-display text-2xl font-semibold tracking-tight text-ink">The short answer</h2>
           <ul className="mt-4 list-disc space-y-3 pl-5 text-base leading-7 text-ink/80 marker:text-muted">
             <li>
-              A The California Ranch home starts at <strong className="text-ink">$459,000</strong> for 1,715 sq ft,
+              A Sunset Retreat home starts at <strong className="text-ink">$459,000</strong> for 1,715 sq ft,
               about <strong className="text-ink">$268 per square foot</strong> (starting price divided by
               square feet). Ask what the price includes.
             </li>

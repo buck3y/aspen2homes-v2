@@ -37,7 +37,7 @@ headless Chromium at `~/.cache/ms-playwright/chromium-*/chrome-linux64/chrome` w
   `/available-homes` and `/areas/tehachapi` are 307 redirect stubs preserving old-site URLs.
 - The hero is a five-slide reel; each slide carries a chip naming the home shown and its
   status. Six-second crossfade; under `prefers-reduced-motion` it holds the first slide.
-- The Ranchero (`sunrise-view-residence`) images are artist renderings, labeled as such, and
+- Sunrise View Residence (`sunrise-view-residence`) images are artist renderings, labeled as such, and
   it is excluded from the past-plans strip. Never present them as photos.
 - Trust claims are externally verified (BuildZoom 116, top 2%; five Google reviews plus one
   BuildZoom review). Do not invent or round up numbers, and do not add review scores.

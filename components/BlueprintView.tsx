@@ -51,7 +51,7 @@ export default function BlueprintView({ src, alt, pdfHref, planName }: Props) {
 
       <p className="mt-3 text-sm">
         <a href={pdfHref} target="_blank" rel="noopener" className="font-semibold text-clay hover:underline">
-          Download {planName} floor plan (PDF)
+          Download the floor plan (PDF)
         </a>
       </p>
 

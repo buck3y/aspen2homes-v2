@@ -28,7 +28,7 @@ export const profiles: [string, string][] = [
 ];
 
 export const offer = {
-  community: "The California Ranch",
+  community: "Sunset Retreat",
   city: "Tehachapi, CA",
   from: 459000,
   sqft: 1715,
@@ -36,7 +36,7 @@ export const offer = {
   downPayment: "0%",
   earlyCredit: 15000,
   release: [
-    ["The California Ranch", "Reserving"],
+    ["Sunset Retreat", "Reserving"],
   ] as [string, string][],
 };
 
@@ -132,7 +132,7 @@ export const plans: Plan[] = [
   {
     slug: "tranquil-oasis",
     folder: "tranquil-oasis",
-    name: "The Rambler",
+    name: "Tranquil Oasis",
     sqft: 1507,
     beds: 3,
     baths: 2,
@@ -156,7 +156,7 @@ export const plans: Plan[] = [
   {
     slug: "sunset-retreat",
     folder: "sunset-retreat",
-    name: "The California Ranch",
+    name: "Sunset Retreat",
     sqft: 1715,
     beds: 3,
     optionalBeds: 4,
@@ -196,7 +196,7 @@ export const plans: Plan[] = [
   {
     slug: "the-tranquil-abode",
     folder: "tranquil-abode",
-    name: "The Two-Story",
+    name: "The Tranquil Abode",
     sqft: 1736,
     beds: 4,
     baths: 2.5,
@@ -220,7 +220,7 @@ export const plans: Plan[] = [
   {
     slug: "sunrise-view-residence",
     folder: "sunrise-view",
-    name: "The Ranchero",
+    name: "Sunrise View Residence",
     sqft: 1848,
     beds: 4,
     baths: 2,
@@ -245,7 +245,7 @@ export const plans: Plan[] = [
   {
     slug: "enchanted-haven",
     folder: "enchanted-haven",
-    name: "The Post-and-Beam",
+    name: "Enchanted Haven",
     sqft: 1910,
     beds: 4,
     baths: 2,
@@ -269,7 +269,7 @@ export const plans: Plan[] = [
   {
     slug: "the-grand-haven",
     folder: "grand-haven",
-    name: "The Contemporary",
+    name: "The Grand Haven",
     sqft: 2348,
     beds: 4,
     baths: 2.5,
@@ -302,22 +302,22 @@ export const plansSorted = [...plans].sort(
 export const faq: [string, string, string][] = [
   [
     "Where does Aspen II Homes build?",
-    "The California Ranch is reserving now in Tehachapi. We also serve buyers in Golden Hills, Bear Valley Springs, Stallion Springs, Cummings Valley, California City, Mojave and Ridgecrest. Contact us to confirm current lot availability and construction status.",
+    "Sunset Retreat is reserving now in Tehachapi. We also serve buyers in Golden Hills, Bear Valley Springs, Stallion Springs, Cummings Valley, California City, Mojave and Ridgecrest. Contact us to confirm current lot availability and construction status.",
     "/areas",
   ],
   [
     "How much do the new homes cost?",
-    "The California Ranch starts at $459,000. Pricing for other models depends on the home, lot, design, finishes and options. Ask us for a current quote.",
+    "Sunset Retreat starts at $459,000. Pricing for other models depends on the home, lot, design, finishes and options. Ask us for a current quote.",
     "/floor-plans/sunset-retreat",
   ],
   [
     "Which home models can I choose from?",
-    "Six: The Rambler, The California Ranch, The Two-Story, The Ranchero, The Post-and-Beam and The Contemporary, from 1,507 to 2,348 sq ft. Each model page has photos and a downloadable blueprint.",
+    "Six: Tranquil Oasis, Sunset Retreat, The Tranquil Abode, Sunrise View Residence, Enchanted Haven and The Grand Haven, from 1,507 to 2,348 sq ft. Each model page has photos and a downloadable blueprint.",
     "/floor-plans",
   ],
   [
     "Can I customize my new home?",
-    "Yes. Reserve The California Ranch and choose your finishes, or pick one of six semi-custom models. Available choices depend on the model and construction stage.",
+    "Yes. Reserve Sunset Retreat and choose your finishes, or pick one of six semi-custom models. Available choices depend on the model and construction stage.",
     "/our-process",
   ],
   [
@@ -332,7 +332,7 @@ export const faq: [string, string, string][] = [
   ],
   [
     "How long until I can move in?",
-    "The California Ranch is estimated at roughly three months to move-in.",
+    "Sunset Retreat is estimated at roughly three months to move-in.",
     "/floor-plans/sunset-retreat",
   ],
   [

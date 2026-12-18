@@ -25,7 +25,7 @@ export default function PrivacyPage() {
           <h2>How we use it</h2>
           <p>
             We use your information to respond to your inquiry about homes, availability,
-            financing and reservations, and to follow up with you about The California Ranch release.
+            financing and reservations, and to follow up with you about Sunset Retreat release.
             We do not sell your personal information.
           </p>
         </section>

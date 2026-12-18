@@ -18,7 +18,7 @@ type Props = {
   title?: string;
   blurb?: string;
   compact?: boolean;
-  /** Pre-selects a home by name ("The California Ranch", ...). */
+  /** Pre-selects a home by name ("Sunset Retreat", ...). */
   defaultHome?: string;
   topics?: LeadTopic[];
 };
