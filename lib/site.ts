@@ -389,6 +389,13 @@ export const testimonials: { quote: string; name: string; source: string; href: 
     source: "Google review",
     href: googleReviewsUrl,
   },
+  {
+    quote:
+      "Awesome experience with our home. They were extremely detailed and very communicative and up-front. We had a few requests, including making alterations to the cabinets and fencing, and they were more than happy to oblige. If you want a high quality, brand new house in Ridgecrest, they are definitely the only way to go.",
+    name: "Joe D.",
+    source: "BuildZoom review",
+    href: "https://www.buildzoom.com/contractor/aspen-ii-homes-ca#!#reviews",
+  },
 ];
 
 export const disclaimer =

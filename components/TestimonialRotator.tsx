@@ -73,7 +73,7 @@ export default function TestimonialRotator() {
       </div>
 
       <p className="mt-3 text-center text-xs text-muted">
-        5.0 average from 7 reviews &middot;{" "}
+        5.0 on Google from 7 reviews &middot;{" "}
         <a href={googleReviewsUrl} target="_blank" rel="noreferrer" className="link-sweep text-ink">
           Read them all on Google
         </a>
