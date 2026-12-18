@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import PlanCard from "@/components/PlanCard";
-import { bedroomLabel, plansSorted, sqftRange, usd } from "@/lib/site";
+import { plansSorted, sqftRange } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Home Models & Floor Plans",
@@ -16,14 +15,12 @@ export default function FloorPlansPage() {
         title="Floor plans"
         blurb="Six models, single-story and two-story, from 1,507 to 2,348 square feet, with semi-custom finishes on any of them."
       />
-      <div className="mx-auto max-w-6xl px-5 pt-12 pb-16">
-      {/* Comparison table */}
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {plansSorted.map((p) => (
-          <PlanCard key={p.slug} plan={p} />
-        ))}
-      </div>
-
+      <div className="mx-auto max-w-6xl px-5 pb-16 pt-12">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {plansSorted.map((p) => (
+            <PlanCard key={p.slug} plan={p} />
+          ))}
+        </div>
       </div>
     </>
   );
