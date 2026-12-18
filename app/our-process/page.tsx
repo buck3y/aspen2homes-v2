@@ -4,7 +4,7 @@ import PageHero from "@/components/PageHero";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Our Process: From First Call to Keys",
+  title: "How it works: from first call to keys",
   description: `How buying or building with Aspen II Homes works: two paths, reserve and customize or semi-custom, then six stages from first call to keys.`,
 };
 
