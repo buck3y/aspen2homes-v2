@@ -32,7 +32,7 @@ export default function SemiCustomPage() {
             </p>
           </section>
           <section className="rounded-card border border-sand bg-bone p-6 sm:p-8">
-            <h2 className="font-display text-xl font-semibold tracking-tight text-ink">The limits</h2>
+            <h2 className="font-display text-xl font-semibold tracking-tight text-ink">What affects your choices</h2>
             <ul className="mt-4 divide-y divide-sand border-y border-sand text-base leading-7 text-ink">
               <li className="py-3">
                 Available choices depend on the plan and the construction stage. Earlier means more options.
@@ -48,7 +48,7 @@ export default function SemiCustomPage() {
           <section className="flex flex-col rounded-card border border-sand bg-card p-6 sm:p-8">
             <h2 className="font-display text-xl font-semibold tracking-tight text-ink">Six plans, made yours</h2>
             <p className="mt-2 text-sm leading-6 text-muted">
-              The California Ranch first release is reserving now, from $459,000. The other five models are
+              The California Ranch is reserving now, from $459,000. The other five models are
               available to ask about.
             </p>
             <div className="mt-auto flex flex-wrap gap-3 pt-6">

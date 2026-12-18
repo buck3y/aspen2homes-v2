@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import PlanCard from "@/components/PlanCard";
 import { plansSorted, sqftRange } from "@/lib/site";
@@ -21,6 +22,11 @@ export default function FloorPlansPage() {
             <PlanCard key={p.slug} plan={p} />
           ))}
         </div>
+        <p className="mt-8 text-center">
+          <Link href="/gallery" className="link-sweep text-sm text-ink">
+            See every photo in the gallery
+          </Link>
+        </p>
       </div>
     </>
   );

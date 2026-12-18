@@ -62,7 +62,7 @@ export default function AboutPage() {
         <section className="mt-12 rounded-card border border-sand bg-bone p-6 sm:p-8">
           <h2 className="font-display text-2xl font-semibold text-ink">Where we build</h2>
           <p className="mt-3 max-w-3xl text-base leading-7 text-muted">
-            Our current release is The California Ranch in Tehachapi. We also take inquiries from
+            The California Ranch is reserving now in Tehachapi. We also take inquiries from
             buyers in these communities. Availability is confirmed case by case.
           </p>
           <ul className="mt-5 flex flex-wrap gap-2.5">
@@ -75,6 +75,11 @@ export default function AboutPage() {
               </li>
             ))}
           </ul>
+          <p className="mt-5">
+            <Link href="/areas" className="link-sweep text-sm font-semibold text-ink">
+              Areas we serve
+            </Link>
+          </p>
         </section>
 
         <section className="mt-5 grid gap-8 rounded-card border border-sand bg-card p-6 sm:p-8 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-12">

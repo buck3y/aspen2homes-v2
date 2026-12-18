@@ -206,7 +206,7 @@ body {
   transform-origin: left;
 }
 
-/* Numbered section head: 01 ——— label */
+/* Section head: label ——— hairline rule */
 .section-head {
   display: flex;
   align-items: baseline;
