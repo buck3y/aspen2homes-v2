@@ -59,7 +59,7 @@ const iconWell =
 
 export const metadata: Metadata = {
   title: "Contact: Talk to a Local Builder",
-  description: `Contact Aspen II Homes in Tehachapi, CA. Call ${site.phone}, email ${site.email}, or send the form. Open daily, ${site.hours}.`,
+  description: `Contact Aspen II Homes in Tehachapi, CA. Call ${site.phone}, email ${site.email}, or send the form. ${site.hours}.`,
 };
 
 export default function ContactPage() {

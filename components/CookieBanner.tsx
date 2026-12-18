@@ -56,6 +56,8 @@ export default function CookieBanner() {
   const choose = (value: "accepted" | "declined") => {
     window.localStorage.setItem(KEY, value);
     listeners.forEach((notify) => notify());
+    // Analytics listens for this so an accept takes effect without a reload.
+    window.dispatchEvent(new Event("aspen2-consent"));
   };
 
   if (!shown) return null;

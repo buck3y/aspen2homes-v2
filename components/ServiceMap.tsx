@@ -117,6 +117,7 @@ export default function ServiceMap({ officeOnly = false, className = "h-[420px] 
         // Leaflet's stylesheet paints its container grey; keep it clear so the fallback shows through.
         style={{ background: "transparent" }}
         className="absolute inset-0"
+        role="region"
         aria-label={officeOnly ? "Map of the Aspen II Homes office in Tehachapi" : "Map of the areas Aspen II Homes builds in"}
       />
     </div>
