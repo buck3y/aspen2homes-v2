@@ -16,7 +16,7 @@ const links: [string, string][] = [
 
 // Click/keyboard/hover menu on desktop, flat list in the mobile drawer.
 const resourceLinks: [string, string][] = [
-  ["How It Works", "/our-process"],
+  ["How it works", "/our-process"],
   ["Financing", "/financing"],
   ["Buyer guides", "/guides"],
   ["Gallery", "/gallery"],

@@ -89,15 +89,16 @@ export default function HomePage() {
             aria-hidden
             className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-paper to-transparent"
           />
-          <div className="rise absolute inset-x-0 top-5 z-10 flex justify-center px-4 md:top-6 md:px-5">
-            <div className="flex flex-wrap items-center justify-center gap-2.5 rounded-full bg-black/45 px-4 py-1.5 backdrop-blur-md md:gap-3 md:px-5 md:py-2">
+          <div className="rise absolute inset-x-0 top-5 z-10 mx-auto flex max-w-7xl justify-start px-5 md:top-6">
+            <div className="flex items-center gap-2 rounded-full bg-black/45 px-3.5 py-1.5 backdrop-blur-md min-[380px]:gap-2.5 md:gap-3 md:px-5 md:py-2">
               <span className="text-[11px] font-semibold tracking-wide text-[#f5efe2] md:text-xs">Now reserving</span>
               <span className="text-xs text-[#f5efe2]/85 md:text-base">
-                {offer.community}, {offer.city}
+                {offer.community}
+                <span className="hidden min-[380px]:inline">, {offer.city}</span>
               </span>
             </div>
           </div>
-          <div className="relative mx-auto flex min-h-[64vh] max-w-7xl flex-col px-5 pb-14 pt-24 md:min-h-[78vh] md:pb-16 md:pt-20">
+          <div className="relative mx-auto flex min-h-[64vh] max-w-7xl flex-col px-5 pb-36 pt-24 md:min-h-[78vh] md:pb-16 md:pt-20">
             <div className="my-auto max-w-2xl">
               <h1 className="rise rise-1 max-w-2xl font-display text-5xl xl:text-8xl xl:tracking-[-0.03em] font-semibold leading-[0.98] tracking-tight text-[#f5efe2] md:text-7xl">
                 Reserve your home now

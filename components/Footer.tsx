@@ -63,7 +63,7 @@ export default function Footer() {
                 ["For sale", "/floor-plans/sunset-retreat"],
                 ["Financing", "/financing"],
                 ["About", "/about"],
-                ["Our Process", "/our-process"],
+                ["How it works", "/our-process"],
                 ["Contact", "/contact"],
               ] as [string, string][]
             ).map(([label, href]) => (
