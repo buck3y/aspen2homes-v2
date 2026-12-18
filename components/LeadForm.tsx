@@ -141,8 +141,12 @@ export default function LeadForm({
           </p>
         )}
         <p className="text-xs leading-5 text-muted">
-          By sending, you agree to be contacted about your inquiry. See our{" "}
-          <a href="/privacy" className="underline">privacy policy</a>.
+          By sending, you agree we may call or email you about this request. Sending this form
+          does not sign you up for text messages. We text only people who text us first, and we
+          send no marketing texts. See our{" "}
+          <a href="/terms" className="underline">terms</a>,{" "}
+          <a href="/privacy" className="underline">privacy notice</a>, and{" "}
+          <a href="/sms-terms" className="underline">text terms</a>.
         </p>
       </div>
     </form>

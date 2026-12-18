@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import LeadForm from "@/components/LeadForm";
 import ServiceMap from "@/components/ServiceMap";
 import PageHero from "@/components/PageHero";
-import { site } from "@/lib/site";
+import { serviceAreaNames, site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact — Talk to a Local Builder",
@@ -14,10 +14,28 @@ export default function ContactPage() {
     <>
       <PageHero
         title="Contact us"
-        blurb={`Questions about lots, models, financing or timelines? Call, email, or send the form, and we follow up ${site.followUp}. Sending a question commits you to nothing.`}
+        blurb="Reserve The California Ranch home, or ask about our other floor plans. Sending a question commits you to nothing. We explain any reservation terms before you commit."
       />
       <div className="mx-auto max-w-6xl px-5 py-16">
-      <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-start">
+      <div className="flex flex-wrap gap-2.5">
+        {(
+          [
+            ["Reserve a home", "/floor-plans/sunset-retreat#reserve"],
+            ["Request model pricing", "/semi-custom-homes"],
+            ["Ask about financing", "/financing"],
+            ["Schedule a tour", site.phoneHref],
+          ] as [string, string][]
+        ).map(([label, href]) => (
+          <a
+            key={label}
+            href={href}
+            className="rounded-full border border-sand bg-card px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-ink"
+          >
+            {label}
+          </a>
+        ))}
+      </div>
+      <div className="mt-10 grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-start">
         <div>
           <div className="space-y-5">
             <div className="flex items-start gap-4">
@@ -56,6 +74,11 @@ export default function ContactPage() {
             </div>
           </div>
 
+          <p className="mt-5 text-sm text-muted">
+            License <span className="font-semibold text-ink">{site.license}</span> · Serving{" "}
+            {serviceAreaNames.join(" · ")}
+          </p>
+
           <div className="relative mt-8 overflow-hidden rounded-card border border-sand">
             <ServiceMap officeOnly className="h-72 w-full" />
             {/* Click anywhere on the map to open Google Maps in a new tab */}
@@ -83,8 +106,15 @@ export default function ContactPage() {
           <LeadForm
             intent="contact"
             title="Send us a message"
-            blurb="Budget, timeline, first-time buyer: anything helps us point you the right way."
+            blurb={`Quick form · we reply ${site.followUp}.`}
           />
+          <p className="mt-3 text-xs text-muted">
+            No spam. No pressure. Prefer to call?{" "}
+            <a href={site.phoneHref} className="font-semibold text-clay hover:text-clay-hover">
+              {site.phone}
+            </a>
+            .
+          </p>
         </div>
       </div>
       </div>

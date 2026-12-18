@@ -5,7 +5,6 @@ import HeroSlideshow from "@/components/HeroSlideshow";
 import PlanCard from"@/components/PlanCard";
 import Faq from"@/components/Faq";
 import {
-  buyingSteps,
   cardKitchenPhoto,
   faq,
   fromShort,
