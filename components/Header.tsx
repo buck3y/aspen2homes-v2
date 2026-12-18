@@ -9,13 +9,13 @@ import { site } from "@/lib/site";
 const links: [string, string][] = [
   ["For sale", "/floor-plans/sunset-retreat"],
   ["Floor plans", "/floor-plans"],
-  ["How It Works", "/our-process"],
   ["About", "/about"],
   ["Areas we serve", "/areas"],
 ];
 
 // Hover menu on desktop, flat list in the mobile drawer.
 const resourceLinks: [string, string][] = [
+  ["How It Works", "/our-process"],
   ["Financing", "/financing"],
   ["Buyer guides", "/guides"],
   ["Gallery", "/gallery"],
