@@ -37,7 +37,13 @@ const advantage: [string, string, string][] = [
 ];
 
 const heroPlan = plans.find((p) => p.slug === "sunset-retreat")!;
-const photos = heroPlan.photos;
+// The hero shows only the strongest shots: rear with the hills, the side
+// elevation under open sky, the kitchen. All 17 stay on the plan page.
+const photos = [
+  "/assets/photos/sunset-retreat/17.webp",
+  "/assets/photos/sunset-retreat/02.webp",
+  "/assets/photos/sunset-retreat/04.webp",
+];
 
 export default function HomePage() {
   const firstRelease = plans.filter((p) => p.firstRelease);
@@ -161,7 +167,11 @@ export default function HomePage() {
                   className="dark-grade group block w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]"
                 >
                   <Image
-                    src={p.photos[0]}
+                    src={
+                      p.slug === "sunset-retreat"
+                        ? "/assets/photos/sunset-retreat/17.webp"
+                        : p.photos[0]
+                    }
                     alt={p.name}
                     width={800}
                     height={600}
