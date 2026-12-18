@@ -1,18 +1,41 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import { site } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: "Page not found",
+  alternates: { canonical: null },
+  robots: { index: false, follow: true },
+};
 
 export default function NotFound() {
   return (
-    <div className="mx-auto flex max-w-3xl flex-col items-center px-5 py-28 text-center">
-      <p className="font-display text-7xl font-semibold text-sand">404</p>
-      <h1 className="mt-4 font-display text-3xl font-semibold text-ink">Page not found</h1>
-      <p className="mt-3 text-sm text-muted">
-        That page doesn&rsquo;t exist or has moved. Try one of these:
+    <section className="mx-auto max-w-6xl px-5 pb-12 pt-16 sm:pb-20 sm:pt-24">
+      <p className="eyebrow text-clay">Error 404</p>
+      <h1 className="mt-3 max-w-2xl text-3xl font-semibold leading-tight tracking-tight text-ink sm:text-5xl">
+        We couldn&rsquo;t find that page
+      </h1>
+      <p className="mt-4 max-w-xl text-base leading-7 text-muted">
+        The link may be old, or the address mistyped. Here is where most people are headed.
       </p>
-      <div className="mt-8 flex flex-wrap justify-center gap-3">
-        <Link href="/" className="btn-primary">Home</Link>
-        <Link href="/floor-plans" className="btn-ghost !text-clay hover:!bg-sand-2">Floor plans</Link>
-        <Link href="/contact" className="btn-ghost !text-clay hover:!bg-sand-2">Contact</Link>
+      <div className="mt-8 flex flex-wrap gap-3">
+        <Link href="/floor-plans/sunset-retreat" className="btn-primary">
+          For sale
+        </Link>
+        <Link href="/floor-plans" className="btn-quiet">
+          Floor plans
+        </Link>
+        <Link href="/contact" className="btn-quiet">
+          Contact
+        </Link>
       </div>
-    </div>
+      <p className="mt-10 text-sm leading-6 text-muted">
+        Or call us at{" "}
+        <a href={site.phoneHref} className="font-semibold text-ink underline underline-offset-4">
+          {site.phone}
+        </a>
+        . {site.hours}.
+      </p>
+    </section>
   );
 }
