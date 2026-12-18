@@ -40,9 +40,20 @@ const heroPlan = plans.find((p) => p.slug === "sunset-retreat")!;
 // The hero shows only the strongest shots: rear with the hills, the side
 // elevation under open sky, the kitchen. All 17 stay on the plan page.
 const photos = [
+  "/assets/photos/tranquil-oasis/01.webp",
   "/assets/photos/sunset-retreat/02.webp",
+  "/assets/photos/enchanted-haven/01.webp",
   "/assets/photos/sunset-retreat/17.webp",
-  "/assets/photos/sunset-retreat/04.webp",
+  "/assets/photos/tranquil-abode/02.webp",
+];
+// Every slide names the home it shows and its status, so a portfolio reel
+// under one offer never implies a photo is the one being reserved.
+const photoLabels = [
+  "The Rambler · we can build it",
+  "The California Ranch · now reserving",
+  "The Post-and-Beam · built in the past",
+  "The California Ranch · now reserving",
+  "The Two-Story · we can build it",
 ];
 
 export default function HomePage() {
@@ -92,7 +103,7 @@ export default function HomePage() {
       />
       {/* Hero — vercel.com: black canvas, headline left, glowing mark center, facts right */}
       <section className="relative overflow-hidden">
-        <HeroSlideshow photos={photos}>
+        <HeroSlideshow photos={photos} labels={photoLabels}>
           <div aria-hidden className="hero-overlay absolute inset-0" />
           <div
             aria-hidden

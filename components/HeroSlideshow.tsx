@@ -3,7 +3,14 @@
 import { ReactNode, useEffect, useState } from "react";
 import Image from "next/image";
 
-type Props = { photos: string[]; children?: ReactNode; wrapperClassName?: string };
+type Props = {
+  photos: string[];
+  // Optional per-slide caption, e.g. which home the photo shows and its
+  // status on this site. Keeps a portfolio reel honest under one offer.
+  labels?: (string | undefined)[];
+  children?: ReactNode;
+  wrapperClassName?: string;
+};
 
 /**
  * The listing gallery: the main photo crossfades and drifts in with a slow
@@ -11,7 +18,7 @@ type Props = { photos: string[]; children?: ReactNode; wrapperClassName?: string
  * step through. Auto-advance stops the moment a visitor touches it.
  * Under prefers-reduced-motion it stays on the first photo, still.
  */
-export default function HeroSlideshow({ photos, children, wrapperClassName }: Props) {
+export default function HeroSlideshow({ photos, labels, children, wrapperClassName }: Props) {
   const [idx, setIdx] = useState(0);
   // Photos keep their zoom once shown, so a fading-out photo freezes
   // mid-zoom instead of snapping back to scale(1) and looking like a zoom-out.
@@ -32,6 +39,11 @@ export default function HeroSlideshow({ photos, children, wrapperClassName }: Pr
   return (
     <div>
       <div className={`relative isolate ${wrapperClassName ?? ""}`}>
+        {labels?.[idx] ? (
+          <span className="absolute bottom-28 left-5 z-20 rounded-full bg-black/45 px-3.5 py-1.5 text-xs font-medium text-[#f5efe2] backdrop-blur-sm md:left-8">
+            {labels[idx]}
+          </span>
+        ) : null}
         <div className="absolute inset-0 overflow-hidden" aria-hidden>
           {photos.map((src, i) => (
             <Image
