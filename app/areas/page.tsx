@@ -50,8 +50,8 @@ export default function AreasPage() {
               <ServiceMap className="h-[420px] w-full lg:h-[520px]" />
             </div>
             <p className="mt-3 text-sm leading-6 text-muted">
-              Every dot is a place we build or serve. Click a dot for its name, then open it in Google
-              Maps.
+              Every dot is a place we build or serve, and the shaded area is roughly where we work. Select a dot to
+              open it in Google Maps.
             </p>
           </section>
         </div>
