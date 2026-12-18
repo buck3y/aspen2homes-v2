@@ -47,6 +47,7 @@
   --color-gold: #2a2118; /* espresso badges with cream type */
   --color-blue: #7a561c;
   --color-muted: #6d5f4a;
+  --color-rust: #c0282d; /* error red, 4.8:1+ on cream and white */
   --color-accent-bright: #d8a43b; /* brass on the inverted espresso panels */
 }
 
@@ -107,6 +108,7 @@ body {
 /* Buttons: GitHub's — 6px radius, semibold, green primary */
 .btn,
 .btn-primary,
+.btn-quiet,
 .btn-gold,
 .btn-ghost {
   display: inline-flex;
@@ -383,4 +385,32 @@ h3 {
   pointer-events: none;
   opacity: 0.05;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Global focus-visible ring (keyboard only; the browser skips it on mouse
+   click). Brass in dark, bronze in light via --color-blue. Covers anything
+   focusable, including custom controls and scrollable regions. */
+:where(a[href], button, input, select, textarea, summary, [role="button"], [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 2px;
+}
+/* On the inverted ink surfaces (consent bar, primary pills) the ring flips to
+   the page color so it never disappears into the fill. */
+.bg-ink :focus-visible {
+  outline-color: var(--color-paper);
+}
+/* Programmatic focus targets (skip link lands on <main>) stay ringless. */
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
+/* Anchor jumps (#reserve and friends) land below the sticky header. */
+html {
+  scroll-padding-top: 6rem;
+}
+
+/* Dark mode: take the glare off the OpenStreetMap tiles without inverting
+   them, so roads and labels stay readable and the map stays recognizable. */
+:root:not([data-theme="light"]) .leaflet-tile-pane {
+  filter: brightness(0.78) contrast(1.05) saturate(0.8);
 }

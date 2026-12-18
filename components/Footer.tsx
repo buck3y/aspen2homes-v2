@@ -9,6 +9,9 @@ const FIND_ICONS: Record<string, string> = {
   BuildZoom: "/assets/find-buildzoom.png",
 };
 
+// Hover: ink color plus an underline, so the change is not color alone.
+const linkHover = "transition-colors hover:text-ink hover:underline hover:underline-offset-4";
+
 export default function Footer() {
   return (
     <footer className="mt-24 border-t border-sand bg-bone">
@@ -19,6 +22,7 @@ export default function Footer() {
             alt="Aspen II Homes"
             width={1265}
             height={871}
+            sizes="144px"
             className="h-24 w-auto only-light"
           />
           <Image
@@ -26,20 +30,21 @@ export default function Footer() {
             alt=""
             width={1265}
             height={871}
+            sizes="144px"
             className="h-24 w-auto only-dark"
             aria-hidden
           />
           <p className="mt-2 text-base text-muted">{site.tagline}</p>
           <address className="mt-5 text-sm not-italic leading-6 text-muted">
-            <a href={site.mapsUrl} className="hover:text-ink">
+            <a href={site.mapsUrl} className={linkHover}>
               {site.address}
             </a>
             <br />
-            <a href={site.phoneHref} className="hover:text-ink">
+            <a href={site.phoneHref} className={linkHover}>
               {site.phone}
             </a>
             <br />
-            <a href={`mailto:${site.email}`} className="hover:text-ink">
+            <a href={`mailto:${site.email}`} className={linkHover}>
               {site.email}
             </a>
           </address>
@@ -63,7 +68,7 @@ export default function Footer() {
               ] as [string, string][]
             ).map(([label, href]) => (
               <li key={href}>
-                <Link href={href} className="text-muted hover:text-ink">
+                <Link href={href} className={`text-muted ${linkHover}`}>
                   {label}
                 </Link>
               </li>
@@ -75,21 +80,23 @@ export default function Footer() {
           <p className="label text-ink">Service area</p>
           <p className="mt-4 text-sm leading-6 text-muted">{serviceAreaNames.join(", ")}</p>
           <p className="label mt-6 text-ink">Find us on</p>
-          <ul className="mt-3 space-y-2 text-sm">
+          <ul className="mt-3 space-y-2.5 text-sm">
             {profiles.map(([name, url]) => (
               <li key={name}>
                 <a
                   href={url}
-                  className="inline-flex items-center gap-2.5 text-muted hover:text-ink"
+                  className={`inline-flex items-center gap-2.5 text-muted ${linkHover}`}
                   rel="me"
                 >
-                  <Image
-                    src={FIND_ICONS[name]}
-                    alt=""
-                    width={16}
-                    height={16}
-                    className="h-4 w-4 object-contain"
-                  />
+                  <span className="flex h-5 w-5 shrink-0 items-center justify-center">
+                    <Image
+                      src={FIND_ICONS[name]}
+                      alt=""
+                      width={20}
+                      height={20}
+                      className="h-5 w-5 object-contain"
+                    />
+                  </span>
                   {name}
                 </a>
               </li>
@@ -101,17 +108,17 @@ export default function Footer() {
       <div className="border-t border-sand">
         <div className="mx-auto max-w-6xl px-5 py-6 text-xs leading-5 text-muted">
           <p>{disclaimer}</p>
-          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1">
-            <span>
+          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+            <span className="w-full sm:w-auto">
               © <Year /> {site.currentEntity} All rights reserved.
             </span>
-            <Link href="/privacy" className="underline hover:text-ink">
+            <Link href="/privacy" className="underline underline-offset-2 hover:text-ink">
               Privacy
             </Link>
-            <Link href="/terms" className="underline hover:text-ink">
+            <Link href="/terms" className="underline underline-offset-2 hover:text-ink">
               Terms
             </Link>
-            <Link href="/sms-terms" className="underline hover:text-ink">
+            <Link href="/sms-terms" className="underline underline-offset-2 hover:text-ink">
               Text terms
             </Link>
             <span>Equal Housing Opportunity</span>

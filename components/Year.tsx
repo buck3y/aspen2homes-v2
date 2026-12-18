@@ -1,12 +1,15 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
-/** Year is set after mount so prerender stays deterministic. */
+const subscribe = () => () => {};
+
+/** Server and hydration render the build-time year; the client then shows the real one. */
 export default function Year() {
-  const [year, setYear] = useState<number | null>(null);
-  useEffect(() => {
-    setYear(new Date().getFullYear());
-  }, []);
-  return <>{year ?? 2026}</>;
+  const year = useSyncExternalStore(
+    subscribe,
+    () => new Date().getFullYear(),
+    () => 2026,
+  );
+  return <>{year}</>;
 }
