@@ -40,6 +40,7 @@ export default function HeroSlideshow({ photos, children, wrapperClassName }: Pr
               alt=""
               fill
               sizes="100vw"
+              quality={90}
               priority={i === 0}
               className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-[1500ms] ease-in-out ${
                 i === idx ? "opacity-100" : "opacity-0"

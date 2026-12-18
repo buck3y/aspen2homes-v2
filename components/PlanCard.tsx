@@ -16,7 +16,7 @@ export default function PlanCard({ plan }: { plan: Plan }) {
   return (
     <Link
       href={planUrl(plan)}
-      className="group flex h-full flex-col overflow-hidden rounded-card bg-card border border-sand transition-shadow hover:shadow-[0_12px_40px_-12px_rgba(16,40,11,0.25)]"
+      className="group flex h-full flex-col overflow-hidden rounded-card bg-card border border-sand shadow-soft transition-shadow hover:shadow-[0_12px_40px_-12px_rgba(16,40,11,0.25)]"
     >
       <div className="relative aspect-[4/3] overflow-hidden bg-sand-2">
         {cover ? (
@@ -25,6 +25,7 @@ export default function PlanCard({ plan }: { plan: Plan }) {
             alt={`${plan.name} exterior`}
             fill
             sizes="(min-width: 768px) 33vw, 90vw"
+              quality={90}
             className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
           />
         ) : (

@@ -29,6 +29,7 @@ export default function PhotoGallery({ photos, captions }: Props) {
               alt={`Photo ${i + 1} of ${photos.length} of the home`}
               fill
               sizes="(min-width: 1152px) 1100px, 100vw"
+              quality={90}
               className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ease-in-out ${
                 i === idx ? "opacity-100" : "opacity-0"
               }`}
@@ -83,7 +84,8 @@ export default function PhotoGallery({ photos, captions }: Props) {
                 i === idx ? "opacity-100 ring-2 ring-clay" : "opacity-60 hover:opacity-100"
               }`}
             >
-              <Image src={src} alt="" fill sizes="64px" className="object-cover" />
+              <Image src={src} alt="" fill sizes="64px"
+              quality={90} className="object-cover" />
             </button>
           ))}
         </div>

@@ -94,6 +94,10 @@ export default function HomePage() {
       <section className="relative overflow-hidden">
         <HeroSlideshow photos={photos}>
           <div aria-hidden className="hero-overlay absolute inset-0" />
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-paper to-transparent"
+          />
           <div className="rise absolute inset-x-0 top-5 z-10 flex justify-center px-4 md:top-6 md:px-5">
             <div className="flex flex-wrap items-center justify-center gap-2.5 rounded-full bg-black/45 px-4 py-1.5 backdrop-blur-md md:gap-3 md:px-5 md:py-2">
               <span className="text-[11px] font-semibold tracking-wide text-[#f5efe2] md:text-xs">Now reserving</span>
@@ -104,7 +108,7 @@ export default function HomePage() {
           </div>
           <div className="relative mx-auto flex min-h-[64vh] max-w-7xl flex-col justify-center px-5 pb-12 pt-24 md:min-h-[78vh] md:pb-20 md:pt-20">
             <div className="max-w-2xl">
-              <h1 className="rise rise-1 max-w-2xl font-display text-5xl font-semibold leading-[0.98] tracking-tight text-[#f5efe2] md:text-7xl">
+              <h1 className="rise rise-1 max-w-2xl font-display text-5xl xl:text-8xl xl:tracking-[-0.03em] font-semibold leading-[0.98] tracking-tight text-[#f5efe2] md:text-7xl">
                 Reserve your home now
               </h1>
               <p className="rise rise-2 mt-5 max-w-md text-base leading-7 text-[#f5efe2]/85 md:mt-6 md:text-lg md:leading-8">
@@ -131,9 +135,12 @@ export default function HomePage() {
 
       <section className="pt-16 pb-24">
         <div className="mx-auto max-w-6xl px-5">
-          <h2 className="mx-auto mt-3 text-center text-3xl font-display font-semibold tracking-tight text-ink sm:text-4xl">
-            Homes we can build
-          </h2>
+          <div className="section-head text-ink">
+            <span className="text-sm font-semibold text-clay">01</span>
+            <h2 className="text-3xl font-display font-semibold tracking-tight sm:text-4xl">
+              Homes we can build
+            </h2>
+          </div>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {plansSorted.slice(0, 3).map((p) => (
               <PlanCard key={p.slug} plan={p} />
@@ -152,9 +159,12 @@ export default function HomePage() {
 
       <section className="pb-4">
         <div className="mx-auto max-w-6xl px-5">
-          <h2 className="text-center text-3xl font-display font-semibold tracking-tight text-ink sm:text-4xl">
-            Floor plans we&rsquo;ve done in the past
-          </h2>
+          <div className="section-head text-ink">
+              <span className="text-sm font-semibold text-clay">02</span>
+              <h2 className="text-3xl font-display font-semibold tracking-tight sm:text-4xl">
+                Floor plans we&rsquo;ve done in the past
+              </h2>
+            </div>
           <div data-reveal className="mt-12 flex flex-wrap justify-center gap-6">
             {plansSorted
               // The Ranchero's only images are artist renderings (disclosed on its
@@ -170,12 +180,14 @@ export default function HomePage() {
                     src={
                       p.slug === "sunset-retreat"
                         ? "/assets/photos/sunset-retreat/17.webp"
-                        : p.photos[0]
+                        : p.folder === "tranquil-abode"
+                          ? "/assets/photos/tranquil-abode/02.webp"
+                          : p.photos[0]
                     }
                     alt={p.name}
                     width={800}
                     height={600}
-                    className="aspect-[4/3] w-full rounded-xl object-cover"
+                    className="aspect-[4/3] w-full rounded-card object-cover"
                   />
                   <p className="mt-2 text-sm font-medium text-ink group-hover:text-clay">
                     {p.name}
@@ -192,13 +204,13 @@ export default function HomePage() {
       </section>
 
       {/* Reviews + FAQ */}
-      <section className="pb-2 pt-12">
+      <section className="border-y border-sand bg-bone py-16">
         <h2 className="text-center text-3xl font-display font-semibold tracking-tight text-ink sm:text-4xl">
           What our clients have said
         </h2>
         <TestimonialRotator />
       </section>
-      <section className="pb-24 pt-2">
+      <section className="pb-24 pt-16">
         <div className="mx-auto max-w-6xl px-5">
           <h2 className="mx-auto mt-3 text-center text-3xl font-display font-semibold tracking-tight text-ink sm:text-4xl">
             Common questions

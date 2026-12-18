@@ -43,7 +43,7 @@ export default function Gallery({ photos, planName }: Props) {
             key={p.src}
             type="button"
             onClick={() => setOpen(i)}
-            className="group relative aspect-[4/3] overflow-hidden rounded-xl bg-sand-2 focus-visible:outline-2 focus-visible:outline-clay"
+            className="group relative aspect-[4/3] overflow-hidden rounded-card bg-sand-2 focus-visible:outline-2 focus-visible:outline-clay"
             aria-label={`Open photo: ${p.caption || `${planName} photo ${i + 1}`}`}
           >
             <Image
@@ -51,6 +51,7 @@ export default function Gallery({ photos, planName }: Props) {
               alt={`${planName}: ${p.caption || `photo ${i + 1}`}`}
               fill
               sizes="(min-width: 640px) 30vw, 45vw"
+              quality={90}
               className="object-cover transition-transform duration-500 group-hover:scale-[1.05]"
             />
           </button>
@@ -87,6 +88,7 @@ export default function Gallery({ photos, planName }: Props) {
               alt={`${planName}: ${photos[open].caption || `photo ${open + 1}`}`}
               fill
               sizes="100vw"
+              quality={90}
               className="object-contain"
             />
           </div>

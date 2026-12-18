@@ -47,6 +47,7 @@ export default function AboutPage() {
             alt="A finished Aspen II Homes home"
             fill
             sizes="(min-width: 1024px) 50vw, 100vw"
+            quality={90}
             className="object-cover"
           />
         </div>
