@@ -7,6 +7,7 @@ type LeadBody = {
   email?: string;
   message?: string;
   intent?: string;
+  topic?: string; // "What can we help with?" chip on the contact form
   home?: string; // which release home they want to reserve
   website?: string; // honeypot
 };
@@ -16,6 +17,7 @@ const clean = (v: unknown, max = 2000) =>
 
 // Leads land in self-hosted Postgres (sql/schema.sql). message -> notes,
 // intent -> interest, and the release home rides along in interest and raw.
+// The optional topic chip is stored as a first line of the message, so no schema change.
 export async function POST(req: Request) {
   let body: LeadBody;
   try {
@@ -30,13 +32,25 @@ export async function POST(req: Request) {
   const name = clean(body.name, 100);
   const phone = clean(body.phone, 40);
   const email = clean(body.email, 150);
-  const message = clean(body.message, 3000);
+  const topic = clean(body.topic, 60);
+  const typed = clean(body.message, 3000);
+  const message = topic ? `Topic: ${topic}${typed ? `\n\n${typed}` : ""}` : typed;
   const intent = clean(body.intent, 60) || "contact";
   const home = clean(body.home, 60);
   const interest = home ? `${intent} — ${home}` : intent;
 
   if (!name || !phone) {
-    return NextResponse.json({ ok: false, error: "missing fields" }, { status: 400 });
+    return NextResponse.json(
+      { ok: false, error: "missing fields", field: !name ? "name" : "phone" },
+      { status: 400 },
+    );
+  }
+  const phoneDigits = phone.replace(/\D/g, "").length;
+  if (phoneDigits < 10 || phoneDigits > 15) {
+    return NextResponse.json({ ok: false, error: "invalid phone", field: "phone" }, { status: 400 });
+  }
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return NextResponse.json({ ok: false, error: "invalid email", field: "email" }, { status: 400 });
   }
 
   const planMatch = /^plan:(.+)$/.exec(intent);
@@ -64,7 +78,8 @@ export async function POST(req: Request) {
         name,
         phone,
         email,
-        message,
+        message: typed,
+        topic: topic || null,
         intent,
         home: home || null,
         receivedAt: new Date().toISOString(),
