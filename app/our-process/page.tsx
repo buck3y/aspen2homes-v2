@@ -4,7 +4,7 @@ import PageHero from "@/components/PageHero";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Our Process — From First Call to Keys",
+  title: "Our Process: From First Call to Keys",
   description: `How buying or building with Aspen II Homes works: two paths, reserve and customize or semi-custom, then six stages from first call to keys.`,
 };
 
@@ -48,9 +48,9 @@ export default function ProcessPage() {
         title="How it works"
         blurb="Two ways in, one team. Your exact steps depend on the path you choose; we&rsquo;ll walk you through each one, and we put the terms in writing at every step."
       />
-      <div className="mx-auto max-w-6xl px-5 py-16">
+      <div className="mx-auto max-w-6xl px-5 py-12 sm:py-16">
         <div data-reveal className="grid gap-5 sm:grid-cols-2">
-          <div className="rounded-card border-2 border-clay bg-paper p-7">
+          <div className="flex flex-col rounded-card border border-clay bg-card p-7 ring-1 ring-clay">
             <p className="label text-clay">Path 01 · Reserve &amp; customize</p>
             <h2 className="mt-2 font-display text-2xl font-semibold text-ink">
               The California Ranch
@@ -61,14 +61,16 @@ export default function ProcessPage() {
               before they are built. Ask about pricing terms.
             </p>
             <p className="mt-4 text-lg font-semibold text-ink">From $459,000</p>
-            <Link
-              href="/floor-plans/sunset-retreat#reserve"
-              className="btn-primary mt-4 inline-flex !rounded-full !px-6 !py-3"
-            >
-              See availability
-            </Link>
+            <div className="mt-auto pt-6">
+              <Link
+                href="/floor-plans/sunset-retreat#reserve"
+                className="btn-primary !rounded-full !px-6 !py-3"
+              >
+                See availability
+              </Link>
+            </div>
           </div>
-          <div className="rounded-card bg-bone border border-sand p-7">
+          <div className="flex flex-col rounded-card border border-sand bg-bone p-7">
             <p className="label text-muted">Path 02 · Semi-custom</p>
             <h2 className="mt-2 font-display text-2xl font-semibold text-ink">
               Choose your model
@@ -78,51 +80,51 @@ export default function ProcessPage() {
               Pick from our proven model layouts and personalize the details that matter most. A
               guided path to a brand-new home.
             </p>
-            <Link
-              href="/floor-plans"
-              className="btn-quiet mt-4 inline-flex !rounded-full !px-6 !py-3"
-            >
-              Compare floor plans
-            </Link>
+            <p className="mt-4 text-sm leading-6 text-muted">
+              Pricing for the other models depends on the homesite, finishes and options.
+            </p>
+            <div className="mt-auto pt-6">
+              <Link href="/floor-plans" className="btn-quiet !rounded-full !px-6 !py-3">
+                Compare floor plans
+              </Link>
+            </div>
           </div>
         </div>
 
-        <p className="mt-6 max-w-3xl text-sm leading-6 text-muted">
-          The California Ranch first release from $459,000. Pricing for the other models depends on
-          the homesite, finishes and options.
-        </p>
-
-        <h2 className="mt-16 font-display text-2xl font-semibold tracking-tight text-ink">
-          Step by step, from first call to keys.
-        </h2>
-        <ol data-reveal className="mt-8 space-y-6">
-          {stages.map(([title, text, note], i) => (
-            <li key={title} className="grid gap-2 sm:grid-cols-[3.5rem_1fr] sm:gap-6">
-              <span className="tnum font-mono text-sm font-semibold text-clay">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <div>
-                <h3 className="text-lg font-semibold text-ink">{title}</h3>
-                <p className="mt-1 max-w-3xl text-base leading-7 text-muted">{text}</p>
-                {note && <p className="mt-1 text-sm text-muted">{note}</p>}
-              </div>
-            </li>
-          ))}
-        </ol>
-
-        <div className="mt-16 flex flex-wrap items-center justify-center gap-3 border-t border-sand pt-10">
-          <Link
-            href="/floor-plans/sunset-retreat#reserve"
-            className="btn-primary !rounded-full !px-6 !py-3"
-          >
-            Reserve a home
-          </Link>
-          <a
-            href={site.phoneHref}
-            className="btn-quiet !rounded-full !px-6 !py-3"
-          >
-            Call {site.phone}
-          </a>
+        <div className="mt-14 grid gap-8 border-t border-sand pt-12 lg:grid-cols-[18rem_1fr] lg:gap-12">
+          <h2 className="font-display text-2xl font-semibold tracking-tight text-ink lg:sticky lg:top-24 lg:self-start">
+            Step by step, from first call to keys.
+          </h2>
+          <div>
+            <ol data-reveal className="divide-y divide-sand border-y border-sand">
+              {stages.map(([title, text, note], i) => (
+                <li
+                  key={title}
+                  className="grid gap-1 py-5 sm:grid-cols-[3.5rem_1fr] sm:items-baseline sm:gap-6"
+                >
+                  <span className="tnum font-mono text-sm font-semibold text-clay">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <div>
+                    <h3 className="text-lg font-semibold text-ink">{title}</h3>
+                    <p className="mt-1 max-w-2xl text-base leading-7 text-muted">{text}</p>
+                    {note && <p className="mt-1 text-sm text-muted">{note}</p>}
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link
+                href="/floor-plans/sunset-retreat#reserve"
+                className="btn-primary !rounded-full !px-6 !py-3"
+              >
+                Reserve a home
+              </Link>
+              <a href={site.phoneHref} className="btn-quiet !rounded-full !px-6 !py-3">
+                Call {site.phone}
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </>

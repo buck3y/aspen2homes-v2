@@ -17,39 +17,41 @@ export default function SemiCustomPage() {
         blurb="Pick one of six floor plans and personalize the details that matter most. A guided path to a brand-new home without designing from a blank page."
       />
 
-      <section className="py-14">
-        <div className="mx-auto grid max-w-4xl gap-10 px-5 md:grid-cols-2">
-          <div>
-            <h2 className="text-xl font-semibold tracking-tight text-ink">What you can choose</h2>
-            <ul className="mt-4 space-y-3 text-base leading-7 text-muted">
-              <li>Flooring</li>
-              <li>Paint colors</li>
-              <li>Cabinetry</li>
-              <li>Kitchen layout details on plans that allow it</li>
+      <div className="mx-auto max-w-6xl px-5 py-12 sm:py-16">
+        <div className="grid gap-5 md:grid-cols-2 md:items-start">
+          <section className="rounded-card border border-sand bg-card p-6 sm:p-8">
+            <h2 className="font-display text-xl font-semibold tracking-tight text-ink">What you can choose</h2>
+            <ul className="mt-4 divide-y divide-sand border-y border-sand text-base leading-7 text-ink">
+              <li className="py-3">Flooring</li>
+              <li className="py-3">Paint colors</li>
+              <li className="py-3">Cabinetry</li>
+              <li className="py-3">Kitchen layout details on plans that allow it</li>
             </ul>
             <p className="mt-4 text-sm leading-6 text-muted">
               We confirm the full list of choices for your plan and homesite during your consultation.
             </p>
-          </div>
-          <div>
-            <h2 className="text-xl font-semibold tracking-tight text-ink">The limits</h2>
-            <ul className="mt-4 space-y-3 text-base leading-7 text-muted">
-              <li>Available choices depend on the plan and the construction stage. Earlier means more options.</li>
-              <li>Structural changes are discussed case by case and may change price and timing.</li>
+          </section>
+          <section className="rounded-card border border-sand bg-bone p-6 sm:p-8">
+            <h2 className="font-display text-xl font-semibold tracking-tight text-ink">The limits</h2>
+            <ul className="mt-4 divide-y divide-sand border-y border-sand text-base leading-7 text-ink">
+              <li className="py-3">
+                Available choices depend on the plan and the construction stage. Earlier means more options.
+              </li>
+              <li className="py-3">
+                Structural changes are discussed case by case and may change price and timing.
+              </li>
             </ul>
-          </div>
+          </section>
         </div>
-      </section>
 
-      <section className="pb-20">
-        <div className="mx-auto max-w-3xl px-5">
-          <div className="rounded-card border border-sand bg-card p-8 text-center">
-            <p className="text-lg font-semibold text-ink">Six plans, made yours</p>
+        <div className="mt-5 grid gap-5 md:grid-cols-2">
+          <section className="flex flex-col rounded-card border border-sand bg-card p-6 sm:p-8">
+            <h2 className="font-display text-xl font-semibold tracking-tight text-ink">Six plans, made yours</h2>
             <p className="mt-2 text-sm leading-6 text-muted">
               The California Ranch first release is reserving now, from $459,000. The other five models are
               available to ask about.
             </p>
-            <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <div className="mt-auto flex flex-wrap gap-3 pt-6">
               <Link href="/floor-plans" className="btn-primary !rounded-full !px-6 !py-3">
                 Compare the six plans
               </Link>
@@ -57,10 +59,10 @@ export default function SemiCustomPage() {
                 Call {site.phone}
               </a>
             </div>
-          </div>
+          </section>
 
-          <div className="mt-10 rounded-card border border-sand p-8 text-center">
-            <h2 className="text-lg font-semibold text-ink">Already own a lot?</h2>
+          <section className="flex flex-col rounded-card border border-sand p-6 sm:p-8">
+            <h2 className="font-display text-xl font-semibold tracking-tight text-ink">Already own a lot?</h2>
             <p className="mt-2 text-sm leading-6 text-muted">
               Tell us where your parcel is and when you hope to build. We will walk you through what a
               feasibility review would involve.
@@ -69,15 +71,14 @@ export default function SemiCustomPage() {
               That is an initial conversation, not a determination that your lot is buildable. Zoning,
               access, utilities, permits and site conditions need review first.
             </p>
-            <Link
-              href="/contact?interest=lot#form"
-              className="btn-quiet mt-6 inline-flex !rounded-full !px-6 !py-3"
-            >
-              Ask about my lot
-            </Link>
-          </div>
+            <div className="mt-auto pt-6">
+              <Link href="/contact?interest=lot#form" className="btn-quiet !rounded-full !px-6 !py-3">
+                Ask about my lot
+              </Link>
+            </div>
+          </section>
         </div>
-      </section>
+      </div>
     </>
   );
 }

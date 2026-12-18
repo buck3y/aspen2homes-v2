@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import ArticleShell from "@/components/ArticleShell";
 import PageHero from "@/components/PageHero";
 import { site } from "@/lib/site";
 
@@ -16,11 +17,10 @@ export default function WeatherGuide() {
         title="Tehachapi weather and new homes"
         blurb="Reviewed October 2026. Use the checklist below to compare any builder, including us."
       />
-
-      <section className="py-14">
-        <div className="mx-auto max-w-3xl px-5">
-          <h2 className="text-xl font-semibold tracking-tight text-ink">The short answer</h2>
-          <ul className="mt-4 space-y-3 text-base leading-7 text-muted">
+      <ArticleShell current="/guides/tehachapi-weather-new-home">
+      <section className="mt-12 first:mt-0">
+          <h2 className="font-display text-2xl font-semibold tracking-tight text-ink">The short answer</h2>
+          <ul className="mt-4 list-disc space-y-3 pl-5 text-base leading-7 text-ink/80 marker:text-muted">
             <li>
               Tehachapi sits at <strong className="text-ink">3,970 feet</strong> in the Tehachapi Mountains,
               about 35 miles east of Bakersfield on Highway 58.
@@ -35,13 +35,11 @@ export default function WeatherGuide() {
               exceptions. A new code cycle took effect January 1, 2026.
             </li>
           </ul>
-        </div>
       </section>
 
-      <section className="py-6">
-        <div className="mx-auto max-w-3xl px-5">
-          <h2 className="text-xl font-semibold tracking-tight text-ink">What it means for a house</h2>
-          <ul className="mt-4 space-y-3 text-base leading-7 text-muted">
+      <section className="mt-12 first:mt-0">
+          <h2 className="font-display text-2xl font-semibold tracking-tight text-ink">What it means for a house</h2>
+          <ul className="mt-4 list-disc space-y-3 pl-5 text-base leading-7 text-ink/80 marker:text-muted">
             <li>
               <strong className="text-ink">Wind</strong> tests roofing, garage doors and windows. Well-fastened
               roofing and sealed openings keep out dust and drafts.
@@ -59,13 +57,11 @@ export default function WeatherGuide() {
               patio and good attic ventilation help in summer.
             </li>
           </ul>
-        </div>
       </section>
 
-      <section className="py-6">
-        <div className="mx-auto max-w-3xl px-5">
-          <h2 className="text-xl font-semibold tracking-tight text-ink">Questions to ask any builder</h2>
-          <ul className="mt-4 space-y-3 text-base leading-7 text-muted">
+      <section className="mt-12 first:mt-0">
+          <h2 className="font-display text-2xl font-semibold tracking-tight text-ink">Questions to ask any builder</h2>
+          <ul className="mt-4 list-disc space-y-3 pl-5 text-base leading-7 text-ink/80 marker:text-muted">
             <li>What roofing do you use, and how is it fastened for wind?</li>
             <li>What insulation goes in the walls and attic?</li>
             <li>What windows and exterior doors do you install, and how are they sealed?</li>
@@ -77,17 +73,15 @@ export default function WeatherGuide() {
             Ask us these same questions. We will answer them for the exact plan and homesite you are looking
             at.
           </p>
-        </div>
       </section>
 
-      <section className="pb-20 pt-6">
-        <div className="mx-auto max-w-3xl px-5">
-          <div className="rounded-card border border-sand bg-card p-8 text-center">
+      <section className="mt-12 first:mt-0">
+          <div className="rounded-card border border-sand bg-card p-6 sm:p-8">
             <p className="text-lg font-semibold text-ink">See how we build, in person</p>
             <p className="mt-2 text-sm leading-6 text-muted">
               Ask for the spec sheet for the plan you like, and tour The California Ranch.
             </p>
-            <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <div className="mt-6 flex flex-wrap gap-3">
               <Link href="/floor-plans/sunset-retreat#reserve" className="btn-primary !rounded-full !px-6 !py-3">
                 Reserve a home
               </Link>
@@ -96,8 +90,8 @@ export default function WeatherGuide() {
               </a>
             </div>
           </div>
-        </div>
       </section>
+      </ArticleShell>
     </>
   );
 }

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import ArticleShell from "@/components/ArticleShell";
 import PageHero from "@/components/PageHero";
 import { site } from "@/lib/site";
 
@@ -16,11 +17,10 @@ export default function BudgetGuide() {
         title="What to budget for a new home in Tehachapi"
         blurb="Reviewed October 2026. Examples use The California Ranch starting price; your figures depend on your loan and address."
       />
-
-      <section className="py-14">
-        <div className="mx-auto max-w-3xl px-5">
-          <h2 className="text-xl font-semibold tracking-tight text-ink">The short answer</h2>
-          <ul className="mt-4 space-y-3 text-base leading-7 text-muted">
+      <ArticleShell current="/guides/new-home-costs-tehachapi">
+      <section className="mt-12 first:mt-0">
+          <h2 className="font-display text-2xl font-semibold tracking-tight text-ink">The short answer</h2>
+          <ul className="mt-4 list-disc space-y-3 pl-5 text-base leading-7 text-ink/80 marker:text-muted">
             <li>
               A The California Ranch home starts at <strong className="text-ink">$459,000</strong> for 1,715 sq ft,
               about <strong className="text-ink">$268 per square foot</strong> (starting price divided by
@@ -40,13 +40,11 @@ export default function BudgetGuide() {
               the Kern County Assessor by February 15 to take $7,000 off the taxable value.
             </li>
           </ul>
-        </div>
       </section>
 
-      <section className="py-6">
-        <div className="mx-auto max-w-3xl px-5">
-          <h2 className="text-xl font-semibold tracking-tight text-ink">Costs beyond the price</h2>
-          <div className="mt-4 overflow-x-auto rounded-card border border-sand">
+      <section className="mt-12 first:mt-0">
+          <h2 className="font-display text-2xl font-semibold tracking-tight text-ink">Costs beyond the price</h2>
+          <div className="mt-4 overflow-x-auto rounded-card border border-sand bg-card">
             <table className="w-full text-left text-sm">
               <thead>
                 <tr className="border-b border-sand text-muted">
@@ -84,13 +82,11 @@ export default function BudgetGuide() {
               </tbody>
             </table>
           </div>
-        </div>
       </section>
 
-      <section className="py-6">
-        <div className="mx-auto max-w-3xl px-5">
-          <h2 className="text-xl font-semibold tracking-tight text-ink">Property tax, with an example</h2>
-          <div className="mt-4 overflow-x-auto rounded-card border border-sand">
+      <section className="mt-12 first:mt-0">
+          <h2 className="font-display text-2xl font-semibold tracking-tight text-ink">Property tax, with an example</h2>
+          <div className="mt-4 overflow-x-auto rounded-card border border-sand bg-card">
             <table className="w-full text-left text-sm">
               <tbody className="text-ink">
                 <tr className="border-b border-sand">
@@ -116,17 +112,15 @@ export default function BudgetGuide() {
             An example, not a quote. Assessed value can differ from the purchase price, and bonds and
             special assessments add to the 1% base.
           </p>
-        </div>
       </section>
 
-      <section className="pb-20 pt-6">
-        <div className="mx-auto max-w-3xl px-5">
-          <div className="rounded-card border border-sand bg-card p-8 text-center">
+      <section className="mt-12 first:mt-0">
+          <div className="rounded-card border border-sand bg-card p-6 sm:p-8">
             <p className="text-lg font-semibold text-ink">Want the full budget for your home?</p>
             <p className="mt-2 text-sm leading-6 text-muted">
               Ask us what the starting price includes for the home you are considering.
             </p>
-            <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <div className="mt-6 flex flex-wrap gap-3">
               <Link href="/floor-plans/sunset-retreat#reserve" className="btn-primary !rounded-full !px-6 !py-3">
                 Reserve a home
               </Link>
@@ -135,8 +129,8 @@ export default function BudgetGuide() {
               </a>
             </div>
           </div>
-        </div>
       </section>
+      </ArticleShell>
     </>
   );
 }

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import ArticleShell from "@/components/ArticleShell";
 import PageHero from "@/components/PageHero";
 import { site } from "@/lib/site";
 
@@ -16,11 +17,10 @@ export default function FirstTimeBuyerGuide() {
         title="First-time buyer programs in Kern County"
         blurb="Reviewed October 2026. Program figures change; your lender confirms the exact numbers."
       />
-
-      <section className="py-14">
-        <div className="mx-auto max-w-3xl px-5">
-          <h2 className="text-xl font-semibold tracking-tight text-ink">The short answer</h2>
-          <ul className="mt-4 space-y-3 text-base leading-7 text-muted">
+      <ArticleShell current="/guides/first-time-buyer-programs-kern-county">
+      <section className="mt-12 first:mt-0">
+          <h2 className="font-display text-2xl font-semibold tracking-tight text-ink">The short answer</h2>
+          <ul className="mt-4 list-disc space-y-3 pl-5 text-base leading-7 text-ink/80 marker:text-muted">
             <li>
               Most buyers pair a low-down first loan (FHA, VA for veterans, or conventional) with state
               help from CalHFA.
@@ -43,13 +43,11 @@ export default function FirstTimeBuyerGuide() {
               savings at The California Ranch. Terms apply.
             </li>
           </ul>
-        </div>
       </section>
 
-      <section className="py-6">
-        <div className="mx-auto max-w-3xl px-5">
-          <h2 className="text-xl font-semibold tracking-tight text-ink">The programs at a glance</h2>
-          <div className="mt-4 overflow-x-auto rounded-card border border-sand">
+      <section className="mt-12 first:mt-0">
+          <h2 className="font-display text-2xl font-semibold tracking-tight text-ink">The programs at a glance</h2>
+          <div className="mt-4 overflow-x-auto rounded-card border border-sand bg-card">
             <table className="w-full text-left text-sm">
               <thead>
                 <tr className="border-b border-sand text-muted">
@@ -86,13 +84,11 @@ export default function FirstTimeBuyerGuide() {
             USDA loans exist for designated rural areas; eligibility depends on the exact address, so check
             USDA&apos;s map or ask your lender.
           </p>
-        </div>
       </section>
 
-      <section className="py-6">
-        <div className="mx-auto max-w-3xl px-5">
-          <h2 className="text-xl font-semibold tracking-tight text-ink">What that looks like on a $459,000 home</h2>
-          <div className="mt-4 overflow-x-auto rounded-card border border-sand">
+      <section className="mt-12 first:mt-0">
+          <h2 className="font-display text-2xl font-semibold tracking-tight text-ink">What that looks like on a $459,000 home</h2>
+          <div className="mt-4 overflow-x-auto rounded-card border border-sand bg-card">
             <table className="w-full text-left text-sm">
               <thead>
                 <tr className="border-b border-sand text-muted">
@@ -115,13 +111,11 @@ export default function FirstTimeBuyerGuide() {
               </tbody>
             </table>
           </div>
-        </div>
       </section>
 
-      <section className="py-6">
-        <div className="mx-auto max-w-3xl px-5">
-          <h2 className="text-xl font-semibold tracking-tight text-ink">Four steps</h2>
-          <ol className="mt-4 space-y-3 text-base leading-7 text-muted">
+      <section className="mt-12 first:mt-0">
+          <h2 className="font-display text-2xl font-semibold tracking-tight text-ink">Four steps</h2>
+          <ol className="mt-4 space-y-3 text-base leading-7 text-ink/80">
             <li>
               <strong className="text-ink">1. Take a homebuyer education course</strong> if you will use
               CalHFA help. One borrower on the loan completes it.
@@ -138,17 +132,15 @@ export default function FirstTimeBuyerGuide() {
               apply up to $15,000 toward their home. Terms apply.
             </li>
           </ol>
-        </div>
       </section>
 
-      <section className="pb-20 pt-6">
-        <div className="mx-auto max-w-3xl px-5">
-          <div className="rounded-card border border-sand bg-card p-8 text-center">
+      <section className="mt-12 first:mt-0">
+          <div className="rounded-card border border-sand bg-card p-6 sm:p-8">
             <p className="text-lg font-semibold text-ink">Want the numbers for your home?</p>
             <p className="mt-2 text-sm leading-6 text-muted">
               Tell us your budget and timeline and we will walk through which programs fit.
             </p>
-            <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <div className="mt-6 flex flex-wrap gap-3">
               <Link href="/floor-plans/sunset-retreat#reserve" className="btn-primary !rounded-full !px-6 !py-3">
                 Reserve a home
               </Link>
@@ -161,8 +153,8 @@ export default function FirstTimeBuyerGuide() {
             We are a home builder, not a lender. Programs are offered by lenders and are subject to
             eligibility, approval and terms. Figures checked against CalHFA pages in October 2026.
           </p>
-        </div>
       </section>
+      </ArticleShell>
     </>
   );
 }
