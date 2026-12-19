@@ -42,7 +42,7 @@ const paths = [
     price: "From $459,000",
     photo: "/assets/photos/sunset-retreat/01.webp",
     alt: "Sunset Retreat, exterior",
-    pictured: null,
+    pictured: "Pictured: Sunset Retreat · virtually landscaped",
     status: "Now reserving",
     cta: { href: "/floor-plans/sunset-retreat#reserve", label: "Reserve a home", primary: true },
   },

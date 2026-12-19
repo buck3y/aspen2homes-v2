@@ -456,6 +456,18 @@ export const coverFor = (plan: Plan): string | undefined => {
 
 // Hero + key photos, derived the same way the old site did (by caption would need captions.json;
 // we use known-good slots instead so the build doesn't depend on file order).
+// Photos whose bare-dirt yard was replaced with lawn and plantings in editing.
+// The house in each is the real photograph; anywhere one is shown, say so.
+export const LANDSCAPED = new Set(
+  [
+    "enchanted-haven/01", "grand-haven/01", "grand-haven/02", "grand-haven/03", "grand-haven/18",
+    "sunset-retreat/01", "sunset-retreat/02", "sunset-retreat/16", "sunset-retreat/17",
+    "tranquil-abode/01", "tranquil-abode/02",
+  ].map((k) => `/assets/photos/${k}.webp`),
+);
+export const isLandscaped = (src?: string) => !!src && LANDSCAPED.has(src);
+export const LANDSCAPED_NOTE = "Virtually landscaped";
+
 export const heroPhoto = "/assets/photos/sunset-retreat/01.webp";
 export const kitchenPhoto = "/assets/photos/sunset-retreat/04.webp";
 export const cardKitchenPhoto = "/assets/photos/sunset-retreat/05.webp";

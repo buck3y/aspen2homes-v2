@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import type { Plan } from "@/lib/site";
-import { bedroomLabel, coverFor, planUrl, usd } from "@/lib/site";
+import { bedroomLabel, coverFor, isLandscaped, LANDSCAPED_NOTE, planUrl, usd } from "@/lib/site";
 
 // Card teaser: the summary's first sentence, unless it just repeats the spec
 // line ("3 bedrooms with a 4-bedroom option."), in which case skip ahead.
@@ -45,6 +45,7 @@ function PlanMedia({ plan, sizes }: { plan: Plan; sizes: string }) {
         <span className={`${tag} right-3 bg-ink/70`}>Artist rendering</span>
       )}
       {!cover && <span className={`${tag} right-3 bg-ink/70`}>Floor plan drawing</span>}
+      {isLandscaped(cover) && <span className={`${tag} right-3 bg-ink/70`}>{LANDSCAPED_NOTE}</span>}
     </div>
   );
 }

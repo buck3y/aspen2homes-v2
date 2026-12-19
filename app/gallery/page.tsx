@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Gallery from "@/components/Gallery";
 import PageHero from "@/components/PageHero";
-import { plansSorted } from "@/lib/site";
+import { isLandscaped, LANDSCAPED_NOTE, plansSorted } from "@/lib/site";
 import captions from "@/data/captions.json";
 
 export const metadata: Metadata = {
@@ -18,13 +18,13 @@ export default function GalleryPage() {
     <>
       <PageHero
         title="Photo gallery"
-        blurb="Sets labeled by model. Artist renderings are marked and may differ from completed construction; photos may show optional upgrades or furnishings that are not standard."
+        blurb="Sets labeled by model. Artist renderings are marked and may differ from completed construction; photos may show optional upgrades or furnishings that are not standard. Yards marked virtually landscaped were edited to show lawn and plantings; the houses are unedited."
       />
       <div className="mx-auto max-w-6xl space-y-16 px-5 py-16">
         {plansSorted.map((p) => {
           const photos = p.photos.map((src) => ({
             src,
-            caption: caps[src.replace("/assets/photos/", "")] ?? p.name,
+            caption: `${caps[src.replace("/assets/photos/", "")] ?? p.name}${isLandscaped(src) ? ` · ${LANDSCAPED_NOTE.toLowerCase()}` : ""}`,
           }));
           return (
             <section key={p.slug} id={p.slug} className="scroll-mt-24">

@@ -5,7 +5,7 @@ import BlueprintView from "@/components/BlueprintView";
 import PhotoGallery from "@/components/PhotoGallery";
 import LeadForm from "@/components/LeadForm";
 import PlanCard from "@/components/PlanCard";
-import { bedroomLabel, plans, plansSorted, planUrl, site, usd } from "@/lib/site";
+import { bedroomLabel, isLandscaped, LANDSCAPED_NOTE, plans, plansSorted, planUrl, site, usd } from "@/lib/site";
 import captions from "@/data/captions.json";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -56,7 +56,10 @@ export default async function PlanPage({ params }: Props) {
   if (!plan) notFound();
 
   const caps = captions as Record<string, string>;
-  const captionList = plan.photos.map((src) => caps[`${plan.folder}/${src.split("/").pop()}`] ?? "");
+  const captionList = plan.photos.map((src) => {
+    const c = caps[`${plan.folder}/${src.split("/").pop()}`] ?? "";
+    return isLandscaped(src) ? `${c}${c ? " · " : ""}${LANDSCAPED_NOTE.toLowerCase()}` : c;
+  });
 
   // Every model has its own page, so "other models" is simply all the rest.
   const others = plansSorted.filter((p) => p.slug !== plan.slug);
