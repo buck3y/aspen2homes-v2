@@ -9,8 +9,6 @@ import {
   faq,
   fromShort,
   offer,
-  isLandscaped,
-  LANDSCAPED_NOTE,
   plansSorted,
   site,
   sqftRange,
@@ -35,10 +33,10 @@ const photos = [
 // under one offer never implies a photo is the one being reserved.
 const photoLabels = [
   "Pictured: Tranquil Oasis · we can build it",
-  "Pictured: Sunset Retreat · now reserving · virtually landscaped",
-  "Pictured: Enchanted Haven · built in the past · virtually landscaped",
-  "Pictured: Sunset Retreat · now reserving · virtually landscaped",
-  "Pictured: The Tranquil Abode · we can build it · virtually landscaped",
+  "Pictured: Sunset Retreat · now reserving",
+  "Pictured: Enchanted Haven · built in the past",
+  "Pictured: Sunset Retreat · now reserving",
+  "Pictured: The Tranquil Abode · we can build it",
 ];
 
 // The past-homes tiles: real photography only (Sunrise View's images are renderings),
@@ -205,11 +203,6 @@ export default function HomePage() {
                   className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
                 />
                 <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent" />
-                {isLandscaped(builtCover(p)) && (
-                  <span className="absolute right-3 top-3 rounded-full bg-black/45 px-3 py-1 text-xs font-medium text-[#f5efe2] backdrop-blur-sm">
-                    {LANDSCAPED_NOTE}
-                  </span>
-                )}
                 <span className={`absolute inset-x-0 bottom-0 p-4 font-display font-semibold tracking-tight text-[#f5efe2] sm:p-5 sm:text-2xl ${
                     i === 2 || i === 3 ? "text-base" : "text-xl"
                   }`}>
@@ -271,7 +264,7 @@ export default function HomePage() {
           </div>
         </div>
         <span className="absolute bottom-4 right-5 rounded-full bg-black/45 px-3.5 py-1.5 text-xs font-medium text-[#f5efe2] backdrop-blur-sm">
-          Pictured: The Grand Haven &middot; we can build it &middot; virtually landscaped
+          Pictured: The Grand Haven &middot; we can build it
         </span>
       </section>
     </>
